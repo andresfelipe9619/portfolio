@@ -12,6 +12,7 @@ import { ExternalLink, QuoteIcon, BookOpen } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { ShimmerButton } from '@/components/magicui/shimmer-button';
 import { useTranslation } from 'react-i18next';
+import { STORIES } from '@/data/consulting';
 
 interface ProjectDialogProps {
   open: boolean;
@@ -27,6 +28,13 @@ const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
 
   // Challenges and solutions are written as pairs: the story is the problem
   // and what was done about it, side by side.
+  // Projects that are also a judgment story on Home tell that story here,
+  // translated, instead of a second English copy of it.
+  const story = STORIES.find((s) => s.client === project.client);
+  const summary = story
+    ? t(`stories.items.${story.id}.context`)
+    : (project.summary ?? project.description);
+
   const hardParts = (project.challenges ?? []).map((challenge, i) => ({
     challenge,
     solution: project.solutions?.[i],
@@ -50,9 +58,16 @@ const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
           </DialogDescription>
         </DialogHeader>
         <div className="mt-4 space-y-4 text-sm leading-relaxed">
-          {(project.summary || project.description) && (
-            <p>{project.summary ?? project.description}</p>
-          )}
+          {summary && <p>{summary}</p>}
+          {story &&
+            (['decision', 'against', 'result'] as const).map((k) => (
+              <div key={k}>
+                <h4 className="font-medium">{t(`stories.labels.${k}`)}</h4>
+                <p className="mt-1 text-white/80">
+                  {t(`stories.items.${story.id}.${k}`)}
+                </p>
+              </div>
+            ))}
           {project.stack?.length ? (
             <div>
               <h4 className="font-medium">{t('projectDialog.stack')}</h4>

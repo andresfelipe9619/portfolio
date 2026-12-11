@@ -34,17 +34,9 @@ export type TimelineByYear = Record<string, TimelineItem[]>;
 
 export const TIMELINE_DATA: {
   summary: string;
-  asides: string[];
   timeline: TimelineByYear;
 } = {
   summary: PROFILE.summary,
-  asides: [
-    '💪 **30+ Projects Delivered**: from SaaS to GIS, every project marks innovation and real-world impact.',
-    '🌎 **Global Reach**: successful deliveries in 12 countries prove adaptability in diverse markets.',
-    '🐙 **Versatility Across 15 Categories**: e-commerce, healthcare, finance, mining, education, and more.',
-    '🏆 **Expert Recognition**: featured in a Codealike interview highlighting measurable engineering excellence.',
-    '💡 **Innovation-Driven**: committed to cutting-edge solutions with SaaS, cloud automation, and open source.',
-  ],
   timeline: {
     '2015': [
       {
@@ -186,14 +178,6 @@ export const TIMELINE_DATA: {
         title: 'Todosurf - GIS',
         summary:
           'A world map of live surf conditions for TODOSURF: waves, water and air temperature, wind forecast and webcams, per spot.',
-        challenges: [
-          'Getting real-time weather and surf data fast and accurately',
-          'Drawing a lot of data on a map without slowing it down',
-        ],
-        solutions: [
-          'Specialised weather and surf APIs, with loading tuned for speed',
-          'A map library built for interactive data, plus data and code optimisation',
-        ],
         achievements: [
           'A live conditions map the community uses to plan sessions',
         ],
@@ -362,20 +346,6 @@ export const TIMELINE_DATA: {
       },
       {
         title: 'Klazia - Strapi Migration & FinOps on AWS',
-        summary:
-          'Klazia, an education platform, needed its Strapi CMS and database migrated on AWS, and the migration had become anything but easy. The cloud bill turned out to be the second problem.',
-        challenges: [
-          'Migrating a live platform without disrupting the people using it',
-          'Cutting cost without cutting performance',
-        ],
-        solutions: [
-          'A staged migration, each step tested before it went live',
-          'Audited the AWS account, right-sized the server, moved backups from daily to every two days keeping the last seven, and removed unused instances, load balancers and storage',
-        ],
-        achievements: [
-          'Migration shipped, with the new Strapi features and security fixes',
-          'Infrastructure sized for the platform Klazia actually had, not for a guess',
-        ],
         area: 'Content Platforms',
         kind: 'CMS Migration / FinOps',
         stack: ['Strapi', 'AWS (EC2, RDS, S3)', 'PostgreSQL'],
@@ -387,20 +357,6 @@ export const TIMELINE_DATA: {
       },
       {
         title: 'Lawyers SaaS',
-        summary:
-          'A multi-tenant SaaS for Factoring Abogados that collects public judicial data automatically and gives lawyers case tracking, a virtual legal library and shared case notes in one place.',
-        challenges: [
-          'Public sources were inconsistent: HTML and PDF, content loaded by JavaScript, structures that changed',
-          'Keeping data fresh without slowing the app down for its users',
-        ],
-        solutions: [
-          'Scrapers built to handle each format and survive layout changes',
-          'Asynchronous, event-driven processing on AWS Lambda, so collection never competes with the people using the app',
-        ],
-        achievements: [
-          'Daily judicial updates with no manual work',
-          'A platform that only costs money while it is being used',
-        ],
         area: 'Legal',
         kind: 'SaaS',
         stack: ['Node.js', 'React', 'PostgreSQL', 'AWS'],
@@ -647,25 +603,12 @@ export const TIMELINE_DATA: {
       },
       {
         title: 'Kuno Digital - Make & CRM Integrations',
-        summary:
-          "Integrations behind Kuno Digital's client sales: WhatsApp leads into CRMs, and online stores into the ASAP delivery service.",
-        challenges: [
-          'Lead data arriving from WhatsApp had to be tagged accurately, with nobody checking it by hand',
-          'Two different CRMs had to stay in sync',
-        ],
-        solutions: [
-          'Webhooks on Make that capture each lead and tag it from its WhatsApp interactions',
-          'Tag-based filtering that sends every lead to its funnel in the second CRM',
-        ],
-        achievements: [
-          'Manual lead entry and order handling mostly gone',
-          'Reusable templates, so the next client setup starts from proven pieces',
-        ],
         area: 'Marketing',
         kind: 'CRM / Automation',
         stack: ['Make (Integromat)', 'REST APIs', 'Webhook Workers'],
         country: 'Panama',
         flag: '🇵🇦',
+        client: 'Kuno Digital',
       },
     ],
 

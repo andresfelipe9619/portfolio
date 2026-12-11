@@ -46,7 +46,7 @@
     }
   ],
   "timelineTitle": "Jedes Projekt auf der Karte",
-  "timelineSubtitle": "Scrollen Sie, der Globus folgt. Klicken Sie auf ein Projekt für seine Geschichte.",
+  "timelineSubtitle": "Scrollen oder wischen Sie, der Globus folgt. Tippen Sie auf ein Projekt für seine Geschichte.",
   "viewAllProjects": "Alle Projekte anzeigen",
   "timelineCountries": "12 Länder (Tendenz steigend)",
   "projectsTitle": "Projekte",
@@ -66,7 +66,6 @@
     "footerNote": "Ihre Antworten landen direkt in meinem Postfach und nirgendwo sonst. Übliche Antwortzeit: innerhalb von 24 Stunden.",
     "successTitle": "Angekommen. Bis bald.",
     "successDesc": "Ich lese Ihre Antworten und melde mich innerhalb von 24 Stunden mit ein paar Terminen.",
-    "errorMsg": "Etwas ist schiefgelaufen!",
     "errorTitle": "Das hat nicht geklappt 😅",
     "errorDesc": "Ihre Antworten sind noch da, genau wie Sie sie geschrieben haben. Versuchen Sie es noch einmal.",
     "kicker": "/buchen",
@@ -492,9 +491,7 @@
     "secondary": "Die 10 Dinge lesen, die ich zuerst prüfe"
   },
   "nav": {
-    "book": "Gespräch buchen",
-    "how": "Wie ich arbeite",
-    "stories": "Fallbeispiele"
+    "book": "Gespräch buchen"
   },
   "placeholderNote": "Nur in Dev- und Preview-Builds sichtbar",
   "checklist": {

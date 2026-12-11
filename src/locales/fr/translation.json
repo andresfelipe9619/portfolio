@@ -46,7 +46,7 @@
     }
   ],
   "timelineTitle": "Chaque projet, sur la carte",
-  "timelineSubtitle": "Faites défiler la liste, le globe suit. Cliquez sur un projet pour son histoire.",
+  "timelineSubtitle": "Faites défiler ou glissez, le globe suit. Touchez un projet pour son histoire.",
   "viewAllProjects": "Voir tous les projets",
   "timelineCountries": "12 pays (et ça continue)",
   "projectsTitle": "Projets",
@@ -66,7 +66,6 @@
     "footerNote": "Vos réponses arrivent directement dans ma boîte mail, et nulle part ailleurs. Réponse habituelle : sous 24 heures.",
     "successTitle": "Bien reçu. À bientôt.",
     "successDesc": "Je lis vos réponses et je reviens vers vous sous 24 heures avec quelques créneaux.",
-    "errorMsg": "Une erreur est survenue !",
     "errorTitle": "L'envoi n'a pas abouti 😅",
     "errorDesc": "Vos réponses sont toujours là, telles que vous les avez écrites. Réessayez.",
     "kicker": "/reserver",
@@ -492,9 +491,7 @@
     "secondary": "Lire les 10 points que je vérifie d'abord"
   },
   "nav": {
-    "book": "Réserver un appel",
-    "how": "Ma méthode",
-    "stories": "Cas clients"
+    "book": "Réserver un appel"
   },
   "placeholderNote": "Visible uniquement en dev et en preview",
   "checklist": {

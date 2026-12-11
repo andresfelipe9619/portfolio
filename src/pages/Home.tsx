@@ -329,8 +329,10 @@ export default function Home() {
         {/* 6b. The breadth behind the stories: every project on the globe,
             each one opening its story. Proof, so it sits after the stories
             rather than competing with the hero. */}
-        <div className={OFFSCREEN}>
-          <Suspense fallback={<div className="h-[700px]" />}>
+        <div>
+          {/* Same height as the loaded section (measured: 940 px on a phone,
+              840 on desktop), so nothing below jumps when it arrives. */}
+          <Suspense fallback={<div className="h-[940px] md:h-[840px]" />}>
             <ExperienceRoulette />
           </Suspense>
         </div>

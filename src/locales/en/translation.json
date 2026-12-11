@@ -46,7 +46,7 @@
     }
   ],
   "timelineTitle": "Every project, on the map",
-  "timelineSubtitle": "Scroll the list and the globe follows. Click a project for its story.",
+  "timelineSubtitle": "Scroll or swipe and the globe follows. Tap a project for its story.",
   "viewAllProjects": "View All Projects",
   "timelineCountries": "12 countries (and counting)",
   "projectsTitle": "Projects",
@@ -66,7 +66,6 @@
     "footerNote": "Your answers go straight to my inbox and nowhere else. Usual reply: within 24 hours.",
     "successTitle": "Got it. Talk soon.",
     "successDesc": "I'll read your answers and reply within 24 hours with a few times that work.",
-    "errorMsg": "Something went wrong!",
     "errorTitle": "That didn't go through 😅",
     "errorDesc": "Your answers are still right here, exactly as you wrote them. Give it another go.",
     "kicker": "/book",
@@ -495,9 +494,7 @@
     "secondary": "Read the 10 things I check first"
   },
   "nav": {
-    "book": "Book a call",
-    "how": "How I work",
-    "stories": "Stories"
+    "book": "Book a call"
   },
   "placeholderNote": "Only visible in dev and preview builds",
   "checklist": {

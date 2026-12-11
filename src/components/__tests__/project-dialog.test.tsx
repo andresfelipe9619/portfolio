@@ -34,6 +34,23 @@ describe('ProjectDialog', () => {
     expect(screen.queryByText('projectDialog.hardPart')).toBeNull();
   });
 
+  // One story, one source: a client that is also a judgment story on Home
+  // tells that (translated) story instead of a second English copy.
+  it('tells the judgment story for a client that has one', () => {
+    render(
+      <ProjectDialog
+        open
+        onOpenChange={() => {}}
+        project={project({ client: 'Klazia', summary: 'Old English copy' })}
+      />,
+    );
+
+    expect(screen.getByText('stories.items.klazia.context')).toBeVisible();
+    expect(screen.getByText('stories.items.klazia.against')).toBeVisible();
+    expect(screen.getByText('stories.items.klazia.result')).toBeVisible();
+    expect(screen.queryByText('Old English copy')).toBeNull();
+  });
+
   it('falls back to the short description when there is no summary', () => {
     render(
       <ProjectDialog

@@ -46,7 +46,7 @@
     }
   ],
   "timelineTitle": "Cada proyecto, en el mapa",
-  "timelineSubtitle": "Desplaza la lista y el globo la sigue. Haz clic en un proyecto para ver su historia.",
+  "timelineSubtitle": "Desplaza o desliza y el globo te sigue. Toca un proyecto para ver su historia.",
   "viewAllProjects": "Ver todos los proyectos",
   "timelineCountries": "12 países (y sumando)",
   "projectsTitle": "Proyectos",
@@ -66,7 +66,6 @@
     "footerNote": "Tus respuestas van directo a mi correo y a ningún otro lado. Respuesta habitual: en menos de 24 horas.",
     "successTitle": "Recibido. Hablamos pronto.",
     "successDesc": "Leo tus respuestas y te escribo en menos de 24 horas con algunos horarios.",
-    "errorMsg": "¡Algo salió mal!",
     "errorTitle": "No se pudo enviar 😅",
     "errorDesc": "Tus respuestas siguen aquí, tal como las escribiste. Inténtalo de nuevo.",
     "kicker": "/agendar",
@@ -495,9 +494,7 @@
     "secondary": "Lee las 10 cosas que reviso primero"
   },
   "nav": {
-    "book": "Agenda una llamada",
-    "how": "Cómo trabajo",
-    "stories": "Casos"
+    "book": "Agenda una llamada"
   },
   "placeholderNote": "Solo visible en builds de desarrollo y preview",
   "checklist": {
