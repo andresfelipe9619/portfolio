@@ -12,7 +12,11 @@ import { PlaceholderNote } from '@/components/placeholder-note';
  * next to the story when they exist; nothing here is paraphrased into a quote.
  */
 export function JudgmentStories() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // Country names come from the browser, already translated.
+  const regionName = new Intl.DisplayNames([i18n.language || 'en'], {
+    type: 'region',
+  });
 
   return (
     <section
@@ -28,7 +32,7 @@ export function JudgmentStories() {
       />
 
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
-        {STORIES.map(({ id, client, country, flag }) => {
+        {STORIES.map(({ id, client, region, flag }) => {
           const quote = TESTIMONIALS.find((q) => q.client === client)?.quote;
           return (
             <article
@@ -37,7 +41,8 @@ export function JudgmentStories() {
               className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8"
             >
               <p className="text-xs uppercase tracking-wider text-white/50">
-                <span aria-hidden>{flag}</span> {client} · {country}
+                <span aria-hidden>{flag}</span> {client} ·{' '}
+                {regionName.of(region)}
               </p>
               <h3
                 id={`story-${id}`}

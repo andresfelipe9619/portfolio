@@ -32,6 +32,15 @@ describe('JudgmentStories', () => {
     expect(screen.getAllByText('Real published words')).toHaveLength(1);
   });
 
+  // Country names are translated by the browser, not hardcoded in English.
+  it('names each client country from its region code', () => {
+    render(<JudgmentStories />);
+
+    expect(
+      screen.getByRole('article', { name: 'stories.items.kuno.hook' }),
+    ).toHaveTextContent(/Kuno Digital · Panama/);
+  });
+
   // landing-kb: credibility-show-judgment. What was advised against is
   // the part that shows judgment, so every story has one.
   it('tells every story as decision, what was advised against, and result', () => {

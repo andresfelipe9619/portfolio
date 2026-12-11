@@ -53,21 +53,22 @@ export type StoryId = 'klazia' | 'factoring' | 'kuno' | 'brooklyn';
 export const STORIES: ReadonlyArray<{
   id: StoryId;
   client: string;
-  country: string;
+  /** ISO 3166 region code; the name is localized at render time. */
+  region: string;
   flag: string;
 }> = [
-  { id: 'klazia', client: 'Klazia', country: 'Colombia', flag: '🇨🇴' },
+  { id: 'klazia', client: 'Klazia', region: 'CO', flag: '🇨🇴' },
   {
     id: 'factoring',
     client: 'Factoring Abogados',
-    country: 'Colombia',
+    region: 'CO',
     flag: '🇨🇴',
   },
-  { id: 'kuno', client: 'Kuno Digital', country: 'Panama', flag: '🇵🇦' },
+  { id: 'kuno', client: 'Kuno Digital', region: 'PA', flag: '🇵🇦' },
   {
     id: 'brooklyn',
     client: 'Brooklyn Vendor Assurance',
-    country: 'United Kingdom',
+    region: 'GB',
     flag: '🇬🇧',
   },
 ];
