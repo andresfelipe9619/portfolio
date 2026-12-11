@@ -5,6 +5,7 @@ import { Folder, Terminal } from 'lucide-react';
 import { Breadcrumb } from './breadcrumb';
 import { LanguageSelector } from './language-selector';
 import { useTranslation } from 'react-i18next';
+import { BOOKING_PATH } from '@/data/consulting';
 
 export function Header(props: { onClick: () => void }) {
   const { t } = useTranslation();
@@ -21,10 +22,22 @@ export function Header(props: { onClick: () => void }) {
           <Terminal className="h-4 w-4 text-green-400" />
           <span>{DATA.name}</span>
         </Link>
-        <div className="justify-self-center">
+        <div className="min-w-0 max-w-full justify-self-center">
           <Breadcrumb />
         </div>
-        <div className="flex items-center gap-4 justify-self-end">
+        <div className="flex items-center gap-2 sm:gap-4 justify-self-end">
+          {/* The one link every page needs: the next step. */}
+          <Link
+            to={BOOKING_PATH}
+            onClick={() => {
+              import('@/lib/ga').then(({ logEvent }) => {
+                logEvent('Contact', 'Intent', 'Header');
+              });
+            }}
+            className="hidden whitespace-nowrap rounded-full bg-white px-3 py-1.5 font-sans text-xs font-medium text-gray-950 hover:bg-white/90 sm:inline-flex"
+          >
+            {t('nav.book')}
+          </Link>
           <LanguageSelector />
           <Dock>
             <DockIcon>

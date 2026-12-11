@@ -1,119 +1,113 @@
 {
-  "hello": "Bonjour",
   "underConstruction": "Ce site est encore en construction — merci pour votre patience !",
-  "exploreUniverse": "Explorer Mon Univers",
   "downloadResume": "Télécharger le CV",
-  "globalCompanies": "On me fait confiance pour",
-  "toBuildWhatOthers": "bâtir ce que d'autres",
-  "cant": "Ne peuvent pas",
-  "professionalTitle": "Ingénieur Logiciel & Solutions Senior — Cloud, Automatisation & SaaS",
-  "testimonialTitle": "Ce que disent ceux pour qui j'ai construit",
-  "faqTitle": "Aucune question n'est trop petite, aucun doute ne reste en suspens.",
+  "testimonialTitle": "Ce qu'en disent les personnes pour qui j'ai construit",
+  "faqTitle": "Les questions posées avant de réserver",
   "faq": [
     {
-      "id": "engagement",
-      "question": "Quel est votre modèle de collaboration ?",
-      "answer": "Projets cadrés, forfaits récurrents ou intégré à votre équipe. Asynchrone d'abord, démos chaque semaine. Pas de surprises, sauf les bonnes."
+      "id": "price",
+      "question": "Pourquoi payer un audit au lieu de commencer directement ?",
+      "answer": "Parce que la ligne de code la plus chère est celle qui résout le mauvais problème. Le Reality Check coûte moins qu'un mois de l'erreur qu'il évite généralement, et son montant est déduit si nous continuons ensemble sous 30 jours."
     },
     {
-      "id": "quality",
-      "question": "Comment garantissez-vous la qualité ?",
-      "answer": "CI/CD, tests automatisés, linting, budgets de performance et observabilité. La qualité avec des preuves, pas des impressions. (Ce site lui-même casse son build s'il devient plus lent.)"
+      "id": "availability",
+      "question": "Êtes-vous disponible à plein temps ?",
+      "answer": "Non, et c'est voulu. Les missions intégrées sont à temps partiel (~10–15 h/semaine) et réservées à l'avance. Les audits ont un périmètre et des dates fixes. Si vous avez besoin de quelqu'un 40 heures par semaine dès demain, je vous le dirai lors de l'appel et vous orienterai ailleurs."
     },
     {
-      "id": "stacks",
-      "question": "Quelles technologies préférez-vous ?",
-      "answer": "TypeScript et Node.js sur AWS, React/Next.js devant et PostgreSQL derrière. Python quand le besoin s'en fait sentir. Fidèle au problème, pas au framework."
+      "id": "team",
+      "question": "Travaillez-vous seul ?",
+      "answer": "Je dirige chaque mission et je suis votre interlocuteur. Quand un projet demande plus de bras, des spécialistes de confiance me rejoignent, et je réponds de leur travail."
     },
     {
-      "id": "industries",
-      "question": "Dans quels secteurs avez-vous travaillé ?",
-      "answer": "Quinze et ça continue : fintech, insurtech, santé, juridique, SIG et mines, éducation, e-commerce, médias… Plus de 30 projets dans 12 pays. Les bugs, eux, parlent toutes les langues."
+      "id": "existing-team",
+      "question": "Nous avons déjà des développeurs. Pourquoi aurions-nous besoin de vous ?",
+      "answer": "Tant mieux : ils savent des choses que j'ignore. Je rends les décisions difficiles plus simples et la partie difficile livrable, puis je m'efface. La plupart de mes missions se terminent avec votre équipe aux commandes."
     },
     {
-      "id": "security",
-      "question": "Pouvez-vous travailler en environnement réglementé ?",
-      "answer": "Oui. J'ai piloté des systèmes en production sous SOC 2, réduit de 90 % les failles de sécurité et tenu le siège éjectable lors de due diligences techniques avec des investisseurs. Les auditeurs avaient des questions difficiles ; j'avais les réponses."
+      "id": "confidentiality",
+      "question": "Et la confidentialité ?",
+      "answer": "NDA par défaut. Rien de votre projet n'apparaît sur ce site, ni ailleurs, sans votre accord écrit."
     },
     {
-      "id": "cloud",
-      "question": "Gérez-vous l'infrastructure cloud ?",
-      "answer": "AWS, c'est chez moi : Lambda, CDK, RDS, IAM, tout le kit. J'ai réduit des factures d'environ 30 % sans que personne ne s'en aperçoive, sauf la comptabilité. Je lis des politiques IAM pour le plaisir, ce qui inquiète mes amis."
+      "id": "stack",
+      "question": "Avec quoi travaillez-vous ?",
+      "answer": "Surtout TypeScript et Node.js sur AWS, React et Next.js côté interface, PostgreSQL en dessous, et des LLM (Bedrock, OpenAI, Anthropic, LangChain) là où ils sont utiles. Make, n8n ou Apps Script quand le code serait excessif."
     },
     {
-      "id": "legacy",
-      "question": "Pouvez-vous sauver du code legacy ?",
-      "answer": "Oui. Comme Indiana Jones, mais au lieu d'un fouet, j'utilise git bisect. Mises à jour Strapi, réécritures de jQuery vers React, migrations de millions d'enregistrements — sans jamais arrêter le spectacle."
+      "id": "where",
+      "question": "Où êtes-vous, et quels fuseaux horaires couvrez-vous ?",
+      "answer": "Cali, Colombie (UTC−5). Cela recouvre toute la journée de travail américaine et l'après-midi européen. Appels en anglais ou en espagnol."
     },
     {
-      "id": "automation",
-      "question": "Faites-vous de l'IA et de l'automatisation ?",
-      "answer": "Oui : AWS Bedrock, LangChain, workflows multi-modèles et beaucoup de plomberie Make/n8n. Si ça peut être automatisé, je l'automatise. Sinon, j'écris un script très poli et j'essaie quand même."
-    },
-    {
-      "id": "teams",
-      "question": "Travaillez-vous seul ou en équipe ?",
-      "answer": "Les deux. J'ai dirigé et accompagné des ingénieurs sur plusieurs fuseaux horaires, et je suis tout aussi à l'aise en attaquant qui marque seul. En code review, je fais ma meilleure imitation de maître Jedi."
-    },
-    {
-      "id": "communication",
-      "question": "Comment communiquez-vous ?",
-      "answer": "Asynchrone par défaut, clair toujours : Slack, e-mail, Notion, Loom. Pigeon voyageur disponible sur demande, SLA non garanti."
-    },
-    {
-      "id": "deadlines",
-      "question": "Comment gérez-vous les délais ?",
-      "answer": "Avec respect, caféine et une priorisation sans pitié. Le périmètre se négocie tôt, pour que l'échéance n'ait jamais à se négocier tard."
-    },
-    {
-      "id": "philosophy",
-      "question": "Quelle est votre philosophie de conception logicielle ?",
-      "answer": "Construire pour les humains, optimiser pour l'échelle, et écrire du code que le prochain développeur ne maudira pas à 2 h du matin. Ce prochain développeur, c'est souvent moi."
-    },
-    {
-      "id": "difference",
-      "question": "Qu’est-ce qui vous distingue des autres devs ?",
-      "answer": "Je parle business et code, et je traduis entre les deux sans rien perdre en route. Plus un humour assez aiguisé pour trancher les spaghettis legacy."
-    },
-    {
-      "id": "whyhire",
-      "question": "Pourquoi devrions-nous vous recruter ?",
-      "answer": "Parce que je n'écris pas seulement du code — je crée un effet de levier. Votre problème est résolu, votre équipe va plus vite, et les réunions deviennent un peu plus drôles."
+      "id": "after",
+      "question": "Que se passe-t-il après l'appel ?",
+      "answer": "Sous 24 heures, vous recevez un court résumé écrit. Si un Reality Check a du sens, il arrive avec un prix fixe et des dates. Sinon, je vous le dis, et vous gardez les recommandations."
     }
   ],
-  "ctaTitle1": "Prêt à transformer des idées en logiciels qui fonctionnent vraiment ?",
-  "ctaTitle2": "Construisons l'excellence—de façon responsable (à peu près).",
-  "letsTalk": "Parlons-en",
   "timelineTitle": "Chronologie",
   "timelineSubtitle": "Survolez la colonne de gauche pour la faire défiler — le globe à droite suit.",
   "viewAllProjects": "Voir tous les projets",
   "timelineCountries": "12 pays (et ça continue)",
-  "ossTitle": "Projets Open Source Remarquables",
-  "ossViewAll": "Voir tout →",
   "projectsTitle": "Projets",
   "projectsSubtitle": "Voici quelques-uns des projets sur lesquels j'ai travaillé.",
   "contact": {
-    "title0": "Construisons Quelque Chose",
-    "title1": "D'Incroyable",
-    "subtitle": "Un projet en tête ? Une question brûlante ? Ou juste pour dire bonjour ? Je suis toujours prêt pour une bonne conversation et des jeux de mots affreux sur la programmation.",
-    "cardTitle": "Écrivez-moi",
-    "cardDesc": "Pas de spam, pas d'argumentaire de vente, juste une véritable connexion humaine. Promis !",
+    "title0": "Voyons si cela",
+    "title1": "a du sens",
+    "subtitle": "Un appel vidéo de 30 minutes pour comprendre votre situation et vous dire honnêtement ce que je ferais. Pour nous deux, c'est le moyen de savoir si nous devons travailler ensemble.",
+    "cardTitle": "Cinq questions avant de parler",
     "nameLabel": "Comment dois-je vous appeler ?",
-    "namePlaceholder": "Votre nom génial",
+    "namePlaceholder": "Votre nom",
     "emailLabel": "Votre adresse e-mail",
-    "subjectLabel": "De quoi s'agit-il ?",
-    "subjectPlaceholder": "Collaboration, conseils de vie, ou votre histoire de débogage préférée",
-    "messageLabel": "Votre message",
-    "messagePlaceholder": "Parlez-moi de vos rêves de codage les plus fous...",
-    "chars": "caractères",
-    "sendBtn": "Envoyer le message 🚀",
-    "sendingBtn": "Envoi de votre super message...",
-    "footerNote": "Construit avec ❤️ et probablement trop de caféine. Temps de réponse: Habituellement < 24h",
-    "successTitle": "Message envoyé ! 🚀",
-    "successDesc": "Merci d'avoir tendu la main! Je vous recontacterai plus vite que vous ne pouvez dire 'async/await'.",
-    "errorMsg": "Quelque chose a mal tourné !",
-    "errorTitle": "Ça n'est pas passé 😅",
-    "errorDesc": "Les gremlins l'ont intercepté. Votre message est toujours là, exactement tel que vous l'avez écrit — réessayez."
+    "messageLabel": "Qu'essayez-vous d'accomplir ?",
+    "messagePlaceholder": "Le résultat, pas la technique. ex. « Mettre notre assistant IA en production avant le lancement de mars. »",
+    "sendBtn": "Demander mon appel",
+    "sendingBtn": "Envoi…",
+    "footerNote": "Vos réponses arrivent directement dans ma boîte mail, et nulle part ailleurs. Réponse habituelle : sous 24 heures.",
+    "successTitle": "Bien reçu. À bientôt.",
+    "successDesc": "Je lis vos réponses et je reviens vers vous sous 24 heures avec quelques créneaux.",
+    "errorMsg": "Une erreur est survenue !",
+    "errorTitle": "L'envoi n'a pas abouti 😅",
+    "errorDesc": "Vos réponses sont toujours là, telles que vous les avez écrites. Réessayez.",
+    "kicker": "/reserver",
+    "whatTitle": "À quoi vous attendre",
+    "what": [
+      {
+        "label": "Durée",
+        "value": "30 minutes, en visio"
+      },
+      {
+        "label": "Coût",
+        "value": "Gratuit. Sans engagement, sans présentation commerciale"
+      },
+      {
+        "label": "Programme",
+        "value": "Votre situation, ce qui vous inquiète, et 3 recommandations honnêtes"
+      },
+      {
+        "label": "Ensuite",
+        "value": "Un résumé écrit sous 24 h et, si cela convient, une proposition de Reality Check à prix fixe"
+      }
+    ],
+    "bookingTitle": "Choisir un créneau",
+    "bookingDesc": "Choisissez un créneau dans mon agenda. Les questions ci-dessous m'aident à me préparer.",
+    "bookingBtn": "Ouvrir mon agenda",
+    "cardDesc": "Des réponses courtes suffisent. Je les lis toutes avant l'appel et je réponds sous 24 heures avec des créneaux.",
+    "companyLabel": "Entreprise et votre rôle",
+    "companyPlaceholder": "ex. Acme, fondatrice",
+    "situationLabel": "Lequel vous ressemble ?",
+    "situations": {
+      "idea": "J'ai une idée ou un projet d'IA",
+      "running": "Quelque chose tourne et ça m'inquiète",
+      "ship": "Il faut livrer ça",
+      "unsure": "Je ne sais pas encore"
+    },
+    "frustrationLabel": "Qu'est-ce qui vous frustre en ce moment ?",
+    "worriesLabel": "Qu'est-ce qui vous inquiète à l'idée de faire appel à quelqu'un ?",
+    "successLabel": "À quoi ressemblerait un excellent résultat ?",
+    "decisionLabel": "Qui d'autre participe à la décision ?",
+    "optional": "facultatif",
+    "emailSubject": "Demande d'appel découverte"
   },
   "ossPage": {
     "title": "L'Open Source comme Ma Supernova.",
@@ -153,17 +147,7 @@
     "fact1": "👾 Fait amusant: Ce portfolio charge plus vite que du pop-corn au micro-ondes.",
     "fact2": "💼 Conseil de pro: Embauche ce dev avant que Netflix ne fasse une docu-série."
   },
-  "clientsLabel": "Faites confiance à des équipes innovantes dans le monde entier",
-  "skillsTitle": "Arsenal Technique",
-  "skillsSubtitle": "Une vue catégorisée des technologies que j'utilise pour créer des systèmes évolutifs et de belles interfaces.",
-  "skillsCategories": {
-    "Backend Engineering": "Ingénierie Backend",
-    "Cloud & Infrastructure": "Cloud & Infrastructure",
-    "AI & Automation": "IA & Automatisation",
-    "Frontend Engineering": "Ingénierie Frontend",
-    "Data & Architecture": "Données & Architecture",
-    "Security & Governance": "Sécurité & Gouvernance"
-  },
+  "clientsLabel": "Des équipes avec qui j'ai travaillé",
   "easterEggs": {
     "hackPathTitle": "🚨 Tentative de porte dérobée détectée. Bien essayé, Agent 00-Pas-Aujourd’hui.",
     "hackShortcutTitle": "🕵️ DevTools ? Audacieux. Bienvenue dans la carte piège la plus geek.",
@@ -198,8 +182,8 @@
   },
   "seo": {
     "home": {
-      "title": "Ingénieur Logiciel & Solutions Senior",
-      "description": "Des entreprises du monde entier me confient ce que d'autres ne savent pas construire. Ingénieur logiciel & solutions senior : 9+ ans, 30+ projets, 12 pays, en cloud, automatisation et SaaS."
+      "title": "Consultant indépendant et Forward Deployed Engineer",
+      "description": "Votre produit a été construit vite, par une agence, un freelance ou une IA. J'en fais quelque chose de fiable, exploitable et abordable. Audits à prix fixe, missions intégrées, appel gratuit de 30 min."
     },
     "projects": {
       "title": "Projets",
@@ -210,12 +194,16 @@
       "description": "Des outils prêts pour la production, des expériences serverless et des utilitaires éprouvés. Forkez-les, cassez-les, remixez-les."
     },
     "contact": {
-      "title": "Contact",
-      "description": "Un projet en tête, une question brûlante, ou juste envie de dire bonjour ? Je réponds généralement en moins de 24 heures."
+      "title": "Réserver un appel",
+      "description": "Un appel gratuit de 30 minutes : votre situation, ce qui vous inquiète, et 3 recommandations honnêtes. Résumé écrit sous 24 heures."
     },
     "caseStudy": {
       "suffix": "En Profondeur",
       "fallbackTitle": "Étude de Cas Introuvable"
+    },
+    "checklist": {
+      "title": "Avant de lui faire confiance : 10 points que je vérifie",
+      "description": "Une checklist gratuite pour tout code, facture cloud ou pilote d'IA : factures, sauvegardes, secrets, déploiements, coût par requête d'IA, et plus."
     }
   },
   "marquee": {
@@ -224,28 +212,28 @@
   },
   "heroStats": [
     {
-      "value": "9+",
-      "label": "ans en production"
-    },
-    {
       "value": "30+",
-      "label": "projets livrés"
+      "label": "systèmes en production"
     },
     {
       "value": "12",
       "label": "pays"
     },
     {
-      "value": "~30 %",
-      "label": "d'économies sur AWS"
+      "value": "~30%",
+      "label": "en moins sur une facture AWS"
+    },
+    {
+      "value": "SOC 2",
+      "label": "et due diligence d'investisseurs"
     }
   ],
   "exploreToast": {
-    "title": "Franchement… il suffisait de scroller.",
-    "description": "Mais je respecte l'engagement. Je vous y emmène. 🛸"
+    "title": "Direct aux prix. Respect.",
+    "description": "La plupart des gens font semblant de ne pas regarder. 🧾"
   },
   "favoriteQuote": {
-    "label": "Citation préférée",
+    "label": "Une phrase pour travailler",
     "before": "« Le ",
     "highlight1": "logiciel pourri",
     "middle": " des uns est le ",
@@ -269,5 +257,294 @@
       "Sleep_Deprivation_Caffeine_Overload.com",
       "Rubber_Duck_Driven_Development.bat"
     ]
+  },
+  "hero": {
+    "eyebrow": "Consultant indépendant · Forward Deployed Engineer",
+    "line1": "Construit vite.",
+    "line2": "Maintenant, il doit",
+    "punch": "fonctionner.",
+    "sub": "Votre produit a été construit par une agence, un freelance ou une IA. Je regarde comment il est vraiment utilisé (logs, factures, trafic), puis j'en fais quelque chose de fiable, d'exploitable et d'abordable.",
+    "ctaPrimary": "Réserver un appel de 30 min",
+    "ctaMicro": "Gratuit · 30 min · vous repartez avec 3 recommandations honnêtes, même si nous ne travaillons jamais ensemble.",
+    "ctaSecondary": "Voir comment fonctionne le Reality Check"
+  },
+  "paths": {
+    "kicker": "Trois points de départ",
+    "title": "Lequel vous ressemble ?",
+    "subtitle": "Choisissez celui qui vous empêche de dormir. Chacun commence par quelque chose de petit et d'utile.",
+    "items": {
+      "idea": {
+        "label": "J'ai une idée ou un projet d'IA",
+        "situation": "Vous êtes sur le point de dépenser de vrais budgets dans un développement, un prestataire ou une fonctionnalité d'IA, et vous voulez que quelqu'un sans intérêt dans la vente regarde d'abord.",
+        "worries": [
+          "Développer, acheter ou no-code ?",
+          "Est-ce que ça va passer à l'échelle, ou juste facturer ?",
+          "La partie IA est-elle un produit ou une démo ?"
+        ],
+        "cta": "Commencer par un Reality Check d'idée"
+      },
+      "running": {
+        "label": "Quelque chose tourne et ça m'inquiète",
+        "situation": "Le développeur ou l'agence est parti, la facture cloud ne cesse de grimper, ou le pilote d'IA n'est jamais arrivé en production. Ça marche. La plupart du temps. Personne ne veut y toucher.",
+        "worries": [
+          "Personne ne comprend le code",
+          "La facture a grimpé et personne ne sait pourquoi",
+          "Un investisseur ou un gros client va bientôt regarder"
+        ],
+        "cta": "Commencer par un Reality Check de projet"
+      },
+      "ship": {
+        "label": "Il faut livrer ça",
+        "situation": "Vous savez quoi construire. Votre équipe n'a pas les profils seniors, ni les heures, pour la partie difficile.",
+        "worries": [
+          "La partie difficile prend toujours du retard",
+          "Recruter un senior prend des mois",
+          "Il vous faut quelqu'un qui l'a déjà fait"
+        ],
+        "cta": "Voir la mission intégrée"
+      }
+    }
+  },
+  "beliefs": {
+    "kicker": "Ce que je pense",
+    "title": "Quatre opinions que certains ingénieurs contesteront",
+    "items": [
+      {
+        "title": "La première chose que j'ouvre, c'est la facture, pas le code.",
+        "body": "Les factures et les logs disent comment un système est vraiment utilisé. Le dépôt dit comment quelqu'un l'a imaginé."
+      },
+      {
+        "title": "La plupart des produits ont besoin de moins d'infrastructure, pas de plus.",
+        "body": "Des serveurs allumés en permanence pour une appli utilisée quelques fois par jour, des sauvegardes quotidiennes gardées pour toujours, des load balancers que personne ne se souvient d'avoir créés. Voilà où part l'argent."
+      },
+      {
+        "title": "Fidèle au problème, pas à l'outil.",
+        "body": "Parfois la réponse est un outil no-code. Parfois ce sont 200 lignes de votre propre code. Choisir avant de comprendre le problème, c'est ainsi que meurent les budgets."
+      },
+      {
+        "title": "Une démo d'IA, c'est 10 % du travail.",
+        "body": "Les 90 % restants consistent à la rendre ennuyeuse : coût prévisible, gestion des erreurs, évaluation, et quelqu'un capable de la maintenir l'an prochain."
+      }
+    ]
+  },
+  "offers": {
+    "kicker": "Travailler ensemble",
+    "title": "Un premier pas modeste. Les suivants, seulement s'ils le méritent.",
+    "subtitle": "Des prix fixes quand le travail est fixe. Pas d'abonnement dès le premier jour, pas de factures surprises.",
+    "from": "à partir de",
+    "items": {
+      "fitCall": {
+        "name": "Appel découverte",
+        "tagline": "Est-ce que ça vaut la peine d'être réparé ?",
+        "price": "Gratuit",
+        "duration": "30 min · visio",
+        "gets": [
+          "Votre situation, reformulée en mots simples",
+          "3 recommandations honnêtes, même si nous ne travaillons jamais ensemble",
+          "Une réponse claire sur l'intérêt d'un Reality Check"
+        ],
+        "cta": "Réserver l'appel"
+      },
+      "realityCheck": {
+        "name": "Le Reality Check",
+        "tagline": "Un audit à prix fixe d'une idée ou d'un système en production",
+        "price": "1 500 USD",
+        "priceAlt": "Idée · à partir de 1 500 USD — Système en production · à partir de 2 500 USD",
+        "duration": "1–2 semaines",
+        "gets": [
+          "Code, architecture, facture cloud, sécurité et livraison passés en revue",
+          "Un rapport écrit avec un plan priorisé et chiffré",
+          "Une liste « à ne pas faire ». Souvent la page la plus précieuse",
+          "Une restitution de 60 min avec vous et votre équipe",
+          "Montant déduit d'une mission intégrée sous 30 jours"
+        ],
+        "cta": "Commencer par un appel",
+        "badge": "La plupart des clients commencent ici"
+      },
+      "embedded": {
+        "name": "Mission intégrée",
+        "tagline": "Forward deployed sur la partie difficile",
+        "price": "4 000 USD / mois",
+        "duration": "Temps partiel, ~10–15 h/semaine · min. 1 mois · sur réservation",
+        "gets": [
+          "Je rejoins votre équipe et je prends en charge la partie difficile",
+          "Des démos chaque semaine, pas des rapports d'avancement",
+          "Une documentation de passation pour ne jamais dépendre de moi"
+        ],
+        "cta": "Demander les disponibilités"
+      },
+      "keepWatch": {
+        "name": "Keep Watch",
+        "tagline": "Pour que la facture et l'architecture ne dérivent pas à nouveau",
+        "price": "800 USD / mois",
+        "duration": "Mensuel · pour les anciens clients",
+        "gets": [
+          "Une revue mensuelle de l'architecture et des coûts",
+          "Un accès asynchrone pour les décisions qui ne peuvent pas attendre",
+          "Quelqu'un qui connaît déjà votre système"
+        ],
+        "cta": "En savoir plus sur Keep Watch"
+      }
+    },
+    "capacity": "Je dirige chaque mission. Quand un projet demande plus de bras, des spécialistes de confiance me rejoignent, et j'en reste responsable. Les places en mission intégrée sont à temps partiel et réservées à l'avance, donc rares.",
+    "notFor": {
+      "title": "Probablement pas pour vous si…",
+      "items": [
+        "Vous cherchez le taux horaire le plus bas.",
+        "Vous avez besoin d'un oui pour une décision déjà prise.",
+        "Vous voulez « l'Uber de X » pour 500 USD."
+      ]
+    }
+  },
+  "process": {
+    "kicker": "La méthode",
+    "title": "Receipts First",
+    "subtitle": "Elle a un nom parce que je la suis à chaque fois, dans cet ordre.",
+    "steps": [
+      {
+        "title": "Lire les reçus",
+        "body": "Factures, logs, trafic, le dépôt, l'agenda de l'équipe. Comment c'est vraiment utilisé, pas comment ça a été vendu."
+      },
+      {
+        "title": "Décider",
+        "body": "Quoi garder, quoi couper, quoi construire et quoi ne pas faire. Par écrit, avec des prix."
+      },
+      {
+        "title": "Livrer",
+        "body": "Intégré à votre équipe, sur la partie difficile. Des démos hebdomadaires que vous pouvez tester."
+      },
+      {
+        "title": "Surveiller",
+        "body": "Un point mensuel pour que la facture et l'architecture ne dérivent pas en silence."
+      }
+    ],
+    "noLongerTitle": "Ce dont vous n'avez plus à vous occuper",
+    "noLonger": [
+      "Une facture cloud que personne ne sait expliquer",
+      "La peur de toucher au code que vous avez payé",
+      "Traduire entre le métier et les développeurs",
+      "Évaluer seul les outils et fournisseurs d'IA",
+      "Relancer un freelance pour avoir des nouvelles",
+      "Découvrir ce qui ne va pas quand un investisseur le découvre"
+    ]
+  },
+  "stories": {
+    "kicker": "Preuves",
+    "title": "Du jugement, pas des adjectifs",
+    "subtitle": "Quatre décisions tirées de vrais projets. Le plus intéressant, c'est souvent ce que j'ai conseillé au client de ne pas faire.",
+    "labels": {
+      "decision": "Ce que j'ai fait",
+      "against": "Ce que j'ai déconseillé",
+      "result": "Ce qui a changé"
+    },
+    "items": {
+      "klazia": {
+        "hook": "La migration était la mission. La facture était la surprise.",
+        "context": "Klazia avait besoin d'une migration Strapi et base de données sur AWS devenue tout sauf simple.",
+        "decision": "J'ai terminé la migration et le travail de performance, puis redimensionné le serveur, passé les sauvegardes de quotidiennes à tous les deux jours en gardant les sept dernières, et supprimé les instances, load balancers et stockages inutilisés.",
+        "against": "Garder de la capacité « au cas où » et la payer chaque mois.",
+        "result": "Une migration livrée, et une infrastructure à la taille de la plateforme que Klazia avait réellement.",
+        "placeholder": "[PLACEHOLDER : facture mensuelle avant → après, ou % économisé]"
+      },
+      "factoring": {
+        "hook": "Le serveur le moins cher est celui qui est éteint.",
+        "context": "Factoring Abogados avait besoin d'un SaaS multi-tenant pour automatiser le suivi de dossiers judiciaires, utilisé par courtes périodes, quelques fois par jour.",
+        "decision": "Des AWS Lambdas pilotées par événements (avec Cognito, SNS et RDS), pour que le système ne coûte que lorsqu'il est utilisé.",
+        "against": "La configuration par défaut « un serveur allumé toute la journée », facturé 24 h/24 pour quelques minutes de travail.",
+        "result": "Une plateforme multi-tenant sécurisée, livrée à temps, qui dort quand le cabinet dort.",
+        "placeholder": "[PLACEHOLDER : coût mensuel estimé vs. l'alternative toujours allumée]"
+      },
+      "kuno": {
+        "hook": "Choisir l'outil est venu en dernier.",
+        "context": "Kuno Digital, une agence marketing au Panama, m'a fait venir comme consultant technique senior : intégrations CRM, WhatsApp et automatisation marketing pour ses clients.",
+        "decision": "Choix au cas par cas entre Make, Dapta et des plugins sur mesure, puis transformation de ce qui marchait en modèles et processus réutilisables, avec l'accompagnement de l'équipe ops.",
+        "against": "Imposer une seule plateforme à tous les problèmes parce que c'était celle déjà payée.",
+        "result": "Des mises en place clients construites à partir de briques éprouvées plutôt que de zéro.",
+        "placeholder": "[PLACEHOLDER : temps gagné par client, ou nombre de modèles réutilisables]"
+      },
+      "brooklyn": {
+        "hook": "J'ai été celui qui répondait aux questions des investisseurs.",
+        "context": "Chez Brooklyn Vendor Assurance, un SaaS regtech, j'étais lead technique lors de la due diligence technique des investisseurs.",
+        "decision": "Refonte de l'infrastructure avec les contrôles de sécurité AWS et un SDLC sécurisé sous SOC 2, redimensionnement de l'architecture, et mise en production d'IA générative (AWS Bedrock) pour l'évaluation des risques fournisseurs.",
+        "against": "Traiter la due diligence comme une présentation plutôt que comme un système qui doit résister aux questions.",
+        "result": "~30 % de moins sur la facture AWS et 90 % de vulnérabilités en moins. Quand j'audite votre système, je sais ce que l'autre côté va demander.",
+        "placeholder": "[PLACEHOLDER : la question d'investisseur qui vous a surpris, et votre réponse]"
+      }
+    }
+  },
+  "about": {
+    "kicker": "À propos",
+    "title": "Pourquoi je travaille ainsi",
+    "origin": [
+      "L'une des raisons pour lesquelles j'ai commencé à faire les choses autrement, c'est que j'en avais assez de voir de petites équipes payer des logiciels et du cloud qu'elles n'utilisent pas, puis avoir peur de toucher au code qu'elles avaient payé.",
+      "On m'appelait toujours après coup : le lead était parti en plein projet, la migration était bloquée, la facture mensuelle avait grimpé en silence. À chaque fois, la solution commençait de la même façon : regarder ce qui se passe réellement avant de décider quoi que ce soit. J'ai donc construit ma pratique autour de ça."
+    ],
+    "originPlaceholder": "[PLACEHOLDER : un moment réel, 2–3 phrases, avec vos mots]",
+    "facts": "Basé à Cali, Colombie · À distance avec des équipes aux États-Unis, en Europe et en Amérique latine · Anglais et espagnol",
+    "history": "Voir la chronologie complète"
+  },
+  "finalCta": {
+    "title": "Vous ne savez pas dans quelle case vous êtes ?",
+    "subtitle": "C'est exactement le rôle de l'appel. Trente minutes, sans slides, sans argumentaire.",
+    "primary": "Réserver un appel de 30 min",
+    "micro": "Gratuit · sans engagement · résumé écrit sous 24 h",
+    "secondaryLead": "Pas encore prêt à en parler ?",
+    "secondary": "Lire les 10 points que je vérifie d'abord"
+  },
+  "nav": {
+    "book": "Réserver un appel",
+    "how": "Ma méthode",
+    "stories": "Cas"
+  },
+  "placeholderNote": "Visible uniquement en dev et en preview",
+  "checklist": {
+    "kicker": "/checklist",
+    "title": "Avant de lui faire confiance",
+    "subtitle": "10 points que je vérifie dans n'importe quel code, facture cloud ou pilote d'IA. Gratuit, sans e-mail. Faites-le vous-même, ou laissez-moi le faire.",
+    "items": [
+      {
+        "title": "Lisez les trois dernières factures cloud ligne par ligne",
+        "body": "Triez par coût. Pour chaque ligne au-dessus de 5 % du total, demandez qui l'utilise et quand. Vous trouverez souvent un serveur, une base ou une NAT gateway que personne ne sait expliquer."
+      },
+      {
+        "title": "Comparez le trafic à la capacité",
+        "body": "Si l'appli est active quelques heures par jour et que les serveurs tournent 24 h/24, vous payez les heures creuses. Le serverless ou des horaires d'allumage conviendraient peut-être mieux."
+      },
+      {
+        "title": "Vérifiez les sauvegardes en en restaurant une",
+        "body": "Une sauvegarde jamais restaurée est un espoir. Vérifiez aussi leur fréquence et combien vous en gardez : tous les jours pour toujours est rarement nécessaire."
+      },
+      {
+        "title": "Découvrez qui peut déployer",
+        "body": "Si la réponse est « seulement la personne qui est partie », c'est votre premier risque, avant toute revue de code."
+      },
+      {
+        "title": "Cherchez les secrets",
+        "body": "Des clés d'API dans le dépôt, dans le bundle front ou dans un document partagé. Faites tourner tout ce que vous trouvez, puis rangez-le dans un endroit à accès contrôlé."
+      },
+      {
+        "title": "Comptez ce que vous payez sans l'utiliser",
+        "body": "Anciens environnements, load balancers inactifs, buckets oubliés, licences SaaS de personnes parties."
+      },
+      {
+        "title": "Demandez ce qui se passe en cas de panne",
+        "body": "Y a-t-il une alerte ? Qui la reçoit ? Une erreur dont personne n'entend parler est du genre coûteux."
+      },
+      {
+        "title": "Pour l'IA : chiffrez une vraie requête",
+        "body": "Tokens en entrée, en sortie, relances, embeddings. Multipliez par l'usage réel. Beaucoup de pilotes vont bien en démo et inquiètent à mille utilisateurs par jour."
+      },
+      {
+        "title": "Pour l'IA : écrivez comment vous sauriez qu'elle se trompe",
+        "body": "Si personne ne sait décrire une mauvaise réponse, personne ne les mesure. Dix exemples réels avec la sortie attendue valent mieux qu'un benchmark."
+      },
+      {
+        "title": "Écrivez la liste « à ne pas faire »",
+        "body": "Avant de planifier quoi construire, écrivez ce que vous ne ferez pas : la réécriture, le service en plus, l'outil à la mode. C'est souvent là que sont les économies."
+      }
+    ],
+    "ctaTitle": "Trois points ou plus vous ont rendu nerveux ?",
+    "ctaBody": "C'est normal, et c'est à ça que sert le Reality Check. Commencez par un appel gratuit de 30 minutes.",
+    "cta": "Réserver un appel de 30 min"
   }
 }

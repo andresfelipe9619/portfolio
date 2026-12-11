@@ -33,3 +33,8 @@ canva.html
 /blob-report
 /playwright/.cache
 .lighthouseci
+
+# Private positioning briefs (rates, contracts, client notes) and local tool state
+.agents/personal-brand.md
+.agents/product-marketing.md
+.serena/

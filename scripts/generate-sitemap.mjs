@@ -29,6 +29,7 @@ const routes = [
   '/projects',
   '/oss',
   '/contact',
+  '/checklist',
   '/case-studies/sentir-creativo',
   '/case-studies/proaxdata',
 ];

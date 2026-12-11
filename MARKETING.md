@@ -4,17 +4,21 @@ This document outlines the marketing, targeting, and SEO strategies employed in 
 
 ## 1. Value Proposition & Positioning
 
-**Title (everywhere):** Senior Software & Solutions Engineer.
+**Title (everywhere):** Independent consultant & Forward Deployed Engineer. Full positioning brief: `.agents/personal-brand.md` (local only, gitignored).
 
-**Tagline:** "Global companies trust me to build what others can’t." It is backed straight away by the numbers under the hero: 9+ years in production, 30+ projects shipped, 12 countries, ~30% off the AWS bill.
+**Headline:** "Built fast. Now it has to work." Subline: your product was built by an agency, a freelancer or an AI; I read how it's really used, then make it something you can trust, run and afford.
+
+**Offer ladder:** free 30-min fit call → The Reality Check (fixed-price audit, from USD 1,500 / 2,500) → Embedded (from USD 4,000/month) → Keep Watch (from USD 800/month). Primary CTA everywhere: "Book a 30-min fit call" → `/contact` (5-question intake). Secondary path: `/checklist`.
+
+**Process name:** Receipts First (read the receipts → decide → ship → keep watch).
 
 **Voice:** funny where it's free (toasts, tooltips, the 404, the loading terminal), never on the path to something a visitor came for. Every claim has a receipt: a number, a client quote or a line in the résumé.
 
 **Target Audience:**
 
-- **Engineering Managers & CTOs:** Looking for someone who understands systems engineering and is not just a UI developer.
-- **Founders & product teams:** Who need one person who speaks both business and code.
-- **Recruiters from Top-Tier Companies:** Searching for unique profiles that blend backend logic with frontend craft.
+- **Founders and CTOs of small teams** whose product was built fast and now has to survive real users, bills and audits (inherited code, stuck AI pilots).
+- **Agencies and operators** whose business runs on automations, CRMs and integrations.
+- Recruiters are no longer a target audience.
 
 ## 2. SEO (Search Engine Optimization)
 
@@ -32,18 +36,20 @@ The portfolio uses **Google Analytics 4 (GA4)** to monitor traffic, user engagem
 
 To view these in Google Analytics, look under _Reports > Engagement > Events_.
 
-| Category       | Action                 | Context (Label/Target)       | Purpose                                                           |
-| :------------- | :--------------------- | :--------------------------- | :---------------------------------------------------------------- |
-| **Pageview**   | `pageview`             | Any Path                     | General traffic monitoring.                                       |
-| **Projects**   | `View Detail`          | Project Title                | Identify which portfolio pieces generate the most interest.       |
-| **Projects**   | `External Link Click`  | External URL                 | Track intent to view live project sites.                          |
-| **Timeline**   | `Link Click`           | Career Title                 | Track exploration of professional history.                        |
-| **Navigation** | `Toggle File Explorer` | N/A                          | Understand how technical stakeholders explore the site.           |
-| **Contact**    | `Intent`               | 'Let's Talk Button'          | Track lead generation and interest.                               |
-| **OSS Card**   | `Open Modal`           | OSS Project Title            | Track engagement with Open Source highlights.                     |
-| **OSS Card**   | `Open on GitHub`       | OSS Project Title            | Conversion metric: Users navigating to GitHub repositories.       |
-| **Language**   | `Change`               | Language Code (en, es, etc.) | Understand geographic and linguistic preferences of the audience. |
-| **Footer**     | `[Social] Click`       | LinkedIn, GitHub, etc.       | Track external profile visits.                                    |
+| Category       | Action                 | Context (Label/Target)                | Purpose                                                           |
+| :------------- | :--------------------- | :------------------------------------ | :---------------------------------------------------------------- |
+| **Pageview**   | `pageview`             | Any Path                              | General traffic monitoring.                                       |
+| **Projects**   | `View Detail`          | Project Title                         | Identify which portfolio pieces generate the most interest.       |
+| **Projects**   | `External Link Click`  | External URL                          | Track intent to view live project sites.                          |
+| **Timeline**   | `Link Click`           | Career Title                          | Track exploration of professional history.                        |
+| **Navigation** | `Toggle File Explorer` | N/A                                   | Understand how technical stakeholders explore the site.           |
+| **Contact**    | `Intent`               | Hero / Final CTA / Header / Checklist | Which button started a booking.                                   |
+| **Offers**     | `CTA Click`            | Offer id                              | Which rung of the ladder people start from.                       |
+| **Paths**      | `Choose`               | idea / running / ship                 | Which situation visitors recognise.                               |
+| **OSS Card**   | `Open Modal`           | OSS Project Title                     | Track engagement with Open Source highlights.                     |
+| **OSS Card**   | `Open on GitHub`       | OSS Project Title                     | Conversion metric: Users navigating to GitHub repositories.       |
+| **Language**   | `Change`               | Language Code (en, es, etc.)          | Understand geographic and linguistic preferences of the audience. |
+| **Footer**     | `[Social] Click`       | LinkedIn, GitHub, etc.                | Track external profile visits.                                    |
 
 ### Microsoft Clarity
 

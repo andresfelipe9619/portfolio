@@ -1,13 +1,24 @@
-# Andrés Suárez - Portfolio & Documentation
+# Andrés Suárez - Independent consultant & Forward Deployed Engineer
 
-Welcome to the digital portfolio of Andrés Suárez, a Senior Software & Solutions Engineer specializing in Node.js, TypeScript, and AWS cloud architecture.
+Andrés Suárez is an independent consultant and Forward Deployed Engineer based in Cali, Colombia, working remotely with teams in the US, Europe and Latin America.
+
+He helps founders and small teams whose product was built fast (by an agency, a freelancer or an AI) turn it into something they can trust, run and afford. His process, "Receipts First", starts by reading how a system is really used (cloud bills, logs, traffic) before recommending anything.
+
+## Offers
+- Fit call: free, 30 minutes, 3 honest recommendations. Book at /contact.
+- The Reality Check: fixed-price audit of an idea (from USD 1,500) or a running system (from USD 2,500), 1–2 weeks.
+- Embedded (Forward Deployed): part-time, from USD 4,000/month, minimum one month.
+- Keep Watch: monthly advisory retainer for past clients, from USD 800/month.
+
+Stack: TypeScript, Node.js, AWS, React/Next.js, PostgreSQL, LLMs (AWS Bedrock, OpenAI, Anthropic, LangChain), Make/n8n.
 
 ## Site Structure
-- `/` : The home page, featuring an introduction, timeline, and professional summary.
-- `/projects` : A comprehensive list of projects, both open-source and professional.
+- `/` : The home page: situations, offers and prices, process, client stories, FAQ.
+- `/projects` : Projects and the full career timeline.
 - `/oss` : Details focused specifically on open-source contributions.
 - `/blog` : Articles and blog posts.
-- `/contact` : Links to connect via email, LinkedIn, or GitHub.
+- `/contact` : Book the free 30-minute fit call (5-question intake).
+- `/checklist` : Free checklist, 10 things to check in any codebase, cloud bill or AI pilot.
 
 ## AI Agent Integration (WebMCP)
 This site implements the **Web Model Context Protocol (WebMCP)**.

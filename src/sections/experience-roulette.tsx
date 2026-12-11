@@ -16,7 +16,12 @@ import { useTranslation } from 'react-i18next';
 import { useDecorativeEffects } from '@/hooks/use-decorative-effects';
 import { Link } from 'react-router-dom';
 
-export default function ExperienceRoulette() {
+export default function ExperienceRoulette({
+  showAllLink = true,
+}: {
+  /** Off on /projects, where the link would point at the page itself. */
+  showAllLink?: boolean;
+}) {
   const { t } = useTranslation();
   // Same rule as the hero's globe: after load, and only where a GPU draws it.
   const decor = useDecorativeEffects();
@@ -184,14 +189,16 @@ export default function ExperienceRoulette() {
               );
             })}
           </div>
-          <div className="flex justify-center mt-4">
-            <Link
-              to="/projects"
-              className="text-white bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-md"
-            >
-              {t('viewAllProjects')}
-            </Link>
-          </div>
+          {showAllLink && (
+            <div className="flex justify-center mt-4">
+              <Link
+                to="/projects"
+                className="text-white bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-md"
+              >
+                {t('viewAllProjects')}
+              </Link>
+            </div>
+          )}
         </div>
 
         {/* RIGHT: Globe — fixed height; ignore wheel so it never captures scroll */}
