@@ -155,7 +155,7 @@ test.describe('internationalization', () => {
     test('arrives in German, text and html lang alike', async ({ page }) => {
       await page.goto('/contact');
 
-      await expect(page.locator('h1')).toContainText('Lasst uns sehen');
+      await expect(page.locator('h1')).toContainText('Schauen wir');
       await expect(page.locator('html')).toHaveAttribute('lang', 'de');
     });
 
@@ -189,7 +189,7 @@ test.describe('internationalization', () => {
       });
 
       await page.goto('/contact');
-      await expect(page.locator('h1')).toContainText('Lasst uns sehen');
+      await expect(page.locator('h1')).toContainText('Schauen wir');
 
       expect(mismatches).toEqual([]);
     });
