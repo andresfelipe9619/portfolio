@@ -70,7 +70,7 @@ describe('JudgmentStories', () => {
 describe('OfferLadder', () => {
   // landing-kb: cta-say-what-happens-next. Each button lands on the booking
   // page with the right situation already picked.
-  it('sends each offer to the booking page with its situation picked', () => {
+  it('sends each offer to the booking page, pre-picking a situation only when certain', () => {
     render(<OfferLadder />);
 
     expect(
@@ -78,7 +78,7 @@ describe('OfferLadder', () => {
     ).toHaveAttribute('href', '/contact');
     expect(
       screen.getByRole('link', { name: 'offers.items.realityCheck.cta' }),
-    ).toHaveAttribute('href', '/contact?situation=running');
+    ).toHaveAttribute('href', '/contact');
     expect(
       screen.getByRole('link', { name: 'offers.items.embedded.cta' }),
     ).toHaveAttribute('href', '/contact?situation=ship');

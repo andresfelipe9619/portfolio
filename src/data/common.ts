@@ -19,7 +19,7 @@ export const PROFILE = {
 
   // The timeline / shorter summary
   summary:
-    'Innovative **Software & Solutions Engineer** with 9+ years delivering scalable SaaS, cloud, and GIS systems across 12 countries. Recognized for bridging business and technology, leading enterprise engineering, and building open-source projects.',
+    '**Independent consultant & Forward Deployed Engineer** with 9+ years shipping SaaS, cloud, AI and GIS systems across 12 countries. I audit products that were built fast and make them something teams can trust, run and afford.',
 
   // The longer, more detailed summary for the resume
   longSummary:

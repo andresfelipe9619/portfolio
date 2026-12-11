@@ -65,7 +65,8 @@ export function SituationPaths() {
                 type="button"
                 onClick={() => {
                   logEvent('Paths', 'Choose', id);
-                  scrollToSection(target);
+                  // The offer cards load lazily; until they do, land on their section.
+                  scrollToSection(target, 'offers');
                 }}
                 className="mt-auto inline-flex items-center gap-2 pt-6 text-left text-sm font-medium text-blue-300 underline-offset-4 hover:underline"
               >

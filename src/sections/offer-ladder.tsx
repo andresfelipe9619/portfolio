@@ -6,9 +6,12 @@ import { SectionHeading } from '@/components/section-heading';
 import { logEvent } from '@/lib/ga';
 import { cn } from '@/lib/utils';
 
-/** Which intake answer each offer's button pre-selects on the booking page. */
+/**
+ * Which intake answer each offer's button pre-selects on the booking page.
+ * The Reality Check serves both ideas and running systems, so it guesses
+ * neither: the visitor picks.
+ */
 const SITUATION_FOR: Partial<Record<OfferId, string>> = {
-  realityCheck: 'running',
   embedded: 'ship',
 };
 
