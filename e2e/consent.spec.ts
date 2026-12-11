@@ -35,8 +35,8 @@ test('declining dismisses it and leaves the site fully usable', async ({
   // The real check: once answered, nothing is left covering the primary
   // action. A fixed bottom banner over a submit button is a genuine mobile
   // bug, and this is what catches it.
-  await page.getByLabel(/message/i).fill('Still reachable.');
-  const submit = page.getByRole('button', { name: /send message/i });
+  await page.getByLabel(/trying to achieve/i).fill('Still reachable.');
+  const submit = page.getByRole('button', { name: /request my fit call/i });
   await expect(submit).toBeEnabled();
   await submit.click();
 });
