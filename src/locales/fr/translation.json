@@ -458,15 +458,15 @@
         "context": "Kuno Digital, une agence marketing au Panama, m'a fait venir comme consultant technique senior : intégrations CRM, WhatsApp et automatisation marketing pour ses clients, des hôtels au Panama aux restaurants en Équateur et en Colombie.",
         "decision": "Choix au cas par cas entre Make, Dapta et des plugins sur mesure, puis transformation de ce qui marchait en modèles et processus réutilisables, et formation de l'équipe ops.",
         "against": "Imposer une seule plateforme à tous les problèmes parce que c'était celle déjà payée.",
-        "result": "Des mises en place clients construites à partir de briques éprouvées plutôt que de zéro.",
+        "result": "Des mises en place clients bâties sur des briques éprouvées, chaque lead traçable au lieu d'être perdu, et une équipe qui fait tourner les flux sans moi.",
         "placeholder": "[PLACEHOLDER : temps gagné par client, ou nombre de modèles réutilisables]"
       },
       "brooklyn": {
         "hook": "C'est moi qui répondais aux questions des investisseurs.",
-        "context": "Chez Brooklyn Vendor Assurance, un SaaS regtech, j'étais lead technique lors de la due diligence technique des investisseurs.",
+        "context": "Chez Brooklyn Vendor Assurance, un SaaS regtech de gestion du risque fournisseurs et de conformité utilisé par des entreprises réglementées comme des banques, j'étais lead technique lors de la due diligence technique des investisseurs.",
         "decision": "Refonte de l'infrastructure avec les contrôles de sécurité AWS et un SDLC sécurisé sous SOC 2, redimensionnement de l'architecture, et mise en production d'IA générative (AWS Bedrock) pour l'évaluation des risques fournisseurs.",
         "against": "Traiter la due diligence comme une présentation plutôt que comme un système qui doit résister aux questions.",
-        "result": "~30 % de moins sur la facture AWS et 90 % de vulnérabilités en moins. Quand j'audite votre système, je sais ce que l'autre côté va demander.",
+        "result": "~30 % de moins sur la facture d'infrastructure et ~80 % des vulnérabilités corrigées. Quand j'audite votre système, je sais ce que l'autre côté va demander.",
         "placeholder": "[PLACEHOLDER : la question d'investisseur qui vous a surpris, et votre réponse]"
       }
     }

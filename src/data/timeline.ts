@@ -194,9 +194,27 @@ export const TIMELINE_DATA: {
         title: 'BROOKLYN - CRM & Financial',
         area: 'Finance',
         kind: 'CRM / Billing',
-        stack: ['Node.js', 'React', 'MySQL', 'AWS'],
+        stack: [
+          'React',
+          'Node.js',
+          'MySQL (RDS)',
+          'AWS Lambda',
+          'Cognito',
+          'SQS / SNS',
+          'Bedrock',
+          'CloudFormation',
+        ],
         country: 'United Kingdom',
         flag: '🇬🇧',
+        client: 'Brooklyn Vendor Assurance',
+        challenges: [
+          'Every Lambda opened its own MySQL connection, so traffic peaks saturated the database',
+          'One isolated AWS account per client, across 10-15 environments, without drift',
+        ],
+        solutions: [
+          'Tuned the pool and made Lambdas reuse connections, so the platform scaled out instead of choking',
+          'Least-privilege CloudFormation and IAM, isolated environments, bastion access and proper secret handling',
+        ],
       },
       {
         title: 'COGESTEC - Colombia - WebAPP',
@@ -644,17 +662,27 @@ export const TIMELINE_DATA: {
         title: 'Pizzaamericana - Salesmanago Integration',
         area: 'E-commerce / Restaurants',
         kind: 'Marketing Automation',
-        stack: ['Salesmanago API', 'Node.js'],
+        stack: ['SALESmanago API', 'Node.js'],
         country: 'Panama',
         flag: '🇵🇦',
+        summary:
+          'Lead tracking for a restaurant chain, through Kuno Digital: leads followed across two sites on different domains, deduplicated and cleaned on the way into SALESmanago.',
+        challenges: [
+          'Two pages on different domains, so a lead vanished between them',
+        ],
+        solutions: [
+          'A window.postMessage bridge that carries the lead across, plus deduplication and normalization',
+        ],
       },
       {
         title: 'El Hornero - Salesmanago Consultancy',
         area: 'E-commerce / Restaurants',
         kind: 'Marketing Automation / Consultancy',
-        stack: ['Salesmanago', 'Data Mapping'],
+        stack: ['SALESmanago', 'WhatsApp', 'Make', 'Data Mapping'],
         country: 'Panama',
         flag: '🇵🇦',
+        summary:
+          'Sales-funnel automation for a restaurant, through Kuno Digital: leads tagged automatically from their WhatsApp replies and moved through the funnel by bots, instead of by hand.',
       },
       {
         title: 'Caribescorts - Web App',

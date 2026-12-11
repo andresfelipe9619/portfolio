@@ -461,15 +461,15 @@
         "context": "Kuno Digital, una agencia de marketing en Panamá, me trajo como su consultor técnico senior: integraciones de CRM, WhatsApp y automatización de marketing para sus clientes, desde hoteles en Panamá hasta restaurantes en Ecuador y Colombia.",
         "decision": "Elegí según el problema entre Make, Dapta y plugins propios; convertí lo que funcionaba en plantillas y procesos reutilizables, y acompañé al equipo de operaciones.",
         "against": "Forzar una sola plataforma para todos los problemas porque era la que ya se pagaba.",
-        "result": "Implementaciones para clientes armadas con piezas probadas, no desde cero.",
+        "result": "Implementaciones armadas con piezas probadas, cada lead trazable en vez de perdido, y un equipo que opera los flujos sin mí.",
         "placeholder": "[PLACEHOLDER: tiempo ahorrado por cliente, o número de plantillas reutilizables]"
       },
       "brooklyn": {
         "hook": "Yo he sido quien responde las preguntas de los inversionistas.",
-        "context": "En Brooklyn Vendor Assurance, un SaaS regtech, fui el líder técnico cuando los inversionistas hicieron su due diligence técnica.",
+        "context": "En Brooklyn Vendor Assurance, un SaaS regtech de riesgo de proveedores y cumplimiento que usan empresas reguladas como bancos, fui el líder técnico cuando los inversionistas hicieron su due diligence técnica.",
         "decision": "Rediseñé la infraestructura con controles de seguridad de AWS y un SDLC seguro bajo SOC 2, ajusté la arquitectura y llevé IA generativa (AWS Bedrock) a producción para evaluar riesgo de proveedores.",
         "against": "Tratar la due diligence como una presentación y no como un sistema que tiene que aguantar preguntas.",
-        "result": "~30% menos en la factura de AWS y 90% menos vulnerabilidades. Así que cuando audito tu sistema, sé lo que va a preguntar el otro lado.",
+        "result": "~30% menos en la factura de infraestructura y ~80% de las vulnerabilidades cerradas. Así que cuando audito tu sistema, sé lo que va a preguntar el otro lado.",
         "placeholder": "[PLACEHOLDER: la pregunta de un inversionista que te sorprendió, y tu respuesta]"
       }
     }

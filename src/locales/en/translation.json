@@ -461,15 +461,15 @@
         "context": "Kuno Digital, a marketing agency in Panama, brought me in as its senior technical consultant: CRM, WhatsApp and marketing automation for its clients, from hotels in Panama to restaurants in Ecuador and Colombia.",
         "decision": "Chose per problem between Make, Dapta and custom-built plugins, then turned what worked into reusable templates and processes, and mentored the ops team.",
         "against": "Forcing one platform onto every problem because it was the one already paid for.",
-        "result": "Client setups built from proven pieces instead of from scratch.",
+        "result": "Client setups built from proven pieces, every lead traceable instead of lost, and a team that runs the flows without me.",
         "placeholder": "[PLACEHOLDER: time saved per client setup, or number of reusable templates]"
       },
       "brooklyn": {
         "hook": "I've been the one answering the investors' questions.",
-        "context": "At Brooklyn Vendor Assurance, a regtech SaaS, I was technical lead when investors ran their technical due diligence.",
+        "context": "At Brooklyn Vendor Assurance, a regtech SaaS for vendor risk and compliance used by regulated enterprises such as banks, I was technical lead when investors ran their technical due diligence.",
         "decision": "Redesigned infrastructure with AWS security controls and a secure SDLC under SOC 2, right-sized the architecture, and brought generative AI (AWS Bedrock) into production for vendor risk assessments.",
         "against": "Treating due diligence as a slide deck instead of a system that has to survive questions.",
-        "result": "~30% off the AWS bill and 90% fewer security vulnerabilities. So when I audit your system, I know what the other side will ask.",
+        "result": "~30% off the infrastructure bill and ~80% of security vulnerabilities closed. So when I audit your system, I know what the other side will ask.",
         "placeholder": "[PLACEHOLDER: the one investor question that surprised you, and your answer]"
       }
     }
