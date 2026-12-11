@@ -148,7 +148,11 @@ describe('Home page', () => {
     expect(card).toHaveAttribute('tabindex', '0');
     fireEvent.keyDown(card, { key: 'Enter' });
 
-    expect(await screen.findByRole('dialog')).toHaveTextContent('Test Project');
+    // The dialog is a lazy chunk; on a cold, coverage-instrumented CI runner
+    // its first import can take longer than findBy's default second.
+    expect(
+      await screen.findByRole('dialog', undefined, { timeout: 5_000 }),
+    ).toHaveTextContent('Test Project');
   });
 
   // The "virus scan" is the joke; the résumé at the end is the point. It now
