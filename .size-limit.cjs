@@ -49,7 +49,10 @@ module.exports = [
     // copy (~3 kB brotli each). A visitor downloads one of them, never all
     // three, so the real cost per visit is ~3 kB. Removing the unused skills
     // and OSS-highlight copy clawed back ~1 kB of it.
-    limit: '146 kB',
+    // 146 → 200 kB, approved by Andrés (Dec 2026) so the project globe can
+    // tell fuller client stories. These chunks load on demand, never before
+    // first render; the critical-path budget above is unchanged.
+    limit: '200 kB',
   },
   {
     name: 'Styles',

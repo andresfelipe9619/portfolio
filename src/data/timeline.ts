@@ -608,6 +608,7 @@ export const TIMELINE_DATA: {
         stack: [
           'Make (Integromat)',
           'Dapta',
+          'SALESmanago',
           'Google Tag Manager',
           'Webhook Workers',
         ],
