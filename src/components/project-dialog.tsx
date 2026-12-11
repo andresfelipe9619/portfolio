@@ -11,6 +11,7 @@ import { type FlattenedItem } from '@/lib/timeline';
 import { ExternalLink, QuoteIcon, BookOpen } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { ShimmerButton } from '@/components/magicui/shimmer-button';
+import { useTranslation } from 'react-i18next';
 
 interface ProjectDialogProps {
   open: boolean;
@@ -20,8 +21,16 @@ interface ProjectDialogProps {
 
 const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   if (!project) return null;
+
+  // Challenges and solutions are written as pairs: the story is the problem
+  // and what was done about it, side by side.
+  const hardParts = (project.challenges ?? []).map((challenge, i) => ({
+    challenge,
+    solution: project.solutions?.[i],
+  }));
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -41,10 +50,12 @@ const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
           </DialogDescription>
         </DialogHeader>
         <div className="mt-4 space-y-4 text-sm leading-relaxed">
-          {project.summary && <p>{project.summary}</p>}
+          {(project.summary || project.description) && (
+            <p>{project.summary ?? project.description}</p>
+          )}
           {project.stack?.length ? (
             <div>
-              <h4 className="font-medium">Tech Stack</h4>
+              <h4 className="font-medium">{t('projectDialog.stack')}</h4>
               <div className="mt-1 flex flex-wrap gap-1">
                 {project.stack.map((tech) => (
                   <Badge key={tech} variant="outline">
@@ -56,7 +67,7 @@ const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
           ) : null}
           {project.objectives && project.objectives.length > 0 && (
             <div>
-              <h4 className="font-medium">Objectives</h4>
+              <h4 className="font-medium">{t('projectDialog.objectives')}</h4>
               <ul className="mt-1 list-disc list-inside space-y-1">
                 {project.objectives.map((obj) => (
                   <li key={obj}>{obj}</li>
@@ -64,9 +75,29 @@ const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
               </ul>
             </div>
           )}
+          {hardParts.length > 0 && (
+            <div>
+              <h4 className="font-medium">{t('projectDialog.hardPart')}</h4>
+              <ul className="mt-2 space-y-3">
+                {hardParts.map(({ challenge, solution }) => (
+                  <li key={challenge}>
+                    <p className="text-white/90">{challenge}</p>
+                    {solution && (
+                      <p className="mt-1 text-white/65">
+                        <span className="text-blue-300 after:content-[':']">
+                          {t('stories.labels.decision')}
+                        </span>{' '}
+                        {solution}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {project.achievements && project.achievements.length > 0 && (
             <div>
-              <h4 className="font-medium">Achievements</h4>
+              <h4 className="font-medium">{t('stories.labels.result')}</h4>
               <ul className="mt-1 list-disc list-inside space-y-1">
                 {project.achievements.map((ach) => (
                   <li key={ach}>{ach}</li>
@@ -76,7 +107,7 @@ const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
           )}
           {project.links && project.links.length > 0 && (
             <div>
-              <h4 className="font-medium">Links</h4>
+              <h4 className="font-medium">{t('projectDialog.links')}</h4>
               <ul className="mt-1 space-y-1">
                 {project.links.map((link) => (
                   <li key={link.href}>
@@ -123,7 +154,7 @@ const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
               >
                 <span className="flex items-center gap-2 whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
                   <BookOpen className="h-5 w-5" />
-                  Read Full Deep Dive
+                  {t('projectDialog.deepDive')}
                 </span>
               </ShimmerButton>
             </div>

@@ -61,6 +61,7 @@ const AboutOrigin = lazy(() =>
   import('@/sections/about-origin').then((m) => ({ default: m.AboutOrigin })),
 );
 const ProjectDialog = lazy(() => import('@/components/project-dialog'));
+const ExperienceRoulette = lazy(() => import('@/sections/experience-roulette'));
 
 /** TypingAnimation brings its own size and 5rem line height; the hero sets both. */
 const HERO_TYPE =
@@ -322,6 +323,15 @@ export default function Home() {
         <div className={OFFSCREEN}>
           <Suspense fallback={<div className="h-[800px]" />}>
             <JudgmentStories />
+          </Suspense>
+        </div>
+
+        {/* 6b. The breadth behind the stories: every project on the globe,
+            each one opening its story. Proof, so it sits after the stories
+            rather than competing with the hero. */}
+        <div className={OFFSCREEN}>
+          <Suspense fallback={<div className="h-[700px]" />}>
+            <ExperienceRoulette />
           </Suspense>
         </div>
 

@@ -45,8 +45,8 @@
       "answer": "Within 24 hours you get a short written summary of what we discussed. If a Reality Check makes sense, it comes with a fixed price and dates. If it doesn't, I'll say so, and you keep the recommendations."
     }
   ],
-  "timelineTitle": "Timeline",
-  "timelineSubtitle": "Hover left column to scroll it — the globe on the right follows.",
+  "timelineTitle": "Every project, on the map",
+  "timelineSubtitle": "Scroll the list and the globe follows. Click a project for its story.",
   "viewAllProjects": "View All Projects",
   "timelineCountries": "12 countries (and counting)",
   "projectsTitle": "Projects",
@@ -549,5 +549,12 @@
     "ctaTitle": "Did three or more of these make you nervous?",
     "ctaBody": "That's normal, and it's what the Reality Check is for. Start with a free 30-min fit call.",
     "cta": "Book a 30-min fit call"
+  },
+  "projectDialog": {
+    "stack": "Tech stack",
+    "objectives": "What it had to do",
+    "hardPart": "The hard part",
+    "links": "Links",
+    "deepDive": "Read the full deep dive"
   }
 }

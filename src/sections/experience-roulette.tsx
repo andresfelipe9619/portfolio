@@ -144,9 +144,10 @@ export default function ExperienceRoulette({
                       </span>
                     </div>
                   )}
-                  <div
+                  <button
+                    type="button"
                     className={cn(
-                      'snap-center grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-xl px-3 transition-all cursor-pointer select-none',
+                      'snap-center grid w-full grid-cols-[auto_1fr_auto] items-center gap-3 rounded-xl px-3 transition-all cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300',
                       'min-h-[96px] py-2', // row height
                       isActive
                         ? 'bg-white/5 ring-1 ring-white/10 opacity-100 scale-[1.00]'
@@ -155,6 +156,10 @@ export default function ExperienceRoulette({
                           : 'opacity-30 scale-[0.975]',
                     )}
                     onClick={() => handleProjectClick(it)}
+                    // Keyboard users move the globe too, not just scrollers.
+                    onFocus={(e) =>
+                      e.currentTarget.scrollIntoView({ block: 'center' })
+                    }
                   >
                     <span className="relative mr-1 block size-2 rounded-full bg-white/70 shadow-[0_0_10px_rgba(255,255,255,0.5)]" />
                     <div className="text-left">
@@ -184,7 +189,7 @@ export default function ExperienceRoulette({
                     <div className="text-right text-sm text-white/70 font-medium">
                       {it.flag ?? ''} {it.location || it.country || ''}
                     </div>
-                  </div>
+                  </button>
                 </div>
               );
             })}

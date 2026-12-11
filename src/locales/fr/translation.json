@@ -45,8 +45,8 @@
       "answer": "Sous 24 heures, vous recevez un court résumé écrit. Si un Reality Check a du sens, il arrive avec un prix fixe et des dates. Sinon, je vous le dis, et vous gardez les recommandations."
     }
   ],
-  "timelineTitle": "Chronologie",
-  "timelineSubtitle": "Survolez la colonne de gauche pour la faire défiler — le globe à droite suit.",
+  "timelineTitle": "Chaque projet, sur la carte",
+  "timelineSubtitle": "Faites défiler la liste, le globe suit. Cliquez sur un projet pour son histoire.",
   "viewAllProjects": "Voir tous les projets",
   "timelineCountries": "12 pays (et ça continue)",
   "projectsTitle": "Projets",
@@ -546,5 +546,12 @@
     "ctaTitle": "Au moins trois de ces points vous inquiètent ?",
     "ctaBody": "C'est normal, et c'est à ça que sert le Reality Check. Commencez par un appel gratuit de 30 minutes.",
     "cta": "Réserver un appel de 30 min"
+  },
+  "projectDialog": {
+    "stack": "Technologies",
+    "objectives": "Ce qu’il devait faire",
+    "hardPart": "La partie difficile",
+    "links": "Liens",
+    "deepDive": "Lire l’étude complète"
   }
 }

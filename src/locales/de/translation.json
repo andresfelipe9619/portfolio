@@ -45,8 +45,8 @@
       "answer": "Innerhalb von 24 Stunden erhalten Sie eine kurze schriftliche Zusammenfassung. Wenn ein Reality Check sinnvoll ist, kommt er mit Festpreis und Terminen. Wenn nicht, sage ich es Ihnen, und Sie behalten die Empfehlungen."
     }
   ],
-  "timelineTitle": "Zeitachse",
-  "timelineSubtitle": "Fahren Sie über die linke Spalte, um zu scrollen — der Globus rechts folgt.",
+  "timelineTitle": "Jedes Projekt auf der Karte",
+  "timelineSubtitle": "Scrollen Sie, der Globus folgt. Klicken Sie auf ein Projekt für seine Geschichte.",
   "viewAllProjects": "Alle Projekte anzeigen",
   "timelineCountries": "12 Länder (Tendenz steigend)",
   "projectsTitle": "Projekte",
@@ -546,5 +546,12 @@
     "ctaTitle": "Bei drei oder mehr Punkten ein mulmiges Gefühl?",
     "ctaBody": "Das ist normal, und genau dafür gibt es den Reality Check. Starten Sie mit einem kostenlosen 30-Minuten-Gespräch.",
     "cta": "30-Min-Kennenlerngespräch buchen"
+  },
+  "projectDialog": {
+    "stack": "Tech-Stack",
+    "objectives": "Was es leisten musste",
+    "hardPart": "Der schwierige Teil",
+    "links": "Links",
+    "deepDive": "Die ganze Fallstudie lesen"
   }
 }
