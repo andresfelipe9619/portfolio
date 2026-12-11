@@ -605,7 +605,12 @@ export const TIMELINE_DATA: {
         title: 'Kuno Digital - Make & CRM Integrations',
         area: 'Marketing',
         kind: 'CRM / Automation',
-        stack: ['Make (Integromat)', 'REST APIs', 'Webhook Workers'],
+        stack: [
+          'Make (Integromat)',
+          'Dapta',
+          'Google Tag Manager',
+          'Webhook Workers',
+        ],
         country: 'Panama',
         flag: '🇵🇦',
         client: 'Kuno Digital',
@@ -721,6 +726,17 @@ export const TIMELINE_DATA: {
       },
     ],
     '2026': [
+      {
+        title: 'ITAPP - Security Advisory & Hardening',
+        area: 'SaaS',
+        kind: 'Security / Consulting',
+        stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Docker', 'Cloudflare'],
+        country: 'Panama',
+        flag: '🇵🇦',
+        client: 'ITAPP',
+        summary:
+          'Security advisory for a digital business-card SaaS: an audit, a clean move to new infrastructure with hardened servers and rotated secrets, and the technical answers for a due-diligence review.',
+      },
       {
         title: 'Open Source: Personal Portfolio',
         area: 'Portfolio',

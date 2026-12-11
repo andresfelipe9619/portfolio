@@ -447,15 +447,15 @@
       },
       "factoring": {
         "hook": "Le serveur le moins cher est celui qui est éteint.",
-        "context": "Factoring Abogados avait besoin d'un SaaS multi-tenant pour automatiser le suivi de dossiers judiciaires, utilisé par courtes périodes, quelques fois par jour.",
+        "context": "Factoring Abogados avait besoin d'un SaaS multi-tenant pour environ 500 dossiers judiciaires que plusieurs personnes vérifiaient à la main chaque jour, sans savoir si quelque chose avait changé. Un usage par courtes rafales.",
         "decision": "Des AWS Lambdas pilotées par événements (avec Cognito, SNS et RDS), pour que le système ne coûte que lorsqu'il est utilisé.",
         "against": "La configuration par défaut « un serveur allumé toute la journée », facturé 24 h/24 pour quelques minutes de travail.",
-        "result": "Une plateforme multi-tenant sécurisée, livrée à temps, qui dort quand le cabinet dort.",
+        "result": "Plus personne ne vérifie ~500 dossiers à la main : la plateforme prévient l'équipe quand l'un d'eux change. Livré à temps, et elle dort quand le cabinet dort.",
         "placeholder": "[PLACEHOLDER : coût mensuel estimé vs. l'alternative toujours allumée]"
       },
       "kuno": {
         "hook": "L'outil, on l'a choisi en dernier.",
-        "context": "Kuno Digital, une agence marketing au Panama, m'a fait venir comme consultant technique senior : intégrations CRM, WhatsApp et automatisation marketing pour ses clients.",
+        "context": "Kuno Digital, une agence marketing au Panama, m'a fait venir comme consultant technique senior : intégrations CRM, WhatsApp et automatisation marketing pour ses clients, des hôtels au Panama aux restaurants en Équateur et en Colombie.",
         "decision": "Choix au cas par cas entre Make, Dapta et des plugins sur mesure, puis transformation de ce qui marchait en modèles et processus réutilisables, et formation de l'équipe ops.",
         "against": "Imposer une seule plateforme à tous les problèmes parce que c'était celle déjà payée.",
         "result": "Des mises en place clients construites à partir de briques éprouvées plutôt que de zéro.",

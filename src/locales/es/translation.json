@@ -450,15 +450,15 @@
       },
       "factoring": {
         "hook": "El servidor más barato es el que no está encendido.",
-        "context": "Factoring Abogados necesitaba un SaaS multi-tenant para automatizar trabajo de procesos judiciales. Se usaría en ratos cortos, unas pocas veces al día.",
+        "context": "Factoring Abogados necesitaba un SaaS multi-tenant para unos 500 procesos judiciales que varias personas revisaban a mano cada día, sin saber si algo había cambiado. Se usaría en ráfagas cortas.",
         "decision": "AWS Lambdas basadas en eventos (con Cognito, SNS y RDS), para que el sistema solo cueste mientras alguien lo usa.",
         "against": "La configuración por defecto de \"un servidor encendido todo el día\", facturando 24/7 por minutos de trabajo.",
-        "result": "Una plataforma multi-tenant segura, entregada a tiempo, que duerme cuando la firma duerme.",
+        "result": "Ya nadie revisa ~500 procesos a mano: la plataforma avisa al equipo cuando uno cambia. Entregado a tiempo, y duerme cuando la firma duerme.",
         "placeholder": "[PLACEHOLDER: costo mensual estimado vs. la alternativa siempre encendida]"
       },
       "kuno": {
         "hook": "Elegir la herramienta fue lo último.",
-        "context": "Kuno Digital, una agencia de marketing en Panamá, me trajo como su consultor técnico senior: integraciones de CRM, WhatsApp y automatización de marketing para sus clientes.",
+        "context": "Kuno Digital, una agencia de marketing en Panamá, me trajo como su consultor técnico senior: integraciones de CRM, WhatsApp y automatización de marketing para sus clientes, desde hoteles en Panamá hasta restaurantes en Ecuador y Colombia.",
         "decision": "Elegí según el problema entre Make, Dapta y plugins propios; convertí lo que funcionaba en plantillas y procesos reutilizables, y acompañé al equipo de operaciones.",
         "against": "Forzar una sola plataforma para todos los problemas porque era la que ya se pagaba.",
         "result": "Implementaciones para clientes armadas con piezas probadas, no desde cero.",

@@ -447,15 +447,15 @@
       },
       "factoring": {
         "hook": "Der günstigste Server ist der, der nicht läuft.",
-        "context": "Factoring Abogados brauchte ein mandantenfähiges SaaS zur Automatisierung von Gerichtsverfahren, genutzt in kurzen Phasen, ein paar Mal am Tag.",
+        "context": "Factoring Abogados brauchte ein mandantenfähiges SaaS für rund 500 Gerichtsverfahren, die mehrere Leute täglich von Hand prüften, ohne zu wissen, ob sich etwas geändert hatte. Genutzt in kurzen Schüben.",
         "decision": "Ereignisgesteuerte AWS Lambdas (mit Cognito, SNS und RDS), damit das System nur Geld kostet, während es genutzt wird.",
         "against": "Das Standard-Setup „ein Server, der den ganzen Tag läuft“, das rund um die Uhr für Minuten Arbeit abrechnet.",
-        "result": "Eine sichere, mandantenfähige Plattform, pünktlich geliefert, die schläft, wenn die Kanzlei schläft.",
+        "result": "Niemand prüft mehr ~500 Verfahren von Hand: Die Plattform meldet dem Team, wenn sich eines ändert. Pünktlich geliefert, und sie schläft, wenn die Kanzlei schläft.",
         "placeholder": "[PLACEHOLDER: geschätzte Monatskosten vs. die Always-on-Alternative]"
       },
       "kuno": {
         "hook": "Das Werkzeug kam zuletzt.",
-        "context": "Kuno Digital, eine Marketingagentur in Panama, holte mich als Senior Technical Consultant: CRM-, WhatsApp- und Marketing-Automation-Integrationen für ihre Kunden.",
+        "context": "Kuno Digital, eine Marketingagentur in Panama, holte mich als Senior Technical Consultant: CRM-, WhatsApp- und Marketing-Automatisierung für ihre Kunden, von Hotels in Panama bis zu Restaurants in Ecuador und Kolumbien.",
         "decision": "Je nach Problem zwischen Make, Dapta und eigenen Plugins gewählt, Bewährtes in wiederverwendbare Vorlagen und Prozesse überführt und das Ops-Team geschult.",
         "against": "Eine einzige Plattform für jedes Problem zu erzwingen, nur weil sie schon bezahlt war.",
         "result": "Kunden-Setups aus erprobten Bausteinen statt jedes Mal von Grund auf.",
