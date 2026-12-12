@@ -9,6 +9,7 @@ const work = [
       SKILLS_DICT.NODEJS,
       SKILLS_DICT.POSTGRESQL,
       SKILLS_DICT.STRIPE,
+      'HubSpot',
       SKILLS_DICT.TWILIO,
     ],
     location: 'Remote',
@@ -17,7 +18,7 @@ const work = [
     start: 'Sept 2025',
     end: 'February 2026',
     description:
-      'MVP to Market-Fit: Partnered with the technical founders of a B2B SaaS billing platform, translating complex business logic into a scalable React/Node.js stack. Engineered mission-critical integrations with Stripe, Twilio, Segment, and Salesforce. Designed robust REST/GraphQL APIs and PostgreSQL schemas optimized for high-velocity startup iterations.',
+      'Quote-to-Cash Platform: Full-stack product engineer on a billing platform for B2B companies (quotes, invoices, subscriptions, payments). Built self sign-up, so new customers create their organization already connected to Stripe and HubSpot instead of being onboarded by hand. Added kill switches and feature flags, hardened webhooks with retries and exponential backoff, and took on-call shifts with Incident.io, writing the post-mortems.',
   },
   {
     company: 'HireWorks — Client: Benekiva',

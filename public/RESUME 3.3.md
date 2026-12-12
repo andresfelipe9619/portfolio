@@ -21,9 +21,9 @@ Experienced in leading production systems within SOC 2–regulated environments,
 
 **Product Engineer (Contract)** **HireWorks — Client: Turnstile** · Sept 2025 – February 2026 · Remote
 
-- **MVP to Market-Fit:** Partnered with technical founders of a B2B SaaS billing platform, translated complex business logic into a scalable React/Node.js stack.
-- **Third-Party Orchestration:** Engineered mission-critical integrations with Stripe, Twilio, Segment, and Salesforce to drive product functionality and user growth.
-- **Backend Architecture:** Designed robust REST/GraphQL APIs and PostgreSQL schemas optimized for high-velocity startup iterations and system reliability.
+- **Self Sign-Up:** Built the self-serve onboarding of a B2B quote-to-cash platform (quotes, invoices, subscriptions, payments): new customers create their organization already connected to **Stripe** and **HubSpot**, replacing manual setup by the team.
+- **Safe Releases:** Put delicate billing features behind kill switches and feature flags, and hardened Stripe, Twilio and HubSpot webhooks with retries and exponential backoff.
+- **On-Call:** Took on-call shifts with alerts routed to Slack and **Incident.io**, and wrote the post-mortems.
 
 **Senior Full-Stack Engineer (Contract)** **HireWorks — Client: Benekiva** · Apr 2025 – Sept 2025 · Remote
 
