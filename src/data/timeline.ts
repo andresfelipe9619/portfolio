@@ -545,37 +545,6 @@ export const TIMELINE_DATA: {
           'Evaluation and optimization of a Node.js + React + Dato CMS project, including a training plan for the client team.',
       },
       {
-        title: 'Freelaw - Docker Implementation',
-        area: 'Legal',
-        kind: 'DevOps / Containerization',
-        stack: ['Docker', 'Python', 'Selenium', 'Firefox'],
-        country: 'Chile',
-        flag: '🇨🇱',
-
-        client: 'Guillermo Piedrabuena',
-        location: 'Chile',
-        date: '2023',
-        role: 'DevOps Engineer / Containerization Engineer',
-        links: [{ label: 'Website', href: 'http://freelaw.cl' }],
-
-        summary:
-          'Containerization of a Python+Selenium scraper using Docker with a custom selenium/standalone-firefox image.',
-        achievements: [
-          'Reproducible execution across environments.',
-          'Solved Selenium ↔ Firefox communication issues in Docker.',
-          'Improved scraper performance and efficiency.',
-          'Simplified deployment and management.',
-        ],
-        challenges: [
-          'Cross-component communication inside Docker.',
-          'Optimizing image size and performance.',
-        ],
-        testimonial:
-          '“Hiring Andrés was a huge help, professional and skilled. Thanks to him, my project reached a more professional level. Highly recommended.”',
-        description: 'Dockerized Python+Selenium scraper with optimized image.',
-        tags: ['Docker', 'Automation'],
-      },
-      {
         title: 'Javeriana - Mobile App',
         area: 'Education',
         kind: 'Mobile App',
@@ -649,6 +618,37 @@ export const TIMELINE_DATA: {
         flag: '🇵🇦',
         client: 'Kuno Digital',
         period: '2023 – 2024',
+      },
+      {
+        title: 'Freelaw - Docker Implementation',
+        area: 'Legal',
+        kind: 'DevOps / Containerization',
+        stack: ['Docker', 'Python', 'Selenium', 'Firefox'],
+        country: 'Chile',
+        flag: '🇨🇱',
+
+        client: 'Guillermo Piedrabuena',
+        location: 'Chile',
+        date: '2023',
+        role: 'DevOps Engineer / Containerization Engineer',
+        links: [{ label: 'Website', href: 'http://freelaw.cl' }],
+
+        summary:
+          'Containerization of a Python+Selenium scraper using Docker with a custom selenium/standalone-firefox image.',
+        achievements: [
+          'Reproducible execution across environments.',
+          'Solved Selenium ↔ Firefox communication issues in Docker.',
+          'Improved scraper performance and efficiency.',
+          'Simplified deployment and management.',
+        ],
+        challenges: [
+          'Cross-component communication inside Docker.',
+          'Optimizing image size and performance.',
+        ],
+        testimonial:
+          '“Hiring Andrés was a huge help, professional and skilled. Thanks to him, my project reached a more professional level. Highly recommended.”',
+        description: 'Dockerized Python+Selenium scraper with optimized image.',
+        tags: ['Docker', 'Automation'],
       },
     ],
 
