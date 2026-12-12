@@ -1,6 +1,5 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Card, CardContent } from '@/components/ui/card';
-import { DATA } from '@/data/resume';
 import { ShimmerButton } from '@/components/magicui/shimmer-button';
 import {
   Accordion,
@@ -9,15 +8,13 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Quote as QuoteIcon } from 'lucide-react';
-import { GLOBE_CONFIG } from '@/components/constants';
 import { TypingAnimation } from '@/components/magicui/typing-animation';
 import { Highlighter } from '@/components/magicui/highlighter.tsx';
 import { useEffect, useState, useMemo, Suspense, lazy } from 'react';
 import BlurFade from '@/components/magicui/blur-fade.tsx';
 import { RainbowButton } from '@/components/magicui/rainbow-button.tsx';
-import { AuroraText } from '@/components/magicui/aurora-text';
 import { logEvent } from '@/lib/ga';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { TESTIMONIALS, TIMELINE_DATA, type Testimonial } from '@/data/timeline';
 import { flattenTimeline, type FlattenedItem } from '@/lib/timeline';
 import { Marquee } from '@/components/magicui/marquee';
@@ -26,17 +23,12 @@ import { useReducedMotion } from 'motion/react';
 import { Seo } from '@/components/seo';
 import { useDecorativeEffects } from '@/hooks/use-decorative-effects';
 import { showEasterEggToast } from '@/hooks/use-easter-egg';
+import { BOOKING_PATH } from '@/data/consulting';
+import { scrollToSection } from '@/lib/scroll';
+import { SituationPaths } from '@/sections/situation-paths';
 
-const Globe = lazy(() =>
-  import('@/components/magicui/globe').then((m) => ({ default: m.Globe })),
-);
 const Footer = lazy(() =>
   import('@/sections/footer.tsx').then((m) => ({ default: m.Footer })),
-);
-const OssHighlights = lazy(() =>
-  import('@/sections/oss-highlights.tsx').then((m) => ({
-    default: m.OssHighlights,
-  })),
 );
 const FunnyVirusScanDialog = lazy(
   () => import('@/components/virus-scan-dialog.tsx'),
@@ -51,15 +43,29 @@ const ClientMarqueeSection = lazy(() =>
     default: m.ClientMarqueeSection,
   })),
 );
-const SkillsSection = lazy(() =>
-  import('@/sections/skills').then((m) => ({
-    default: m.SkillsSection,
+const Beliefs = lazy(() =>
+  import('@/sections/beliefs').then((m) => ({ default: m.Beliefs })),
+);
+const OfferLadder = lazy(() =>
+  import('@/sections/offer-ladder').then((m) => ({ default: m.OfferLadder })),
+);
+const Process = lazy(() =>
+  import('@/sections/process').then((m) => ({ default: m.Process })),
+);
+const JudgmentStories = lazy(() =>
+  import('@/sections/judgment-stories').then((m) => ({
+    default: m.JudgmentStories,
   })),
 );
-const ExperienceRoulette = lazy(
-  () => import('@/sections/experience-roulette.tsx'),
+const AboutOrigin = lazy(() =>
+  import('@/sections/about-origin').then((m) => ({ default: m.AboutOrigin })),
 );
 const ProjectDialog = lazy(() => import('@/components/project-dialog'));
+const ExperienceRoulette = lazy(() => import('@/sections/experience-roulette'));
+
+/** TypingAnimation brings its own size and 5rem line height; the hero sets both. */
+const HERO_TYPE =
+  'text-4xl font-semibold leading-[1.1] sm:text-6xl md:text-7xl';
 
 /** Milliseconds per character when the hero types. */
 const TYPE_MS = 60;
@@ -72,6 +78,11 @@ const TYPE_MS = 60;
 const OFFSCREEN =
   '[content-visibility:auto] [contain-intrinsic-size:auto_800px]';
 
+/**
+ * The page follows the message sequence (landing-kb: message-sequence):
+ * the visitor's problem → three ways in → what I believe → offers → process
+ * → proof → who I am → questions → the same next step again.
+ */
 export default function Home() {
   const { t } = useTranslation();
 
@@ -93,23 +104,22 @@ export default function Home() {
   );
 
   const navigate = useNavigate();
-  const globalCompanies = t('globalCompanies');
-  const toBuildWhatOthers = t('toBuildWhatOthers');
-  const cant = t('cant');
+  const line1 = t('hero.line1');
+  const line2 = t('hero.line2');
+  const punch = t('hero.punch');
 
-  // The headline's first line is there from the first frame: it's the largest
-  // thing on the page, so when it appears is when the page feels loaded. The
-  // rest types out as setup and punchline in about two seconds. It used to
-  // type the whole sentence at 100 ms a letter, hold back everything else and
-  // lock scrolling until it finished, which was 6.5 s on a first visit.
+  // The first line is there from the first frame: it's the largest thing on
+  // the page, so when it appears is when the page feels loaded. The rest types
+  // out as setup and punchline in about a second and a half.
   const setupAt = 250;
-  const punchlineAt = setupAt + toBuildWhatOthers.length * TYPE_MS + 200;
-  const introDoneAt = punchlineAt + cant.length * TYPE_MS + 300;
+  const punchlineAt = setupAt + line2.length * TYPE_MS + 150;
+  const introDoneAt = punchlineAt + punch.length * TYPE_MS + 250;
 
   const FAQ_ITEMS = t('faq', { returnObjects: true }) as
     | Array<{ id?: string; question: string; answer: string }>
     | string;
   const typedFaqItems = Array.isArray(FAQ_ITEMS) ? FAQ_ITEMS : [];
+  const half = Math.ceil(typedFaqItems.length / 2);
   const HERO_STATS = t('heroStats', { returnObjects: true }) as
     | Array<{ value: string; label: string }>
     | string;
@@ -125,13 +135,16 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // The joke used to be the whole button: a dialog that said "just scroll
-  // down" and went nowhere. Now the button does the scrolling, and the joke
-  // rides along as a toast.
-  function handleExploreClick() {
-    document.getElementById('explore')?.scrollIntoView({
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-    });
+  // Every "book" button goes straight to the booking page. No confetti delay:
+  // jokes never stand between a visitor and the thing they asked for.
+  function handleBookClick(where: string) {
+    logEvent('Contact', 'Intent', where);
+    navigate(BOOKING_PATH);
+  }
+
+  // The button does the scrolling; the joke rides along as a toast.
+  function handleSeeOffersClick() {
+    scrollToSection('offers');
     showEasterEggToast(
       'explore-universe',
       t('exploreToast.title'),
@@ -144,45 +157,6 @@ export default function Home() {
     setShowVirusScan(true);
   }
 
-  function handleLetsTalkClick() {
-    import('canvas-confetti').then((module) => {
-      const confetti = module.default;
-      const end = Date.now() + 2 * 1000; // 2 seconds
-      const colors = ['#a786ff', '#fd8bbc', '#eca184', '#f8deb1'];
-
-      const frame = () => {
-        if (Date.now() > end) return;
-
-        confetti({
-          particleCount: 2,
-          angle: 60,
-          spread: 55,
-          startVelocity: 60,
-          origin: { x: 0, y: 0.5 },
-          colors: colors,
-          disableForReducedMotion: true,
-        });
-        confetti({
-          particleCount: 2,
-          angle: 120,
-          spread: 55,
-          startVelocity: 60,
-          origin: { x: 1, y: 0.5 },
-          colors: colors,
-          disableForReducedMotion: true,
-        });
-
-        requestAnimationFrame(frame);
-      };
-
-      frame();
-      setTimeout(() => {
-        logEvent('Contact', 'Intent', "Let's Talk Button");
-        navigate('/contact');
-      }, 1000);
-    });
-  }
-
   const handleTestimonialClick = (testimonial: Testimonial) => {
     const project = items.find(
       (item) => item.testimonial === testimonial.quote,
@@ -192,6 +166,9 @@ export default function Home() {
       setShowProjectDialog(true);
     }
   };
+
+  const fade = (ms: number) =>
+    skipAnimation ? 0.1 : (introDoneAt + ms) / 1000;
 
   return (
     <>
@@ -214,215 +191,198 @@ export default function Home() {
             project={selectedProject}
           />
         </Suspense>
-        <section id="hero" className="relative overflow-hidden py-24">
+
+        {/* 1. The visitor's problem (landing-kb: lead-with-problem-mirror) */}
+        <section
+          id="hero"
+          className="relative overflow-hidden pb-20 pt-20 sm:pt-28"
+        >
           {decor.particles && (
             <Suspense fallback={null}>
               <Particles
                 className="absolute inset-0 z-0"
-                quantity={100}
+                quantity={80}
                 ease={80}
                 color={'#fff'}
                 refresh
               />
             </Suspense>
           )}
-          <div className="relative z-10 mx-auto flex w-full max-w-none flex-col items-center px-6">
-            <div className="mx-auto max-w-4xl text-center h-60">
-              <TypingAnimation
-                disabled
-                className="text-4xl font-semibold tracking-tight sm:text-6xl md:text-7xl"
-              >
-                {globalCompanies}
-              </TypingAnimation>
-
-              <TypingAnimation
-                disabled={skipAnimation}
-                delay={skipAnimation ? 0 : setupAt}
-                duration={TYPE_MS}
-                className="text-4xl font-semibold tracking-tight sm:text-6xl md:text-7xl"
-              >
-                {toBuildWhatOthers}
-              </TypingAnimation>
-              <Highlighter
-                iterations={3}
-                action={'underline'}
-                inView={true}
-                delay={skipAnimation ? 0 : introDoneAt}
-              >
+          <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-6 text-center">
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-blue-300/80">
+              {t('hero.eyebrow')}
+            </p>
+            <h1 className="mt-6 tracking-tight">
+              {/* Screen readers get the sentence once, not letter by letter. */}
+              <span className="sr-only">{`${line1} ${line2} ${punch}`}</span>
+              <span aria-hidden className="block">
                 <TypingAnimation
-                  disabled={skipAnimation}
-                  delay={skipAnimation ? 0 : punchlineAt}
-                  duration={TYPE_MS}
-                  className="text-4xl font-semibold tracking-tight sm:text-6xl md:text-7xl"
+                  disabled
+                  as="span"
+                  className={`block ${HERO_TYPE}`}
                 >
-                  {cant}
+                  {line1}
                 </TypingAnimation>
-              </Highlighter>
-              <BlurFade
-                delay={skipAnimation ? 0.1 : (introDoneAt + 100) / 1000}
-                inView
-              >
-                <p className="mx-auto mt-10 max-w-4xl text-balance text-white/70 md:text-lg">
-                  {t('professionalTitle')}
-                </p>
-              </BlurFade>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <BlurFade
-                  delay={skipAnimation ? 0.25 : (introDoneAt + 250) / 1000}
-                  inView
-                >
-                  <ShimmerButton
-                    className="rounded-full px-6 py-3"
-                    onClick={handleExploreClick}
+                <span className={`mt-2 block min-h-[1.1em] ${HERO_TYPE}`}>
+                  <TypingAnimation
+                    as="span"
+                    disabled={skipAnimation}
+                    delay={skipAnimation ? 0 : setupAt}
+                    duration={TYPE_MS}
+                    className={HERO_TYPE}
                   >
-                    {t('exploreUniverse')}
-                  </ShimmerButton>
-                </BlurFade>
-                <BlurFade
-                  delay={skipAnimation ? 0.25 : (introDoneAt + 250) / 1000}
-                  inView
-                >
-                  <RainbowButton
-                    className="rounded-full px-6 py-3"
-                    onClick={handleResumeDownloadClick}
+                    {line2}
+                  </TypingAnimation>{' '}
+                  <Highlighter
+                    iterations={3}
+                    action={'underline'}
+                    inView={true}
+                    delay={skipAnimation ? 0 : introDoneAt}
                   >
-                    {t('downloadResume')}
-                  </RainbowButton>
-                </BlurFade>
-              </div>
-              <BlurFade
-                delay={skipAnimation ? 0.4 : (introDoneAt + 400) / 1000}
-                inView
-              >
-                <dl className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
-                  {heroStats.map((stat) => (
-                    <div
-                      key={stat.label}
-                      className="flex min-w-0 flex-col-reverse justify-end"
+                    <TypingAnimation
+                      as="span"
+                      disabled={skipAnimation}
+                      delay={skipAnimation ? 0 : punchlineAt}
+                      duration={TYPE_MS}
+                      className={HERO_TYPE}
                     >
-                      <dt className="text-balance text-xs uppercase tracking-wider text-white/50">
-                        {stat.label}
-                      </dt>
-                      <dd className="text-2xl font-semibold text-white sm:text-3xl">
-                        {stat.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </BlurFade>
-            </div>
-            <div className="mt-56 sm:mt-40 flex w-full flex-col items-center gap-6 ">
-              <div className="relative flex items-center justify-center overflow-hidden max-h-[30vh] pt-[32%]">
-                {decor.globe ? (
-                  <Suspense fallback={<div className="h-[400px]" />}>
-                    <Globe config={GLOBE_CONFIG} />
-                  </Suspense>
-                ) : (
-                  <div className="h-[400px]" />
-                )}
+                      {punch}
+                    </TypingAnimation>
+                  </Highlighter>
+                </span>
+              </span>
+            </h1>
+            <BlurFade delay={fade(100)} inView>
+              <p className="mx-auto mt-8 max-w-2xl text-balance text-white/75 md:text-lg">
+                {t('hero.sub')}
+              </p>
+            </BlurFade>
+            <BlurFade delay={fade(250)} inView>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <RainbowButton
+                  className="rounded-full px-6 py-3"
+                  onClick={() => handleBookClick('Hero')}
+                >
+                  {t('hero.ctaPrimary')}
+                </RainbowButton>
+                <ShimmerButton
+                  className="rounded-full px-6 py-3"
+                  onClick={handleSeeOffersClick}
+                >
+                  {t('hero.ctaSecondary')}
+                </ShimmerButton>
               </div>
-              <div className="pointer-events-none absolute inset-0 h-full bg-[radial-gradient(circle_at_50%_200%,rgba(0,0,0,0.2),rgba(255,255,255,0))]" />
-            </div>
+              <p className="mx-auto mt-4 max-w-md text-balance text-xs text-white/55">
+                {t('hero.ctaMicro')}
+              </p>
+            </BlurFade>
+            <BlurFade delay={fade(400)} inView>
+              <dl className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+                {heroStats.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="flex min-w-0 flex-col-reverse justify-end"
+                  >
+                    <dt className="text-balance text-xs uppercase tracking-wider text-white/50">
+                      {stat.label}
+                    </dt>
+                    <dd className="text-2xl font-semibold text-white sm:text-3xl">
+                      {stat.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </BlurFade>
           </div>
         </section>
 
-        {/* 2. Instant Authority (Client Marquee) */}
-        <div id="explore" className="scroll-mt-16" />
+        {/* 2. Three ways in (landing-kb: homepage-welcome-video-and-paths) */}
+        <SituationPaths />
+
+        {/* 3. Beliefs (landing-kb: brand-personality-from-beliefs) */}
+        <div className={OFFSCREEN}>
+          <Suspense fallback={<div className="h-[400px]" />}>
+            <Beliefs />
+          </Suspense>
+        </div>
+
+        {/* 4. Offers — rendered eagerly so the hero's "see how it works" and
+            the path buttons always have somewhere to scroll to. */}
+        <Suspense fallback={<div id="offers" className="h-[800px]" />}>
+          <OfferLadder />
+        </Suspense>
+
+        {/* 5. Process (landing-kb: name-your-process) */}
+        <div className={OFFSCREEN}>
+          <Suspense fallback={<div className="h-[600px]" />}>
+            <Process />
+          </Suspense>
+        </div>
+
+        {/* 6. Proof (landing-kb: credibility-show-judgment) */}
+        <div className={OFFSCREEN}>
+          <Suspense fallback={<div className="h-[800px]" />}>
+            <JudgmentStories />
+          </Suspense>
+        </div>
+
+        {/* 6b. The breadth behind the stories: every project on the globe,
+            each one opening its story. Proof, so it sits after the stories
+            rather than competing with the hero. */}
+        <div>
+          {/* Same height as the loaded section (measured: 940 px on a phone,
+              840 on desktop), so nothing below jumps when it arrives. */}
+          <Suspense fallback={<div className="h-[940px] md:h-[840px]" />}>
+            <ExperienceRoulette />
+          </Suspense>
+        </div>
+
+        {/* 7. Logos and what clients say */}
         <BlurFade delay={0.25} inView className={OFFSCREEN}>
           <Suspense fallback={<div className="h-[200px]" />}>
             <ClientMarqueeSection />
           </Suspense>
         </BlurFade>
 
-        {/* 3. The Journey (Experience Roulette) */}
-        <BlurFade delay={0.25} inView className={OFFSCREEN}>
-          <Suspense fallback={<div className="h-[400px]" />}>
-            <ExperienceRoulette />
-          </Suspense>
-        </BlurFade>
-
-        {/* 4. The Proof (OSS Highlights) */}
-        <BlurFade delay={0.25} inView className={OFFSCREEN}>
-          <Suspense fallback={<div className="h-[400px]" />}>
-            <OssHighlights />
-          </Suspense>
-        </BlurFade>
-
-        {/* 5. The Toolbox (Skills Section) */}
-        <BlurFade delay={0.25} inView className={OFFSCREEN}>
-          <Suspense fallback={<div className="h-[400px]" />}>
-            <SkillsSection />
-          </Suspense>
-        </BlurFade>
-
-        {/* 6. The Validation (Testimonials & Quote) */}
-        <BlurFade delay={0.25} inView className={OFFSCREEN}>
-          <div className="flex w-full flex-col items-center justify-center px-6 py-24 bg-gray-950">
-            <div className="relative max-w-4xl text-center">
-              <QuoteIcon className="absolute -top-12 -left-8 md:-left-16 h-24 w-24 text-white/5 -rotate-12 z-0" />
-              <QuoteIcon className="absolute -bottom-12 -right-8 md:-right-16 h-24 w-24 text-white/5 rotate-12 z-0" />
-
-              <div className="relative z-10 mb-8 flex items-center justify-center gap-4 text-blue-400/80 uppercase tracking-[0.3em] text-xs font-semibold">
-                <span className="h-[1px] w-12 bg-blue-400/30"></span>
-                {t('favoriteQuote.label')}
-                <span className="h-[1px] w-12 bg-blue-400/30"></span>
-              </div>
-
-              <blockquote className="relative z-10 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.3] text-white/90">
-                {t('favoriteQuote.before')}
-                <AuroraText>{t('favoriteQuote.highlight1')}</AuroraText>
-                {t('favoriteQuote.middle')}
-                <AuroraText>{t('favoriteQuote.highlight2')}</AuroraText>
-                {t('favoriteQuote.after')}
-              </blockquote>
-
-              <div className="relative z-10 mt-10">
-                <div className="inline-block rounded-full border border-white/10 bg-white/5 px-6 py-2 text-sm sm:text-base font-medium tracking-[0.2em] text-white/60 uppercase backdrop-blur-sm shadow-2xl">
-                  Jessica Gaston
-                </div>
-              </div>
-            </div>
-          </div>
-        </BlurFade>
-
         <BlurFade delay={0.25} inView className={OFFSCREEN}>
           <section id="testimonials" className="bg-gray-950 text-white py-16">
             <div className="mx-auto max-w-6xl px-6">
-              <h3 className="text-xl font-semibold">{t('testimonialTitle')}</h3>
+              <h2 className="text-xl font-semibold">{t('testimonialTitle')}</h2>
               <Marquee pauseOnHover className="mt-6">
-                {TESTIMONIALS.map((t, i) => (
+                {TESTIMONIALS.map((testimonial, i) => (
                   <Card
                     key={i}
                     // A clickable card has to be reachable without a mouse.
                     role="button"
                     tabIndex={0}
                     className="mx-4 w-80 border-white/10 bg-white/5 hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-white/60"
-                    onClick={() => handleTestimonialClick(t)}
+                    onClick={() => handleTestimonialClick(testimonial)}
                     onKeyDown={(event) => {
                       if (event.key === 'Enter' || event.key === ' ') {
                         event.preventDefault();
-                        handleTestimonialClick(t);
+                        handleTestimonialClick(testimonial);
                       }
                     }}
                   >
                     <CardContent className="flex h-full flex-col justify-between p-6">
                       <QuoteIcon className="h-5 w-5 text-blue-300" />
                       <p className="mt-4 text-sm leading-relaxed text-white/80">
-                        {t.quote}
+                        {testimonial.quote}
                       </p>
                       <div className="mt-6 flex items-center gap-3">
                         <Avatar>
                           <AvatarFallback className="bg-white/10">
-                            {t.flag || t.client.substring(0, 2)}
+                            {testimonial.flag ||
+                              testimonial.client.substring(0, 2)}
                           </AvatarFallback>
                         </Avatar>
                         <div className="flex flex-col">
                           <span className="text-sm font-medium">
-                            {t.client}
+                            {testimonial.client}
                           </span>
-                          {t.country && (
+                          {testimonial.country && (
                             <span className="text-xs text-white/60">
-                              {t.country}
+                              {testimonial.country}
                             </span>
                           )}
                         </div>
@@ -435,85 +395,81 @@ export default function Home() {
           </section>
         </BlurFade>
 
-        {/* 7. The Climax (CTA) */}
+        {/* 8. About and origin (landing-kb: origin-story-why-different) */}
+        <div className={OFFSCREEN}>
+          <Suspense fallback={<div className="h-[600px]" />}>
+            <AboutOrigin onResumeClick={handleResumeDownloadClick} />
+          </Suspense>
+        </div>
+
+        {/* 9. Objections */}
         <BlurFade delay={0.25} inView className={OFFSCREEN}>
-          <section id="ready" className="bg-gray-950 text-white py-16">
-            <div className="mx-auto max-w-5xl px-6 grid items-center gap-8 md:grid-cols-2">
-              <div>
-                <h3 className="text-2xl sm:text-3xl font-medium text-white">
-                  {t('ctaTitle1')}
-                  <br />
-                  <span className="text-lg italic text-gray-400">
-                    {t('ctaTitle2')}
-                  </span>
-                </h3>
-                <div className="mt-6 flex gap-3">
-                  <RainbowButton
-                    className="rounded-full px-6 py-3"
-                    onClick={handleLetsTalkClick}
-                  >
-                    {t('letsTalk')}
-                  </RainbowButton>
-                </div>
-              </div>
-              <div className="justify-self-center">
-                <Avatar className="size-28 border shadow-xl">
-                  <AvatarImage
-                    alt={DATA.name}
-                    src={DATA.avatarUrl}
-                    srcSet={DATA.avatarSrcSet}
-                    sizes="112px"
-                    width={112}
-                    height={112}
-                    decoding="async"
-                  />
-                  <AvatarFallback>{DATA.initials}</AvatarFallback>
-                </Avatar>
+          <section id="faq" className="bg-gray-950 text-white py-12">
+            <div className="mx-auto max-w-6xl px-6">
+              <h2 className="text-2xl font-semibold">{t('faqTitle')}</h2>
+
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 md:gap-8">
+                {[typedFaqItems.slice(0, half), typedFaqItems.slice(half)].map(
+                  (column, col) => (
+                    <Accordion
+                      key={col}
+                      type="single"
+                      collapsible
+                      className="w-full"
+                    >
+                      {column.map((item, idx) => (
+                        <AccordionItem
+                          key={item.id ?? idx}
+                          value={item.id ?? `item-${col}-${idx}`}
+                        >
+                          <AccordionTrigger>{item.question}</AccordionTrigger>
+                          <AccordionContent>{item.answer}</AccordionContent>
+                        </AccordionItem>
+                      ))}
+                    </Accordion>
+                  ),
+                )}
               </div>
             </div>
           </section>
         </BlurFade>
 
-        {/* 8. The Post-Credits (FAQ) */}
-        <BlurFade delay={0.25} inView className={OFFSCREEN}>
-          <section id="faq" className="bg-gray-950 text-white py-8">
-            <div className="mx-auto max-w-5xl px-6">
-              <h3 className="text-xl font-semibold">{t('faqTitle')}</h3>
-
-              <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Accordion type="single" collapsible className="w-full">
-                  {typedFaqItems
-                    .slice(0, typedFaqItems.length / 2)
-                    .map((item, idx) => (
-                      <AccordionItem
-                        key={item.id ?? idx}
-                        value={item.id ?? `item-${idx + 1}`}
-                      >
-                        <AccordionTrigger>{item.question}</AccordionTrigger>
-                        <AccordionContent>{item.answer}</AccordionContent>
-                      </AccordionItem>
-                    ))}
-                </Accordion>
-                <Accordion type="single" collapsible className="w-full">
-                  {typedFaqItems
-                    .slice(typedFaqItems.length / 2)
-                    .map((item, idx) => (
-                      <AccordionItem
-                        key={item.id ?? idx}
-                        value={
-                          item.id ??
-                          `item-${idx + 1 + typedFaqItems.length / 2}`
-                        }
-                      >
-                        <AccordionTrigger>{item.question}</AccordionTrigger>
-                        <AccordionContent>{item.answer}</AccordionContent>
-                      </AccordionItem>
-                    ))}
-                </Accordion>
-              </div>
-            </div>
-          </section>
-        </BlurFade>
+        {/* 10. The same next step, plus a path for the not-ready-yet
+            (landing-kb: cta-say-what-happens-next, lead-magnet-nurture-system) */}
+        <section
+          id="ready"
+          aria-labelledby="ready-title"
+          className="mx-auto w-full max-w-4xl px-6 py-24 text-center"
+        >
+          <h2
+            id="ready-title"
+            className="text-balance text-3xl font-semibold sm:text-4xl"
+          >
+            {t('finalCta.title')}
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-pretty text-white/70">
+            {t('finalCta.subtitle')}
+          </p>
+          <div className="mt-8 flex justify-center">
+            <RainbowButton
+              className="rounded-full px-6 py-3"
+              onClick={() => handleBookClick('Final CTA')}
+            >
+              {t('finalCta.primary')}
+            </RainbowButton>
+          </div>
+          <p className="mt-3 text-xs text-white/55">{t('finalCta.micro')}</p>
+          <p className="mt-10 text-sm text-white/70">
+            {t('finalCta.secondaryLead')}{' '}
+            <Link
+              to="/checklist"
+              onClick={() => logEvent('Checklist', 'Open', 'Final CTA')}
+              className="font-medium text-blue-300 underline-offset-4 hover:underline"
+            >
+              {t('finalCta.secondary')} →
+            </Link>
+          </p>
+        </section>
 
         <Suspense fallback={<div className="h-[200px]" />}>
           <Footer />

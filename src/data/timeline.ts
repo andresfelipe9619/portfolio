@@ -34,17 +34,9 @@ export type TimelineByYear = Record<string, TimelineItem[]>;
 
 export const TIMELINE_DATA: {
   summary: string;
-  asides: string[];
   timeline: TimelineByYear;
 } = {
   summary: PROFILE.summary,
-  asides: [
-    '💪 **30+ Projects Delivered**: from SaaS to GIS, every project marks innovation and real-world impact.',
-    '🌎 **Global Reach**: successful deliveries in 12 countries prove adaptability in diverse markets.',
-    '🐙 **Versatility Across 15 Categories**: e-commerce, healthcare, finance, mining, education, and more.',
-    '🏆 **Expert Recognition**: featured in a Codealike interview highlighting measurable engineering excellence.',
-    '💡 **Innovation-Driven**: committed to cutting-edge solutions with SaaS, cloud automation, and open source.',
-  ],
   timeline: {
     '2015': [
       {
@@ -184,6 +176,11 @@ export const TIMELINE_DATA: {
     '2019': [
       {
         title: 'Todosurf - GIS',
+        summary:
+          'A world map of live surf conditions for TODOSURF: waves, water and air temperature, wind forecast and webcams, per spot.',
+        achievements: [
+          'A live conditions map the community uses to plan sessions',
+        ],
         area: 'Sports / Surf',
         kind: 'GIS / Spot Maps',
         stack: ['Mapbox GL JS', 'Node.js', 'React'],
@@ -197,9 +194,27 @@ export const TIMELINE_DATA: {
         title: 'BROOKLYN - CRM & Financial',
         area: 'Finance',
         kind: 'CRM / Billing',
-        stack: ['Node.js', 'React', 'MySQL', 'AWS'],
+        stack: [
+          'React',
+          'Node.js',
+          'MySQL (RDS)',
+          'AWS Lambda',
+          'Cognito',
+          'SQS / SNS',
+          'Bedrock',
+          'CloudFormation',
+        ],
         country: 'United Kingdom',
         flag: '🇬🇧',
+        client: 'Brooklyn Vendor Assurance',
+        challenges: [
+          'Every Lambda opened its own MySQL connection, so traffic peaks saturated the database',
+          'One isolated AWS account per client, across 10-15 environments, without drift',
+        ],
+        solutions: [
+          'Tuned the pool and made Lambdas reuse connections, so the platform scaled out instead of choking',
+          'Least-privilege CloudFormation and IAM, isolated environments, bastion access and proper secret handling',
+        ],
       },
       {
         title: 'COGESTEC - Colombia - WebAPP',
@@ -329,6 +344,8 @@ export const TIMELINE_DATA: {
     '2022': [
       {
         title: 'Ronald Domingues - AWS Implementation',
+        summary:
+          'Set up AWS and Simple Email Service so failed emails are collected into DynamoDB every month, turning delivery problems into something that can be analysed and fixed.',
         area: 'Cloud / Consulting',
         kind: 'Cloud Migration / Infra-as-Code',
         stack: ['AWS (EC2, RDS, S3, Lambda)', 'Terraform/CloudFormation'],
@@ -337,6 +354,8 @@ export const TIMELINE_DATA: {
       },
       {
         title: 'Manuel Mendoza - AWS Integration',
+        summary:
+          'Designed how a mobile app talks to AWS while staying compatible with an existing platform: efficient data exchange and cloud processing, with security and scale built in.',
         area: 'Cloud / Consulting',
         kind: 'Cloud Integration',
         stack: ['AWS (API Gateway, Lambda, S3)', 'Node.js'],
@@ -494,6 +513,8 @@ export const TIMELINE_DATA: {
       },
       {
         title: 'Pevgrow - QA Consulting',
+        summary:
+          "Mentoring for Pevgrow's team on testing tools and practices for web development.",
         area: 'E-commerce',
         kind: 'QA / Consulting',
         stack: ['Playwright/Jest', 'CI/CD'],
@@ -502,6 +523,8 @@ export const TIMELINE_DATA: {
       },
       {
         title: 'Proaxdata - GIS',
+        summary:
+          'As lead GIS architect for Proax Data, I built a geospatial platform for real estate, mining, housing and land development: configurable maps, 3D models, 360° views and rich popups, managed from Google Sheets.',
         area: 'Data / Analytics',
         kind: 'GIS / Mapping',
         stack: ['Mapbox', 'Node.js', 'React'],
@@ -600,15 +623,24 @@ export const TIMELINE_DATA: {
         title: 'Kuno Digital - Make & CRM Integrations',
         area: 'Marketing',
         kind: 'CRM / Automation',
-        stack: ['Make (Integromat)', 'REST APIs', 'Webhook Workers'],
+        stack: [
+          'Make (Integromat)',
+          'Dapta',
+          'SALESmanago',
+          'Google Tag Manager',
+          'Webhook Workers',
+        ],
         country: 'Panama',
         flag: '🇵🇦',
+        client: 'Kuno Digital',
       },
     ],
 
     '2024': [
       {
         title: 'Joseph Cook - AWS Implementation',
+        summary:
+          'Secure sign-in for a React Native app with Amazon Cognito custom challenges: the user receives an SMS code and enters it in the app. Safer, and simpler for the people using it.',
         area: 'Cloud / Consulting',
         kind: 'Cloud Implementation',
         stack: ['AWS (API Gateway, Lambda, S3, RDS)', 'Node.js'],
@@ -630,17 +662,27 @@ export const TIMELINE_DATA: {
         title: 'Pizzaamericana - Salesmanago Integration',
         area: 'E-commerce / Restaurants',
         kind: 'Marketing Automation',
-        stack: ['Salesmanago API', 'Node.js'],
+        stack: ['SALESmanago API', 'Node.js'],
         country: 'Panama',
         flag: '🇵🇦',
+        summary:
+          'Lead tracking for a restaurant chain, through Kuno Digital: leads followed across two sites on different domains, deduplicated and cleaned on the way into SALESmanago.',
+        challenges: [
+          'Two pages on different domains, so a lead vanished between them',
+        ],
+        solutions: [
+          'A window.postMessage bridge that carries the lead across, plus deduplication and normalization',
+        ],
       },
       {
         title: 'El Hornero - Salesmanago Consultancy',
         area: 'E-commerce / Restaurants',
         kind: 'Marketing Automation / Consultancy',
-        stack: ['Salesmanago', 'Data Mapping'],
+        stack: ['SALESmanago', 'WhatsApp', 'Make', 'Data Mapping'],
         country: 'Panama',
         flag: '🇵🇦',
+        summary:
+          'Sales-funnel automation for a restaurant, through Kuno Digital: leads tagged automatically from their WhatsApp replies and moved through the funnel by bots, instead of by hand.',
       },
       {
         title: 'Caribescorts - Web App',
@@ -713,6 +755,17 @@ export const TIMELINE_DATA: {
       },
     ],
     '2026': [
+      {
+        title: 'ITAPP - Security Advisory & Hardening',
+        area: 'SaaS',
+        kind: 'Security / Consulting',
+        stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Docker', 'Cloudflare'],
+        country: 'Panama',
+        flag: '🇵🇦',
+        client: 'ITAPP',
+        summary:
+          'Security advisory for a digital business-card SaaS: an audit, a clean move to new infrastructure with hardened servers and rotated secrets, and the technical answers for a due-diligence review.',
+      },
       {
         title: 'Open Source: Personal Portfolio',
         area: 'Portfolio',

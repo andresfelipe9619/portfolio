@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { useTranslation } from 'react-i18next';
 import { useTimeEasterEgg } from '@/hooks/use-easter-egg';
 import { Seo } from '@/components/seo';
+import ExperienceRoulette from '@/sections/experience-roulette';
 
 export default function Projects() {
   const { t } = useTranslation();
@@ -36,6 +37,8 @@ export default function Projects() {
             <ProjectsGrid />
           </div>
         </section>
+        {/* The timeline moved here from Home, which now sells the consulting. */}
+        <ExperienceRoulette showAllLink={false} />
         <Footer />
       </main>
     </>

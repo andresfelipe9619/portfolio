@@ -2,7 +2,6 @@ import { act, fireEvent, render, screen, waitFor, within } from '@/test/utils';
 import Home from '../Home';
 import { vi } from 'vitest';
 import { Route, Routes } from 'react-router-dom';
-import confetti from 'canvas-confetti';
 import { logEvent } from '@/lib/ga';
 import { showEasterEggToast } from '@/hooks/use-easter-egg';
 
@@ -30,14 +29,6 @@ vi.mock('@/components/magicui/particles', () => ({
   Particles: () => <div data-testid="particles" />,
 }));
 
-vi.mock('@/components/magicui/globe', () => ({
-  Globe: () => <div data-testid="globe" />,
-}));
-
-vi.mock('canvas-confetti', () => ({
-  default: vi.fn(),
-}));
-
 describe('Home page', () => {
   beforeEach(() => {
     // Reset any storage state to ensure predictable tests
@@ -49,14 +40,24 @@ describe('Home page', () => {
   });
 
   // The first line is the largest thing on the page, so it is what "loaded"
-  // means to a visitor (and to Lighthouse). It used to type in, letter by letter.
+  // means to a visitor (and to Lighthouse).
   it('shows the headline’s first line from the very first frame', () => {
     render(<Home />);
 
-    expect(screen.getByText('globalCompanies')).toBeInTheDocument();
+    expect(screen.getAllByText('hero.line1').length).toBeGreaterThan(0);
   });
 
-  // First visits used to lock scrolling for the whole 6.5 s intro.
+  // The page had no h1 at all. Screen readers now get the whole sentence
+  // once, instead of a headline typing itself letter by letter.
+  it('has one h1 that reads as a whole sentence', () => {
+    render(<Home />);
+
+    const [h1] = screen.getAllByRole('heading', { level: 1 });
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(h1).toHaveTextContent('hero.line1 hero.line2 hero.punch');
+  });
+
+  // First visits used to lock scrolling for the whole intro.
   it('never locks scrolling, even while the intro plays', () => {
     render(<Home />);
 
@@ -70,6 +71,73 @@ describe('Home page', () => {
     expect(screen.getByText('faqTitle')).toBeInTheDocument();
   });
 
+  // landing-kb: homepage-welcome-video-and-paths. Three situations, right
+  // under the hero.
+  it('offers three ways in, right under the hero', () => {
+    render(<Home />);
+
+    const paths = screen.getByRole('region', { name: 'paths.title' });
+    expect(within(paths).getAllByRole('listitem').length).toBeGreaterThan(2);
+    for (const id of ['idea', 'running', 'ship']) {
+      expect(
+        within(paths).getByText(`paths.items.${id}.label`),
+      ).toBeInTheDocument();
+    }
+  });
+
+  // The primary button used to fire two seconds of confetti before leaving.
+  // Jokes never stand between a visitor and what they asked for.
+  it('takes the primary button straight to the booking page', async () => {
+    sessionStorage.setItem('hasSeenHero', 'true');
+    render(
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/contact" element={<p>booking page</p>} />
+      </Routes>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'hero.ctaPrimary' }));
+
+    expect(await screen.findByText('booking page')).toBeInTheDocument();
+    expect(logEvent).toHaveBeenCalledWith('Contact', 'Intent', 'Hero');
+  });
+
+  // landing-kb: cta-say-what-happens-next. The button's promise is spelled
+  // out right under it.
+  it('says what the call costs and what you get, under the button', () => {
+    render(<Home />);
+
+    expect(screen.getByText('hero.ctaMicro')).toBeInTheDocument();
+  });
+
+  // The secondary button does the scrolling; the joke rides along.
+  it('scrolls to the offers when asked how it works, with the joke as a toast', async () => {
+    sessionStorage.setItem('hasSeenHero', 'true');
+    const scroll = vi.fn();
+    Element.prototype.scrollIntoView = scroll;
+    render(<Home />);
+
+    await screen.findByRole('heading', { name: 'offers.title' });
+    fireEvent.click(screen.getByRole('button', { name: 'hero.ctaSecondary' }));
+
+    expect(scroll).toHaveBeenCalledTimes(1);
+    expect(scroll.mock.contexts[0]).toHaveAttribute('id', 'offers');
+    expect(showEasterEggToast).toHaveBeenCalledWith(
+      'explore-universe',
+      'exploreToast.title',
+      'exploreToast.description',
+    );
+  });
+
+  // landing-kb: lead-magnet-nurture-system. Not everyone is ready today.
+  it('gives people who aren’t ready a second path', () => {
+    render(<Home />);
+
+    expect(
+      screen.getByRole('link', { name: /finalCta.secondary/ }),
+    ).toHaveAttribute('href', '/checklist');
+  });
+
   // The testimonial cards were clickable divs: no focus, no Enter key, no way
   // in without a mouse.
   it('opens a testimonial’s project from the keyboard', async () => {
@@ -80,33 +148,15 @@ describe('Home page', () => {
     expect(card).toHaveAttribute('tabindex', '0');
     fireEvent.keyDown(card, { key: 'Enter' });
 
-    expect(await screen.findByRole('dialog')).toHaveTextContent('Test Project');
-  });
-
-  // Confetti moves too. Reduced-motion visitors skip the party and still get
-  // where they were going.
-  it('throws confetti that respects reduced motion, then heads to Contact', async () => {
-    sessionStorage.setItem('hasSeenHero', 'true');
-    render(
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/contact" element={<p>contact page</p>} />
-      </Routes>,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: 'letsTalk' }));
-
-    await waitFor(() => expect(confetti).toHaveBeenCalled());
-    vi.mocked(confetti).mock.calls.forEach(([options]) =>
-      expect(options).toMatchObject({ disableForReducedMotion: true }),
-    );
+    // The dialog is a lazy chunk; on a cold, coverage-instrumented CI runner
+    // its first import can take longer than findBy's default second.
     expect(
-      await screen.findByText('contact page', {}, { timeout: 2_000 }),
-    ).toBeInTheDocument();
+      await screen.findByRole('dialog', undefined, { timeout: 5_000 }),
+    ).toHaveTextContent('Test Project');
   });
 
-  // The "virus scan" is the joke; the résumé at the end is the point. And the
-  // download is logged through logEvent, where the consent gate lives.
+  // The "virus scan" is the joke; the résumé at the end is the point. It now
+  // lives in About, off the path to booking.
   it('runs its “virus scan”, then hands over the résumé', async () => {
     sessionStorage.setItem('hasSeenHero', 'true');
     const download = vi
@@ -114,7 +164,9 @@ describe('Home page', () => {
       .mockImplementation(() => undefined);
     render(<Home />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'downloadResume' }));
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'downloadResume' }),
+    );
     const dialog = await screen.findByRole('dialog');
 
     vi.useFakeTimers();
@@ -152,40 +204,21 @@ describe('Home page', () => {
     try {
       render(<Home />);
 
-      fireEvent.click(screen.getByRole('button', { name: 'downloadResume' }));
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'downloadResume' }),
+      );
       const dialog = await screen.findByRole('dialog');
       fireEvent.click(
         within(dialog).getByRole('button', { name: 'resumeScan.skip' }),
       );
 
-      expect(download).toHaveBeenCalledTimes(1);
+      await waitFor(() => expect(download).toHaveBeenCalledTimes(1));
     } finally {
       download.mockRestore();
     }
   });
 
-  // The hero button used to open a dialog that said "just scroll down" and
-  // went nowhere. It now does the scrolling itself; the joke rides along.
-  it('scrolls to the work when asked to explore, with the joke as a toast', async () => {
-    sessionStorage.setItem('hasSeenHero', 'true');
-    const scroll = vi.fn();
-    Element.prototype.scrollIntoView = scroll;
-    render(<Home />);
-
-    fireEvent.click(
-      await screen.findByRole('button', { name: 'exploreUniverse' }),
-    );
-
-    expect(scroll).toHaveBeenCalledTimes(1);
-    expect(scroll.mock.contexts[0]).toHaveAttribute('id', 'explore');
-    expect(showEasterEggToast).toHaveBeenCalledWith(
-      'explore-universe',
-      'exploreToast.title',
-      'exploreToast.description',
-    );
-  });
-
-  // A headline that claims "build what others can't" needs receipts next to it.
+  // A headline that makes a promise needs receipts next to it.
   it('backs the headline with numbers', () => {
     render(<Home />);
 

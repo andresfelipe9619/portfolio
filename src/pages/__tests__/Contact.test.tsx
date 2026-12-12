@@ -9,12 +9,10 @@ const tMap: Record<string, string> = {
   'contact.cardDesc': 'Fill the form',
   'contact.nameLabel': 'Name',
   'contact.emailLabel': 'Email',
-  'contact.subjectLabel': 'Subject',
+  'contact.emailSubject': 'Fit call request',
   'contact.messageLabel': 'Message',
   'contact.namePlaceholder': 'Your name',
-  'contact.subjectPlaceholder': 'What is this about?',
   'contact.messagePlaceholder': 'Type your message',
-  'contact.chars': 'chars',
   'contact.sendBtn': 'Send message',
   'contact.sendingBtn': 'Sending...',
   'contact.successTitle': 'Sent!',
@@ -52,17 +50,6 @@ describe('Contact page', () => {
     vi.restoreAllMocks();
   });
 
-  it('updates character helper when user types a message', () => {
-    render(<Contact />);
-
-    const message = screen.getByLabelText(/message/i);
-    fireEvent.change(message, {
-      target: { value: 'Hello there!', name: 'message' },
-    });
-
-    expect(screen.getByText(/Just getting warmed up.../i)).toBeInTheDocument();
-  });
-
   /** Fills every field so the form is ready to submit. */
   const fillForm = () => {
     fireEvent.change(screen.getByLabelText(/name/i), {
@@ -71,8 +58,8 @@ describe('Contact page', () => {
     fireEvent.change(screen.getByLabelText(/email/i), {
       target: { name: 'email', value: 'andres@example.com' },
     });
-    fireEvent.change(screen.getByLabelText(/subject/i), {
-      target: { name: 'subject', value: 'Hello' },
+    fireEvent.change(screen.getByLabelText(/contact.decisionLabel/), {
+      target: { name: 'decision', value: 'Me and my co-founder' },
     });
     fireEvent.change(screen.getByLabelText(/message/i), {
       target: { name: 'message', value: 'This portfolio rocks.' },
@@ -213,8 +200,10 @@ describe('Contact page', () => {
 
     expect(body.get('name')).toBe('Andres');
     expect(body.get('email')).toBe('andres@example.com');
-    expect(body.get('subject')).toBe('Hello');
+    expect(body.get('decision')).toBe('Me and my co-founder');
     expect(body.get('message')).toBe('This portfolio rocks.');
+    // Fit-call requests stand out in the inbox.
+    expect(body.get('subject')).toBe('Fit call request: Andres');
     expect(body.get('access_key')).toBeTruthy();
   });
 
@@ -232,6 +221,59 @@ describe('Contact page', () => {
 
       expect(body.get('botcheck')).toBe('on');
     });
+  });
+
+  // landing-kb: cta-say-what-happens-next. Length, cost, agenda and what
+  // happens after are on the page before a single field.
+  it('says what the call is before asking anything', () => {
+    render(<Contact />);
+
+    expect(
+      screen.getByRole('heading', { name: 'contact.whatTitle' }),
+    ).toBeInTheDocument();
+  });
+
+  // The offer buttons arrive with ?situation=…, so the visitor doesn't have
+  // to answer a question they already answered by clicking.
+  it('pre-selects the situation the visitor came from', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: vi.fn().mockResolvedValue({ success: true }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<Contact />, { initialEntries: ['/contact?situation=running'] });
+
+    expect(
+      screen.getByRole('radio', { name: 'contact.situations.running' }),
+    ).toBeChecked();
+
+    fillForm();
+    fireEvent.click(screen.getByRole('button', { name: /send message/i }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    const body = fetchMock.mock.calls[0][1].body as FormData;
+    expect(body.get('situation')).toBe('running');
+    expect(body.get('subject')).toBe('Fit call request: Andres (running)');
+  });
+
+  it('ignores a situation it does not know', () => {
+    render(<Contact />, { initialEntries: ['/contact?situation=hack'] });
+
+    expect(
+      screen
+        .getAllByRole('radio')
+        .every((r) => !(r as HTMLInputElement).checked),
+    ).toBe(true);
+  });
+
+  // Only the goal is required. The other questions help, but they should
+  // never be the reason someone doesn't book.
+  it('requires only the essentials', () => {
+    render(<Contact />);
+
+    expect(screen.getByLabelText(/message/i)).toBeRequired();
+    expect(screen.getByLabelText(/contact.worriesLabel/)).not.toBeRequired();
   });
 
   // App mounts the global Toaster. A second one here made sonner render every

@@ -12,6 +12,8 @@ interface ImportMetaEnv {
   readonly VITE_CLARITY_PROJECT_ID?: string;
   /** Web3Forms access key backing the contact form. */
   readonly VITE_WEB3FORMS_ACCESS_KEY?: string;
+  /** Scheduling link (Cal.com, Calendly…) shown on /contact. Unset: the intake form books the call. */
+  readonly VITE_BOOKING_URL?: string;
   /** Set to 'true' to play the cinematic boot sequence on load. */
   readonly VITE_LOADING_SCREEN_ENABLED?: string;
   /** Set to 'true' to show the under-construction ribbon in the header. */

@@ -44,7 +44,15 @@ module.exports = [
     // Grew from 79 to 129 kB on purpose: Replay (~35 kB), react-ga4 and
     // Vercel Analytics moved here from the critical path, and now download
     // only after a visitor consents. The explorer waits for its first open.
-    limit: '135 kB',
+    // 135 → 146 kB with the consulting repositioning: the es/fr/de
+    // dictionaries carry the offers, stories, booking intake and checklist
+    // copy (~3 kB brotli each). A visitor downloads one of them, never all
+    // three, so the real cost per visit is ~3 kB. Removing the unused skills
+    // and OSS-highlight copy clawed back ~1 kB of it.
+    // 146 → 200 kB, approved by Andrés (Dec 2026) so the project globe can
+    // tell fuller client stories. These chunks load on demand, never before
+    // first render; the critical-path budget above is unchanged.
+    limit: '200 kB',
   },
   {
     name: 'Styles',
