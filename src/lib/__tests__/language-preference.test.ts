@@ -15,6 +15,7 @@ const visit = (path: string, search = '?situation=idea') => {
     pathname: path,
     search,
     hash: '',
+    origin: 'https://www.andressuarez.dev',
     replace,
   });
   return replace;
@@ -81,4 +82,20 @@ describe('language preference', () => {
     expect(redirectToPreferredLanguage()).toBe(false);
     expect(replace).not.toHaveBeenCalled();
   });
+
+  // A 404 runs this code too, so a crafted path must not leave the site.
+  it.each(['//evil.example/x', '///evil.example/x'])(
+    'keeps %s on this site',
+    (path) => {
+      setBrowserLanguages(['en-US']);
+      const replace = visit(path, '?lng=en');
+      redirectToPreferredLanguage();
+      for (const [target] of replace.mock.calls) {
+        expect(target).toMatch(/^\/(?!\/)/);
+        expect(new URL(target, 'https://www.andressuarez.dev').origin).toBe(
+          'https://www.andressuarez.dev',
+        );
+      }
+    },
+  );
 });

@@ -37,6 +37,18 @@ export function preferredLanguage(): Language | undefined {
 }
 
 /**
+ * Replaces the page with another one on this site, and only on this site. A
+ * path like //evil.example/x (a 404 still runs this code) would otherwise read
+ * as a protocol-relative URL and send the visitor somewhere else entirely.
+ */
+function replaceWithinSite(target: string): boolean {
+  const url = new URL(target.replace(/^\/{2,}/, '/'), window.location.origin);
+  if (url.origin !== window.location.origin) return false;
+  window.location.replace(url.pathname + url.search + url.hash);
+  return true;
+}
+
+/**
  * Before languages had URLs, a link could ask for one with ?lng=fr. Those
  * links are still out there: send them to the language's own URL, and count
  * the link as the visitor's choice, the way the old detector did.
@@ -49,12 +61,11 @@ function redirectFromLanguageQuery(): boolean {
   rememberLanguage(requested);
   params.delete('lng');
   const query = params.toString();
-  window.location.replace(
+  return replaceWithinSite(
     localizedPath(stripLanguage(pathname), requested) +
       (query ? `?${query}` : '') +
       hash,
   );
-  return true;
 }
 
 /**
@@ -71,8 +82,7 @@ export function redirectToPreferredLanguage(): boolean {
   if (languageFromPath(pathname) !== DEFAULT_LANGUAGE) return false;
   const preferred = preferredLanguage();
   if (!preferred || preferred === DEFAULT_LANGUAGE) return false;
-  window.location.replace(
+  return replaceWithinSite(
     localizedPath(stripLanguage(pathname), preferred) + search + hash,
   );
-  return true;
 }
