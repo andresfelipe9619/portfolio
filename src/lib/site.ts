@@ -1,0 +1,84 @@
+/**
+ * Where the site lives and which URLs it has. One place, so the canonical,
+ * the social cards, the JSON-LD, the sitemap, robots.txt and Sentry can never
+ * disagree about the host again (they did: the old Vercel-assigned host lingered in
+ * all of them long after the custom domain came back).
+ *
+ * Plain data, no React, no browser APIs: the build-time prerender imports it
+ * too.
+ */
+
+export const SITE_URL = 'https://www.andressuarez.dev';
+
+export const LANGUAGES = ['en', 'es', 'fr', 'de'] as const;
+export type Language = (typeof LANGUAGES)[number];
+export const DEFAULT_LANGUAGE: Language = 'en';
+
+/** The `og:locale` for each language. */
+export const OG_LOCALES: Record<Language, string> = {
+  en: 'en_US',
+  es: 'es_ES',
+  fr: 'fr_FR',
+  de: 'de_DE',
+};
+
+export function isLanguage(value: unknown): value is Language {
+  return (LANGUAGES as readonly unknown[]).includes(value);
+}
+
+/**
+ * The language a URL is in. English lives at the root; the others under
+ * their own prefix: /, /es/, /fr/, /de/.
+ */
+export function languageFromPath(pathname: string): Language {
+  const first = pathname.split('/')[1];
+  return isLanguage(first) && first !== DEFAULT_LANGUAGE
+    ? first
+    : DEFAULT_LANGUAGE;
+}
+
+/** The router basename for a language: '' for English, '/es' for Spanish. */
+export function basenameFor(language: Language): string {
+  return language === DEFAULT_LANGUAGE ? '' : `/${language}`;
+}
+
+/** The page path without its language prefix: '/es/projects' → '/projects'. */
+export function stripLanguage(pathname: string): string {
+  const base = basenameFor(languageFromPath(pathname));
+  const rest = base ? pathname.slice(base.length) : pathname;
+  return rest.startsWith('/') ? rest : `/${rest}`;
+}
+
+/**
+ * The path of a page in a given language. Language homes end in a slash
+ * (/es/), like the directory they are served from; inner pages don't.
+ */
+export function localizedPath(path: string, language: Language): string {
+  const base = basenameFor(language);
+  if (path === '/') return base ? `${base}/` : '/';
+  return `${base}${path}`;
+}
+
+export function absoluteUrl(path: string): string {
+  return `${SITE_URL}${path}`;
+}
+
+/** The two case studies with their own page. */
+export const CASE_STUDY_IDS = ['sentir-creativo', 'proaxdata'] as const;
+
+/**
+ * Every page worth indexing, in every language. Leave out anything that
+ * renders noindex (/blog, /test-error, the 404): a sitemap that submits a
+ * noindex URL only earns a warning in Search Console.
+ */
+export const INDEXABLE_PATHS: readonly string[] = [
+  '/',
+  '/projects',
+  '/oss',
+  '/contact',
+  '/checklist',
+  ...CASE_STUDY_IDS.map((id) => `/case-studies/${id}`),
+];
+
+/** Pages that are prerendered but kept out of the index. */
+export const NOINDEX_PATHS: readonly string[] = ['/blog'];

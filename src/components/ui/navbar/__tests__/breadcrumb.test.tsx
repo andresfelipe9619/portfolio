@@ -4,7 +4,9 @@ import { Breadcrumb } from '../breadcrumb';
 describe('Breadcrumb', () => {
   it('shows the Home path at the root', () => {
     render(<Breadcrumb />, { initialEntries: ['/'] });
-    expect(screen.getByText('~/src/pages/Home')).toBeInTheDocument();
+    expect(screen.getByTestId('breadcrumb-path')).toHaveTextContent(
+      '~/src/pages/Home',
+    );
   });
 
   it.each([
@@ -14,7 +16,7 @@ describe('Breadcrumb', () => {
     ['/blog', '~/src/pages/Blog'],
   ])('renders %s as %s', (route, expected) => {
     render(<Breadcrumb />, { initialEntries: [route] });
-    expect(screen.getByText(expected)).toBeInTheDocument();
+    expect(screen.getByTestId('breadcrumb-path')).toHaveTextContent(expected);
   });
 
   it('always shows the prompt arrow', () => {

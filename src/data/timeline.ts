@@ -14,6 +14,10 @@ export type TimelineItem = {
   location?: string;
   date?: string;
   role?: string;
+  /** Shown instead of the year when the work ran longer than one. */
+  period?: string;
+  /** The agency or firm the work came through, when it wasn't direct. */
+  via?: string;
   links?: { label: string; href: string }[];
 
   summary?: string;
@@ -34,17 +38,9 @@ export type TimelineByYear = Record<string, TimelineItem[]>;
 
 export const TIMELINE_DATA: {
   summary: string;
-  asides: string[];
   timeline: TimelineByYear;
 } = {
   summary: PROFILE.summary,
-  asides: [
-    '💪 **30+ Projects Delivered**: from SaaS to GIS, every project marks innovation and real-world impact.',
-    '🌎 **Global Reach**: successful deliveries in 12 countries prove adaptability in diverse markets.',
-    '🐙 **Versatility Across 15 Categories**: e-commerce, healthcare, finance, mining, education, and more.',
-    '🏆 **Expert Recognition**: featured in a Codealike interview highlighting measurable engineering excellence.',
-    '💡 **Innovation-Driven**: committed to cutting-edge solutions with SaaS, cloud automation, and open source.',
-  ],
   timeline: {
     '2015': [
       {
@@ -184,6 +180,11 @@ export const TIMELINE_DATA: {
     '2019': [
       {
         title: 'Todosurf - GIS',
+        summary:
+          'A world map of live surf conditions for TODOSURF: waves, water and air temperature, wind forecast and webcams, per spot.',
+        achievements: [
+          'A live conditions map the community uses to plan sessions',
+        ],
         area: 'Sports / Surf',
         kind: 'GIS / Spot Maps',
         stack: ['Mapbox GL JS', 'Node.js', 'React'],
@@ -197,9 +198,20 @@ export const TIMELINE_DATA: {
         title: 'BROOKLYN - CRM & Financial',
         area: 'Finance',
         kind: 'CRM / Billing',
-        stack: ['Node.js', 'React', 'MySQL', 'AWS'],
+        stack: [
+          'React',
+          'Node.js',
+          'MySQL (RDS)',
+          'AWS Lambda',
+          'Cognito',
+          'SQS / SNS',
+          'Bedrock',
+          'CloudFormation',
+        ],
         country: 'United Kingdom',
         flag: '🇬🇧',
+        client: 'Brooklyn Vendor Assurance',
+        period: '2019 – 2025',
       },
       {
         title: 'COGESTEC - Colombia - WebAPP',
@@ -329,6 +341,8 @@ export const TIMELINE_DATA: {
     '2022': [
       {
         title: 'Ronald Domingues - AWS Implementation',
+        summary:
+          'Set up AWS and Simple Email Service so failed emails are collected into DynamoDB every month, turning delivery problems into something that can be analysed and fixed.',
         area: 'Cloud / Consulting',
         kind: 'Cloud Migration / Infra-as-Code',
         stack: ['AWS (EC2, RDS, S3, Lambda)', 'Terraform/CloudFormation'],
@@ -337,6 +351,8 @@ export const TIMELINE_DATA: {
       },
       {
         title: 'Manuel Mendoza - AWS Integration',
+        summary:
+          'Designed how a mobile app talks to AWS while staying compatible with an existing platform: efficient data exchange and cloud processing, with security and scale built in.',
         area: 'Cloud / Consulting',
         kind: 'Cloud Integration',
         stack: ['AWS (API Gateway, Lambda, S3)', 'Node.js'],
@@ -494,6 +510,8 @@ export const TIMELINE_DATA: {
       },
       {
         title: 'Pevgrow - QA Consulting',
+        summary:
+          "Mentoring for Pevgrow's team on testing tools and practices for web development.",
         area: 'E-commerce',
         kind: 'QA / Consulting',
         stack: ['Playwright/Jest', 'CI/CD'],
@@ -502,6 +520,8 @@ export const TIMELINE_DATA: {
       },
       {
         title: 'Proaxdata - GIS',
+        summary:
+          'As lead GIS architect for Proax Data, I built a geospatial platform for real estate, mining, housing and land development: configurable maps, 3D models, 360° views and rich popups, managed from Google Sheets.',
         area: 'Data / Analytics',
         kind: 'GIS / Mapping',
         stack: ['Mapbox', 'Node.js', 'React'],
@@ -523,37 +543,6 @@ export const TIMELINE_DATA: {
           'We are very grateful to Andrés for his valuable contribution. Thanks to his work, we improved our platform and expanded our services. Highly recommended.',
         description:
           'Evaluation and optimization of a Node.js + React + Dato CMS project, including a training plan for the client team.',
-      },
-      {
-        title: 'Freelaw - Docker Implementation',
-        area: 'Legal',
-        kind: 'DevOps / Containerization',
-        stack: ['Docker', 'Python', 'Selenium', 'Firefox'],
-        country: 'Chile',
-        flag: '🇨🇱',
-
-        client: 'Guillermo Piedrabuena',
-        location: 'Chile',
-        date: '2023',
-        role: 'DevOps Engineer / Containerization Engineer',
-        links: [{ label: 'Website', href: 'http://freelaw.cl' }],
-
-        summary:
-          'Containerization of a Python+Selenium scraper using Docker with a custom selenium/standalone-firefox image.',
-        achievements: [
-          'Reproducible execution across environments.',
-          'Solved Selenium ↔ Firefox communication issues in Docker.',
-          'Improved scraper performance and efficiency.',
-          'Simplified deployment and management.',
-        ],
-        challenges: [
-          'Cross-component communication inside Docker.',
-          'Optimizing image size and performance.',
-        ],
-        testimonial:
-          '“Hiring Andrés was a huge help, professional and skilled. Thanks to him, my project reached a more professional level. Highly recommended.”',
-        description: 'Dockerized Python+Selenium scraper with optimized image.',
-        tags: ['Docker', 'Automation'],
       },
       {
         title: 'Javeriana - Mobile App',
@@ -597,18 +586,77 @@ export const TIMELINE_DATA: {
         tags: ['Mobile', 'React Native'],
       },
       {
+        title: 'Atentamente - Data Platform on AWS',
+        area: 'Nonprofit / Wellbeing',
+        kind: 'Data Platform',
+        stack: ['AWS', 'PostgreSQL (RDS)', 'Strapi'],
+        country: 'Mexico',
+        flag: '🇲🇽',
+        client: 'Atentamente',
+        summary:
+          'A Mexico City nonprofit that runs free socio-emotional wellbeing programs for educators, health workers and caregivers.',
+        challenges: [
+          'Its data lived in fragmented sources, with no single place to manage it',
+        ],
+        solutions: [
+          'Consolidated the sources into one AWS platform on PostgreSQL (RDS)',
+          'Built an internal data-management dashboard on Strapi',
+        ],
+      },
+      {
         title: 'Kuno Digital - Make & CRM Integrations',
         area: 'Marketing',
         kind: 'CRM / Automation',
-        stack: ['Make (Integromat)', 'REST APIs', 'Webhook Workers'],
+        stack: [
+          'Make (Integromat)',
+          'Dapta',
+          'SALESmanago',
+          'Google Tag Manager',
+          'Webhook Workers',
+        ],
         country: 'Panama',
         flag: '🇵🇦',
+        client: 'Kuno Digital',
+        period: '2023 – 2024',
+      },
+      {
+        title: 'Freelaw - Docker Implementation',
+        area: 'Legal',
+        kind: 'DevOps / Containerization',
+        stack: ['Docker', 'Python', 'Selenium', 'Firefox'],
+        country: 'Chile',
+        flag: '🇨🇱',
+
+        client: 'Guillermo Piedrabuena',
+        location: 'Chile',
+        date: '2023',
+        role: 'DevOps Engineer / Containerization Engineer',
+        links: [{ label: 'Website', href: 'http://freelaw.cl' }],
+
+        summary:
+          'Containerization of a Python+Selenium scraper using Docker with a custom selenium/standalone-firefox image.',
+        achievements: [
+          'Reproducible execution across environments.',
+          'Solved Selenium ↔ Firefox communication issues in Docker.',
+          'Improved scraper performance and efficiency.',
+          'Simplified deployment and management.',
+        ],
+        challenges: [
+          'Cross-component communication inside Docker.',
+          'Optimizing image size and performance.',
+        ],
+        testimonial:
+          '“Hiring Andrés was a huge help, professional and skilled. Thanks to him, my project reached a more professional level. Highly recommended.”',
+        description: 'Dockerized Python+Selenium scraper with optimized image.',
+        tags: ['Docker', 'Automation'],
       },
     ],
 
     '2024': [
       {
         title: 'Joseph Cook - AWS Implementation',
+        summary:
+          'Secure sign-in for a React Native app with Amazon Cognito custom challenges: the user receives an SMS code and enters it in the app. Safer, and simpler for the people using it.',
         area: 'Cloud / Consulting',
         kind: 'Cloud Implementation',
         stack: ['AWS (API Gateway, Lambda, S3, RDS)', 'Node.js'],
@@ -627,20 +675,47 @@ export const TIMELINE_DATA: {
         flag: '🇺🇸',
       },
       {
-        title: 'Pizzaamericana - Salesmanago Integration',
-        area: 'E-commerce / Restaurants',
+        title: 'Pizza Americana - SALESmanago Lead Tracking',
+        area: 'Restaurants',
         kind: 'Marketing Automation',
-        stack: ['Salesmanago API', 'Node.js'],
-        country: 'Panama',
-        flag: '🇵🇦',
+        stack: ['SALESmanago API', 'Make', 'Node.js'],
+        country: 'Colombia',
+        flag: '🇨🇴',
+        client: 'Pizza Americana',
+        via: 'Kuno Digital',
+        summary:
+          'A pizza chain in Medellín, with stores across the metro area and orders by web, WhatsApp and phone.',
+        challenges: [
+          'A lead crossed two sites on different domains and vanished between them',
+        ],
+        solutions: [
+          'A window.postMessage bridge that carries the lead across',
+          'Deduplication and cleanup before each lead reaches SALESmanago',
+        ],
+        achievements: [
+          'Every lead traceable from first click to the CRM, with fewer manual hours and errors',
+        ],
       },
       {
-        title: 'El Hornero - Salesmanago Consultancy',
-        area: 'E-commerce / Restaurants',
+        title: 'El Hornero - SALESmanago Funnel Automation',
+        area: 'Restaurants',
         kind: 'Marketing Automation / Consultancy',
-        stack: ['Salesmanago', 'Data Mapping'],
-        country: 'Panama',
-        flag: '🇵🇦',
+        stack: ['SALESmanago', 'WhatsApp', 'Make', 'Dapta'],
+        country: 'Ecuador',
+        flag: '🇪🇨',
+        client: 'El Hornero',
+        via: 'Kuno Digital',
+        summary: 'A pizza and Italian-style restaurant brand in Ecuador.',
+        challenges: [
+          'Leads arrived on WhatsApp and someone had to sort them and move them through the funnel by hand',
+        ],
+        solutions: [
+          'Tagged each lead automatically from its WhatsApp replies',
+          'Bots that move tagged leads through the funnel, with Make and Dapta webhooks mapping the data into SALESmanago',
+        ],
+        achievements: [
+          'Leads traceable end to end, answered faster, with fewer manual hours and errors',
+        ],
       },
       {
         title: 'Caribescorts - Web App',
@@ -659,32 +734,59 @@ export const TIMELINE_DATA: {
         flag: '🇨🇴',
       },
       {
-        title: 'Usermuse - SaaS Contributions',
-        area: 'SaaS',
-        kind: 'Feature Development',
-        stack: ['Node.js', 'React', 'AWS'],
+        title: 'Evermuse - AI Requirement Engine',
+        area: 'SaaS / AI',
+        kind: 'AI Engineering',
+        stack: [
+          'LangChain',
+          'React',
+          'Firebase',
+          'OpenAI',
+          'Anthropic',
+          'Gemini',
+        ],
         country: 'Israel',
         flag: '🇮🇱',
+        client: 'Evermuse',
+        period: 'Oct 2024 – Jan 2025',
+        summary:
+          'Evermuse (Usermuse, Inc.) turns customer conversations into product context that teams and AI agents can query.',
+        challenges: [
+          'Raw customer conversations had to become roadmap signals a product team could act on',
+        ],
+        solutions: [
+          'Built the requirement-gathering engine on LangChain: multi-model workflows, prompt deduplication and automatic re-prompting',
+          'Full-stack features in React and Firebase, with OpenAI, Anthropic and Gemini behind them',
+        ],
       },
     ],
 
     '2025': [
       {
-        title: 'Benekiva - Senior Software Engineer',
+        title: 'Benekiva - Insurance Platform Engineering',
         area: 'Insurtech',
         kind: 'SaaS / Engineering',
-        stack: ['Node.js', 'TypeScript', 'AWS', 'GraphQL', 'PostgreSQL'],
+        stack: ['Angular', 'Node.js', 'Express', 'MongoDB', 'AWS', 'Cursor'],
         country: 'United States',
         flag: '🇺🇸',
         client: 'Benekiva',
-        location: 'North Carolina, USA',
-        date: '2021',
-        role: 'Senior Software Engineer',
+        via: 'HireWorks',
+        period: 'Apr – Sep 2025',
+        role: 'Senior Full-Stack Engineer (contract)',
         summary:
-          'Backend engineering and AWS infrastructure for an insurance claims automation SaaS.',
-        description:
-          'Delivered secure APIs with Node.js/GraphQL, optimized SQL & NoSQL performance, and built fraud detection services.',
-        tags: ['Insurtech', 'SaaS', 'AWS'],
+          'Benekiva runs the insurance lifecycle for enterprise carriers: notifications, documents, e-signatures and claims, with each client configured to its own rules and formulas.',
+        challenges: [
+          'The original engineers had left, the code was barely documented, and every answer meant asking five people',
+          'Race conditions, documents that never generated, and MongoDB relations that drifted out of shape',
+        ],
+        solutions: [
+          'Reverse-engineered the platform and documented it, so the AI tools and every new hire had context to work from',
+          'Fixed the race conditions, document and contract generation, and the address-integration bugs',
+          'Shipped features for enterprise clients inside a SOC 2, regulated environment',
+        ],
+        achievements: [
+          'Many bugs closed, far better documentation, and a faster, more stable platform',
+        ],
       },
       {
         title: 'Open Source: Audiobaked Platform',
@@ -697,22 +799,51 @@ export const TIMELINE_DATA: {
       {
         title: 'Turnstile - Product Engineer',
         area: 'SaaS / Fintech',
-        kind: 'Engineering',
-        stack: ['React', 'Node.js', 'PostgreSQL', 'Stripe', 'Twilio'],
+        kind: 'Billing Platform',
+        stack: [
+          'React',
+          'Node.js',
+          'PostgreSQL',
+          'Stripe',
+          'HubSpot',
+          'Twilio',
+          'Incident.io',
+        ],
         country: 'United States',
         flag: '🇺🇸',
         client: 'Turnstile',
-        location: 'San Francisco, USA',
-        date: '2025',
-        role: 'Product Engineer',
+        via: 'HireWorks',
+        period: 'Sep 2025 – Feb 2026',
+        role: 'Product Engineer (contract)',
         summary:
-          'Partnered with technical founders to build a category-defining SaaS product.',
-        description:
-          'Translated complex business logic into a scalable React/Node.js stack and engineered mission-critical integrations.',
-        tags: ['Fintech', 'SaaS'],
+          'Turnstile is a quote-to-cash platform for B2B companies: quotes, invoices, subscriptions and payments in one flow. I joined as a full-stack product engineer while the product was growing up.',
+        challenges: [
+          'Every new customer was onboarded by hand: the team created the organization and set it up for them',
+          "New features touched billing, so a bad release could reach a customer's invoices",
+        ],
+        solutions: [
+          "Built self sign-up: a new customer creates their organization and comes out connected to Stripe and HubSpot, with the signup feeding marketing's metrics",
+          'Put the risky features behind kill switches and feature flags, and cleared out code nobody used',
+          'Hardened the Stripe, Twilio and HubSpot webhooks with retries and exponential backoff',
+          'Took on-call shifts with alerts flowing to Slack and Incident.io, and wrote the post-mortems',
+        ],
+        achievements: [
+          'Customers onboard themselves instead of waiting on the team, and delicate features can be switched off without touching users',
+        ],
       },
     ],
     '2026': [
+      {
+        title: 'ITAPP - Security Advisory & Hardening',
+        area: 'SaaS',
+        kind: 'Security / Consulting',
+        stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Docker', 'Cloudflare'],
+        country: 'Panama',
+        flag: '🇵🇦',
+        client: 'ITAPP',
+        summary:
+          'Security advisory for a digital business-card SaaS: an audit, a clean move to new infrastructure with hardened servers and rotated secrets, and the technical answers for a due-diligence review.',
+      },
       {
         title: 'Open Source: Personal Portfolio',
         area: 'Portfolio',

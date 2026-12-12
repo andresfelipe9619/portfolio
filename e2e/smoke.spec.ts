@@ -20,8 +20,9 @@ test.describe('routes', () => {
   const routes = [
     { path: '/', titleContains: 'Andrés Suárez' },
     { path: '/projects', titleContains: 'Projects' },
-    { path: '/oss', titleContains: 'Open Source' },
-    { path: '/contact', titleContains: 'Contact' },
+    { path: '/oss', titleContains: 'Open-source tools' },
+    { path: '/contact', titleContains: 'fit call' },
+    { path: '/checklist', titleContains: 'audit checklist' },
     { path: '/blog', titleContains: 'Blog' },
   ];
 
@@ -39,7 +40,7 @@ test.describe('routes', () => {
   // Home could only finish once the terminal ran out of lines.
   test('Home paints its headline promptly', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#hero')).toContainText(/global companies/i, {
+    await expect(page.locator('#hero')).toContainText(/built fast/i, {
       timeout: 3_000,
     });
   });
@@ -130,21 +131,40 @@ test.describe('internationalization', () => {
     page,
   }) => {
     await page.goto('/contact');
-    await expect(page.locator('h1')).toContainText("Let's Build Something");
+    await expect(page.locator('h1')).toContainText("Let's see if this");
 
     await page.getByRole('button', { name: /toggle language/i }).click();
     await page.getByRole('menuitem', { name: /Español/i }).click();
 
-    await expect(page.locator('h1')).toContainText('Construyamos Algo');
+    await expect(page.locator('h1')).toContainText('Veamos si esto');
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    // The language lives in the URL, so it can be linked, shared and indexed.
+    await expect(page).toHaveURL(/\/es\/contact$/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://www.andressuarez.dev/es/contact',
+    );
+
+    // Links inside the page stay in Spanish.
+    await page
+      .getByRole('link', { name: /Andrés Suárez/ })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/es\/?$/);
+
+    // Back goes back across languages too.
+    await page.goBack();
+    await page.goBack();
+    await expect(page).toHaveURL(/\/contact$/);
+    await expect(page.locator('h1')).toContainText("Let's see if this");
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 
-  test('a ?lng= link opens the site in that language', async ({ page }) => {
+  test('an old ?lng= link lands on the language URL', async ({ page }) => {
     await page.goto('/contact?lng=fr');
 
-    await expect(page.locator('h1')).toContainText(
-      'Construisons Quelque Chose',
-    );
+    await expect(page).toHaveURL(/\/fr\/contact$/);
+    await expect(page.locator('h1')).toContainText('Voyons si cela');
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   });
 
@@ -156,7 +176,8 @@ test.describe('internationalization', () => {
     test('arrives in German, text and html lang alike', async ({ page }) => {
       await page.goto('/contact');
 
-      await expect(page.locator('h1')).toContainText('Lasst uns etwas');
+      await expect(page).toHaveURL(/\/de\/contact$/);
+      await expect(page.locator('h1')).toContainText('Schauen wir');
       await expect(page.locator('html')).toHaveAttribute('lang', 'de');
     });
 
@@ -177,10 +198,7 @@ test.describe('internationalization', () => {
       await page.addInitScript(() => {
         new MutationObserver(() => {
           const h1 = document.querySelector('h1')?.textContent ?? '';
-          if (
-            document.documentElement.lang === 'de' &&
-            /Let's Build/.test(h1)
-          ) {
+          if (document.documentElement.lang === 'de' && /Let's see/.test(h1)) {
             (
               window as unknown as { reportMismatch: (t: string) => void }
             ).reportMismatch(h1);
@@ -193,7 +211,7 @@ test.describe('internationalization', () => {
       });
 
       await page.goto('/contact');
-      await expect(page.locator('h1')).toContainText('Lasst uns etwas');
+      await expect(page.locator('h1')).toContainText('Schauen wir');
 
       expect(mismatches).toEqual([]);
     });
@@ -214,10 +232,12 @@ test.describe('contact form', () => {
 
     await page.getByLabel(/call you/i).fill('Ada Lovelace');
     await page.getByLabel(/email/i).fill('ada@example.com');
-    await page.getByLabel(/message/i).fill('Your portfolio is lovely.');
-    await page.getByRole('button', { name: /send message/i }).click();
+    await page
+      .getByLabel(/trying to achieve/i)
+      .fill('Your portfolio is lovely.');
+    await page.getByRole('button', { name: /request my fit call/i }).click();
 
-    await expect(page.getByLabel(/message/i)).toHaveValue('', {
+    await expect(page.getByLabel(/trying to achieve/i)).toHaveValue('', {
       timeout: 10_000,
     });
   });
@@ -237,10 +257,10 @@ test.describe('contact form', () => {
     const draft = 'This message must survive a server error.';
     await page.getByLabel(/call you/i).fill('Ada Lovelace');
     await page.getByLabel(/email/i).fill('ada@example.com');
-    await page.getByLabel(/message/i).fill(draft);
-    await page.getByRole('button', { name: /send message/i }).click();
+    await page.getByLabel(/trying to achieve/i).fill(draft);
+    await page.getByRole('button', { name: /request my fit call/i }).click();
 
-    await expect(page.getByLabel(/message/i)).toHaveValue(draft);
+    await expect(page.getByLabel(/trying to achieve/i)).toHaveValue(draft);
   });
 });
 
@@ -283,7 +303,14 @@ test.describe('security headers and hygiene', () => {
 
 test.describe('accessibility basics', () => {
   test('every page has exactly one h1', async ({ page }) => {
-    for (const path of ['/projects', '/contact', '/blog', '/nope']) {
+    for (const path of [
+      '/',
+      '/projects',
+      '/contact',
+      '/checklist',
+      '/blog',
+      '/nope',
+    ]) {
       await page.goto(path);
       await expect(page.locator('h1')).toHaveCount(1);
     }
@@ -317,7 +344,7 @@ test.describe('motion', () => {
     await page.goto('/');
 
     // No typing: the punchline is there from the start.
-    await expect(page.locator('#hero')).toContainText("Can't", {
+    await expect(page.locator('#hero')).toContainText('work.', {
       timeout: 3_000,
     });
 
@@ -405,5 +432,96 @@ test.describe('motion', () => {
 
     expect(answers.length).toBeGreaterThan(0);
     expect(answers).not.toContain(false);
+  });
+});
+
+test.describe('prerendered pages', () => {
+  // What crawlers, link previews and AI search get: no JavaScript at all.
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('every page ships its content, language and head', async ({
+      page,
+    }) => {
+      await page.goto('/es/projects');
+
+      await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+      await expect(page.locator('h1')).toContainText('Proyectos');
+      await expect(page).toHaveTitle(/Proyectos SaaS/);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        'https://www.andressuarez.dev/es/projects',
+      );
+      await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute(
+        'href',
+        'https://www.andressuarez.dev/projects',
+      );
+    });
+
+    test('the home page carries its structured data and FAQ answers', async ({
+      page,
+    }) => {
+      await page.goto('/');
+
+      const types = await page
+        .locator('script[type="application/ld+json"]')
+        .evaluateAll((nodes) =>
+          nodes.map((n) => JSON.parse(n.textContent ?? '{}')['@type']),
+        );
+      expect(types).toEqual(['Person', 'ProfessionalService', 'FAQPage']);
+      await expect(page.locator('#faq')).toContainText('NDA by default');
+    });
+  });
+
+  // Hydration that fails quietly rebuilds the page from scratch: it still
+  // looks fine, but every prerendered node is thrown away (and with it the
+  // point of prerendering). Tag nodes before the app starts; they must survive.
+  for (const path of ['/', '/es/', '/de/projects', '/fr/contact']) {
+    test(`${path} hydrates instead of rendering again`, async ({ page }) => {
+      await page.addInitScript(() => {
+        document.addEventListener('DOMContentLoaded', () => {
+          const w = window as unknown as { __prerendered: Element[] };
+          w.__prerendered = [
+            ...document.querySelectorAll('#root main, #root h1, #root section'),
+          ];
+        });
+      });
+
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+
+      const { tagged, kept } = await page.evaluate(() => {
+        const nodes = (window as unknown as { __prerendered: Element[] })
+          .__prerendered;
+        return {
+          tagged: nodes.length,
+          kept: nodes.filter((n) => n.isConnected).length,
+        };
+      });
+      expect(tagged).toBeGreaterThan(0);
+      expect(kept).toBe(tagged);
+    });
+  }
+
+  test('an unknown URL answers 404, not a cheerful 200', async ({ page }) => {
+    const response = await page.goto('/definitely/not/here');
+    expect(response?.status()).toBe(404);
+    await expect(page.locator('h1')).toContainText('off the map');
+  });
+
+  test('the sitemap lists every language on the site host', async ({
+    request,
+  }) => {
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    expect(sitemap).toContain('<loc>https://www.andressuarez.dev/es/</loc>');
+    expect(sitemap).toContain(
+      'hreflang="de" href="https://www.andressuarez.dev/de/projects"',
+    );
+    expect(sitemap).not.toContain('/blog');
+
+    const robots = await (await request.get('/robots.txt')).text();
+    expect(robots).toContain(
+      'Sitemap: https://www.andressuarez.dev/sitemap.xml',
+    );
   });
 });

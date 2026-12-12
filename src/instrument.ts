@@ -1,5 +1,6 @@
 import * as Sentry from '@sentry/react';
 import React from 'react';
+import { SITE_URL } from './lib/site';
 import {
   createRoutesFromChildren,
   matchRoutes,
@@ -42,10 +43,7 @@ Sentry.init({
   // A portfolio is not a trading floor. 20% of traces is plenty of signal
   // without burning the quota by lunchtime.
   tracesSampleRate: 0.2,
-  tracePropagationTargets: [
-    'localhost',
-    'https://portfolio-lake-nine-unco625inq.vercel.app/',
-  ],
+  tracePropagationTargets: ['localhost', `${SITE_URL}/`],
 
   // Read by the replay integration when it's added after consent.
   replaysSessionSampleRate: 0.1,

@@ -40,7 +40,7 @@ src/
 
 ```mermaid
 flowchart TD
-  A[portfolio-lake-nine-unco625inq.vercel.app/] --> B[/]
+  A[www.andressuarez.dev/] --> B[/]
   A --> C[/projects]
   A --> D[/oss]
   A --> E[/contact]

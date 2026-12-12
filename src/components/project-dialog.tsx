@@ -11,6 +11,8 @@ import { type FlattenedItem } from '@/lib/timeline';
 import { ExternalLink, QuoteIcon, BookOpen } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { ShimmerButton } from '@/components/magicui/shimmer-button';
+import { useTranslation } from 'react-i18next';
+import { STORIES } from '@/data/consulting';
 
 interface ProjectDialogProps {
   open: boolean;
@@ -20,8 +22,73 @@ interface ProjectDialogProps {
 
 const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   if (!project) return null;
+
+  // Every project reads the same way, the way a client would ask about it:
+  // the problem, what I did, and what changed. A project that is also a
+  // judgment story on Home tells that story here, translated, instead of a
+  // second English copy of it.
+  const story = STORIES.find((s) => s.client === project.client);
+  // Some stories carry translated specifics: the exact problems, and the
+  // exact fixes. Missing ones come back as the key, which is not a list.
+  const specifics = (part: 'problem' | 'did'): string[] => {
+    if (!story) return [];
+    const list: unknown = t(`stories.items.${story.id}.specifics.${part}`, {
+      returnObjects: true,
+    });
+    return Array.isArray(list) ? (list as string[]) : [];
+  };
+  const sections: { key: string; label: string; items: string[] }[] = story
+    ? [
+        {
+          key: 'problem',
+          label: t('stories.labels.problem'),
+          items: [
+            t(`stories.items.${story.id}.context`),
+            ...specifics('problem'),
+          ],
+        },
+        {
+          key: 'decision',
+          label: t('stories.labels.decision'),
+          items: [t(`stories.items.${story.id}.decision`), ...specifics('did')],
+        },
+        {
+          key: 'against',
+          label: t('stories.labels.against'),
+          items: [t(`stories.items.${story.id}.against`)],
+        },
+        {
+          key: 'result',
+          label: t('stories.labels.result'),
+          items: [t(`stories.items.${story.id}.result`)],
+        },
+      ]
+    : [
+        {
+          key: 'problem',
+          label: t('stories.labels.problem'),
+          items: project.challenges ?? [],
+        },
+        {
+          key: 'objectives',
+          label: t('projectDialog.objectives'),
+          items: project.objectives ?? [],
+        },
+        {
+          key: 'decision',
+          label: t('stories.labels.decision'),
+          items: project.solutions ?? [],
+        },
+        {
+          key: 'result',
+          label: t('stories.labels.result'),
+          items: project.achievements ?? [],
+        },
+      ];
+  const summary = story ? null : (project.summary ?? project.description);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -34,17 +101,46 @@ const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
             </Highlighter>
           </DialogTitle>
           <DialogDescription className="text-sm text-white/60">
-            {project.year}
+            {project.period ?? project.year}
+            {project.via && (
+              <span> · {t('projectDialog.via', { name: project.via })}</span>
+            )}
             {project.area && <span> · {project.area}</span>}
             {project.kind && <span> · {project.kind}</span>}
             {project.country && <span> · {project.country}</span>}
           </DialogDescription>
         </DialogHeader>
         <div className="mt-4 space-y-4 text-sm leading-relaxed">
-          {project.summary && <p>{project.summary}</p>}
+          {summary && <p>{summary}</p>}
+          {sections
+            .filter((section) => section.items.length > 0)
+            .map((section) => (
+              <div key={section.key}>
+                <h4
+                  className={
+                    section.key === 'against'
+                      ? 'font-medium text-rose-200/90'
+                      : 'font-medium text-blue-200'
+                  }
+                >
+                  {section.label}
+                </h4>
+                {/* A story opens in prose; the specifics follow as a list. */}
+                {(story || section.items.length === 1) && (
+                  <p className="mt-1 text-white/80">{section.items[0]}</p>
+                )}
+                {section.items.length > 1 && (
+                  <ul className="mt-1 list-disc list-inside space-y-1 text-white/80">
+                    {section.items.slice(story ? 1 : 0).map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
           {project.stack?.length ? (
             <div>
-              <h4 className="font-medium">Tech Stack</h4>
+              <h4 className="font-medium">{t('projectDialog.stack')}</h4>
               <div className="mt-1 flex flex-wrap gap-1">
                 {project.stack.map((tech) => (
                   <Badge key={tech} variant="outline">
@@ -54,29 +150,9 @@ const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
               </div>
             </div>
           ) : null}
-          {project.objectives && project.objectives.length > 0 && (
-            <div>
-              <h4 className="font-medium">Objectives</h4>
-              <ul className="mt-1 list-disc list-inside space-y-1">
-                {project.objectives.map((obj) => (
-                  <li key={obj}>{obj}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {project.achievements && project.achievements.length > 0 && (
-            <div>
-              <h4 className="font-medium">Achievements</h4>
-              <ul className="mt-1 list-disc list-inside space-y-1">
-                {project.achievements.map((ach) => (
-                  <li key={ach}>{ach}</li>
-                ))}
-              </ul>
-            </div>
-          )}
           {project.links && project.links.length > 0 && (
             <div>
-              <h4 className="font-medium">Links</h4>
+              <h4 className="font-medium">{t('projectDialog.links')}</h4>
               <ul className="mt-1 space-y-1">
                 {project.links.map((link) => (
                   <li key={link.href}>
@@ -123,7 +199,7 @@ const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
               >
                 <span className="flex items-center gap-2 whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
                   <BookOpen className="h-5 w-5" />
-                  Read Full Deep Dive
+                  {t('projectDialog.deepDive')}
                 </span>
               </ShimmerButton>
             </div>

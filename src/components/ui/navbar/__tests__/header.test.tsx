@@ -14,8 +14,18 @@ describe('Header', () => {
   it('links the wordmark back home', () => {
     render(<Header onClick={vi.fn()} />);
 
-    const homeLink = screen.getByRole('link');
+    const homeLink = screen.getByRole('link', { name: /Andrés Suárez/ });
     expect(homeLink).toHaveAttribute('href', '/');
+  });
+
+  // Every page carries the next step, not just Home.
+  it('links to the booking page from every page', () => {
+    render(<Header onClick={vi.fn()} />);
+
+    expect(screen.getByRole('link', { name: 'nav.book' })).toHaveAttribute(
+      'href',
+      '/contact',
+    );
   });
 
   it('exposes an accessible name on the explorer toggle', () => {
@@ -52,6 +62,8 @@ describe('Header', () => {
   it('renders the breadcrumb for the current route', () => {
     render(<Header onClick={vi.fn()} />, { initialEntries: ['/projects'] });
 
-    expect(screen.getByText('~/src/pages/Projects')).toBeInTheDocument();
+    expect(screen.getByTestId('breadcrumb-path')).toHaveTextContent(
+      '~/src/pages/Projects',
+    );
   });
 });

@@ -1,12 +1,8 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import {
-  motion,
-  type MotionProps,
-  useInView,
-  useReducedMotion,
-} from 'motion/react';
+import { motion, type MotionProps, useInView } from 'motion/react';
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 interface TypingAnimationProps extends MotionProps {
@@ -30,8 +26,10 @@ export function TypingAnimation({
   ...props
 }: TypingAnimationProps) {
   // Reduced-motion visitors get the words, not the performance.
-  const prefersReducedMotion = useReducedMotion();
-  const instant = disabled || prefersReducedMotion === true;
+  // Hydration-safe: false while hydrating, so the first render matches the
+  // prerendered HTML; the effect below fills the text in one render later.
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const instant = disabled || prefersReducedMotion;
 
   // Created once per element type. Calling motion.create() on every render
   // hands React a brand-new component each time, so it threw away and rebuilt

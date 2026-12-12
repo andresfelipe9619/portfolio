@@ -4,20 +4,22 @@ export function Breadcrumb() {
   const location = useLocation();
   const path = location.pathname;
 
-  const formatPath = (path: string) => {
+  const pageName = (path: string) => {
     if (path === '/') {
-      return '~/src/pages/Home';
+      return 'Home';
     }
-    const pageName = path.slice(1);
-    const capitalizedPageName =
-      pageName.charAt(0).toUpperCase() + pageName.slice(1);
-    return `~/src/pages/${capitalizedPageName}`;
+    const name = path.slice(1);
+    return name.charAt(0).toUpperCase() + name.slice(1);
   };
 
   return (
-    <div className="flex items-center gap-2 text-sm text-gray-400 font-mono">
+    <div className="flex min-w-0 items-center gap-2 font-mono text-sm text-gray-400">
       <span className="text-cyan-400">➜</span>
-      <span>{formatPath(path)}</span>
+      {/* On a phone the page name is the part worth the room. */}
+      <span className="truncate" data-testid="breadcrumb-path">
+        <span className="hidden sm:inline">~/src/pages/</span>
+        {pageName(path)}
+      </span>
     </div>
   );
 }

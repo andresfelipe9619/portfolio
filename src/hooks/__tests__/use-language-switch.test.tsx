@@ -26,6 +26,11 @@ const i18nStub = {
   hasResourceBundle: (code: string) => loaded.has(code),
 };
 
+const moveToLanguage = vi.fn();
+vi.mock('@/components/language-router', () => ({
+  useMoveToLanguage: () => moveToLanguage,
+}));
+
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ i18n: i18nStub, t: (key: string) => key }),
 }));
@@ -39,6 +44,7 @@ const settleNext = async () => {
 describe('useLanguageSwitch', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    localStorage.clear();
     pending.length = 0;
     loaded.clear();
     loaded.add('en');
@@ -61,6 +67,9 @@ describe('useLanguageSwitch', () => {
     expect(i18nStub.changeLanguage).toHaveBeenCalledTimes(1);
     expect(i18nStub.resolvedLanguage).toBe('es');
     expect(toastMock).not.toHaveBeenCalled();
+    // The language lives in the URL, and the choice is remembered.
+    expect(moveToLanguage).toHaveBeenCalledWith('es');
+    expect(localStorage.getItem('i18nextLng')).toBe('es');
   });
 
   it('puts things back and says so when the download fails', async () => {
@@ -82,6 +91,9 @@ describe('useLanguageSwitch', () => {
     expect(toastMock).toHaveBeenCalledWith('languageLoadError.title', {
       description: 'languageLoadError.description',
     });
+    // The URL stays on a language the page can actually show.
+    expect(moveToLanguage).not.toHaveBeenCalled();
+    expect(localStorage.getItem('i18nextLng')).toBeNull();
   });
 
   // An overtaken switch is i18next's business to discard. If we reverted it,

@@ -3,17 +3,14 @@ import { ShimmerButton } from '@/components/magicui/shimmer-button';
 import { MoveLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import BlurFade from '@/components/magicui/blur-fade';
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '@/components/seo';
 
 export default function Blog() {
   const navigate = useNavigate();
 
   return (
     <>
-      <Helmet>
-        <title>Blog | Andrés Suárez</title>
-        <meta name="robots" content="noindex" />
-      </Helmet>
+      <Seo title="Blog" path="/blog" noIndex />
       <div className="min-h-[80vh] flex flex-col items-center justify-center px-6 py-24 text-center">
         <BlurFade delay={0.1}>
           <div className="inline-block rounded-full border border-yellow-500/20 bg-yellow-500/10 px-4 py-1.5 text-sm font-medium text-yellow-500 mb-6">

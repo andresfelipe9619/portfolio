@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { lazy, useEffect, useState, Suspense } from 'react';
-import LoadingScreen from '@/components/loading-screen';
+import { LoadingOverlay } from '@/components/loading-overlay';
 import { RouteFallback } from '@/components/route-fallback';
 import { Header } from '@/components/ui/navbar/header.tsx';
 import { useKeyListener } from '@/hooks/useKeyListener.tsx';
@@ -23,6 +23,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 const Projects = lazy(() => import('./pages/Projects'));
 const Blog = lazy(() => import('./pages/Blog'));
 const CaseStudy = lazy(() => import('./pages/CaseStudy'));
+const Checklist = lazy(() => import('./pages/Checklist'));
 // The file explorer and its GitHub-backed tree are code nobody needs until
 // they press Cmd+E or the header button.
 const DraggableExplorer = lazy(() =>
@@ -34,9 +35,6 @@ const TestError = lazy(() => import('./pages/TestError'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(
-    import.meta.env.VITE_LOADING_SCREEN_ENABLED === 'true',
-  );
   const [explorerOpen, setExplorerOpen] = useState(false);
   // Downloaded on first open, then kept mounted so it remembers where it was
   // dragged to. (Setting state during render is React's own pattern for
@@ -60,21 +58,13 @@ export default function App() {
     logPageView();
   }, [location]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 12000);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <ThemeProvider defaultTheme="dark">
       <Toaster position="top-center" richColors theme="dark" closeButton />
       <TooltipProvider delayDuration={0}>
         <div className={cn('min-h-screen bg-background font-sans antialiased')}>
-          {isLoading ? (
-            <LoadingScreen onSkip={() => setIsLoading(false)} />
-          ) : (
+          <LoadingOverlay contentId="app-content" />
+          <div id="app-content">
             <ErrorBoundary>
               <Header onClick={() => setExplorerOpen((v) => !v)} />
               {explorerLoaded && (
@@ -92,6 +82,7 @@ export default function App() {
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/projects" element={<Projects />} />
                   <Route path="/blog" element={<Blog />} />
+                  <Route path="/checklist" element={<Checklist />} />
                   <Route path="/case-studies/:id" element={<CaseStudy />} />
                   {/* Sentry's panic button. In dev, and on Vercel preview
                       deploys so the whole path (report, issue, alert email)
@@ -108,7 +99,7 @@ export default function App() {
               </Suspense>
               <ConsentBanner />
             </ErrorBoundary>
-          )}
+          </div>
         </div>
       </TooltipProvider>
     </ThemeProvider>

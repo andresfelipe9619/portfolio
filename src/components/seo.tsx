@@ -1,40 +1,51 @@
-import { Helmet } from 'react-helmet-async';
+import { useContext, useEffect } from 'react';
+import { buildHeadTags, type PageMeta } from '@/lib/seo-head';
+import { SeoCollectorContext } from '@/lib/seo-collector';
+import { usePageLanguage } from '@/hooks/use-page-language';
 
-const SITE_URL = 'https://portfolio-lake-nine-unco625inq.vercel.app';
-
-interface SeoProps {
-  /** Page title, rendered as "<title> | Andrés Suárez". */
-  title: string;
-  description?: string;
-  /** Path this page canonically lives at, e.g. "/projects". */
-  path: string;
-  /** Set for pages that shouldn't be indexed (placeholders, errors). */
-  noIndex?: boolean;
-}
+type SeoProps = Omit<PageMeta, 'language'>;
 
 /**
- * Per-page title, description and canonical.
+ * Per-page title, description, canonical, hreflang, social card and JSON-LD.
  *
- * Two things this deliberately does *not* do, both learned the hard way:
+ * The tags reach the page twice, on purpose, with one builder
+ * (buildHeadTags) so the two can't drift:
  *
- * - index.html carries no <title>, description or canonical of its own. Under
- *   React 19, react-helmet-async hoists these tags natively and never replaces
- *   static ones, so a default in index.html meant every page shipped two
- *   canonicals — the first pointing at the home page.
- * - Open Graph and Twitter tags stay in index.html as the site-wide card.
- *   Social crawlers don't run JavaScript, so per-page versions rendered here
- *   would never be seen by them — only duplicated for everything else.
+ * - At build time the prerender writes them into each page's HTML, for
+ *   crawlers and link previews that never run JavaScript.
+ * - In the browser this component replaces them after every navigation.
+ *
+ * It renders nothing itself. React 19 hoists <title> and <meta> rendered in
+ * components, but it adds them next to the prerendered ones instead of
+ * replacing them, which is how pages once shipped two canonicals.
  */
-export function Seo({ title, description, path, noIndex = false }: SeoProps) {
-  return (
-    <Helmet>
-      <title>{`${title} | Andrés Suárez`}</title>
-      {description && <meta name="description" content={description} />}
-      {noIndex ? (
-        <meta name="robots" content="noindex, follow" />
-      ) : (
-        <link rel="canonical" href={`${SITE_URL}${path}`} />
-      )}
-    </Helmet>
-  );
+export function Seo(props: SeoProps) {
+  const language = usePageLanguage();
+  const collector = useContext(SeoCollectorContext);
+  const meta: PageMeta = { ...props, language };
+
+  // Rendering on the server: hand the meta to the prerender, nothing else.
+  if (collector) collector.meta = meta;
+
+  const key = JSON.stringify(meta);
+  useEffect(() => {
+    const current: PageMeta = JSON.parse(key);
+    const head = document.head;
+    head.querySelectorAll('[data-seo]').forEach((node) => node.remove());
+    for (const { tag, attrs, text } of buildHeadTags(current)) {
+      if (tag === 'title') {
+        document.title = text ?? '';
+        continue;
+      }
+      const element = document.createElement(tag);
+      for (const [name, value] of Object.entries(attrs)) {
+        element.setAttribute(name, value);
+      }
+      element.setAttribute('data-seo', '');
+      if (text) element.textContent = text;
+      head.appendChild(element);
+    }
+  }, [key]);
+
+  return null;
 }

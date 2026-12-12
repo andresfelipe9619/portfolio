@@ -2,13 +2,14 @@ import { SKILLS_DICT } from './skills-dict';
 
 const work = [
   {
-    company: 'Turnstile',
+    company: 'HireWorks — Client: Turnstile',
     href: 'https://turnstile.ai',
     badges: [
       SKILLS_DICT.REACT,
       SKILLS_DICT.NODEJS,
       SKILLS_DICT.POSTGRESQL,
       SKILLS_DICT.STRIPE,
+      'HubSpot',
       SKILLS_DICT.TWILIO,
     ],
     location: 'Remote',
@@ -17,17 +18,17 @@ const work = [
     start: 'Sept 2025',
     end: 'February 2026',
     description:
-      'MVP to Market-Fit: Partnered with technical founders to build a category-defining SaaS product, translating complex business logic into a scalable React/Node.js stack. Engineered mission-critical integrations with Stripe, Twilio, Segment, and Salesforce. Designed robust REST/GraphQL APIs and PostgreSQL schemas optimized for high-velocity startup iterations.',
+      'Quote-to-Cash Platform: Full-stack product engineer on a billing platform for B2B companies (quotes, invoices, subscriptions, payments). Built self sign-up, so new customers create their organization already connected to Stripe and HubSpot instead of being onboarded by hand. Added kill switches and feature flags, hardened webhooks with retries and exponential backoff, and took on-call shifts with Incident.io, writing the post-mortems.',
   },
   {
-    company: 'HireWorks — Client: Benekiva/Ro',
+    company: 'HireWorks — Client: Benekiva',
     href: 'https://benekiva.com',
     badges: [
+      'Angular',
+      SKILLS_DICT.NODEJS,
+      SKILLS_DICT.EXPRESS,
+      SKILLS_DICT.MONGODB,
       SKILLS_DICT.AWS,
-      SKILLS_DICT.AWS_LAMBDA,
-      SKILLS_DICT.RDS,
-      SKILLS_DICT.AWS_S3,
-      'Braze',
     ],
     location: 'Remote',
     title: 'Senior Full-Stack Engineer (Contract)',
@@ -35,11 +36,11 @@ const work = [
     start: 'Apr 2025',
     end: 'Sept 2025',
     description:
-      'Lifecycle Architecture: Architected complex patient journey eventing for Ro, utilizing Braze, webhooks, and HTML templates. Developed real-time dashboards for marketing KPIs. Acted as SME for reliability, implementing secure AWS architectures aligned with SOC 2 Type II compliance.',
+      'Insurance Platform: Full-stack work (Angular, Node.js/Express, MongoDB, AWS) on a platform that runs the insurance lifecycle for enterprise carriers. Took over a barely documented codebase after the original engineers left, reverse-engineered and documented it, and fixed race conditions, document-generation and data-model bugs. Shipped features for enterprise clients in a SOC 2, regulated environment.',
   },
   {
-    company: 'Usermuse.AI',
-    href: '#',
+    company: 'Evermuse (Usermuse, Inc.)',
+    href: 'https://evermuse.com/',
     badges: [
       SKILLS_DICT.LANGCHAIN,
       SKILLS_DICT.REACT,
@@ -67,10 +68,10 @@ const work = [
     location: 'Remote',
     title: 'Lead Full-Stack Developer / Engineering Lead',
     logoUrl: '/brooklyn.jpeg',
-    start: 'Dec 2018',
-    end: 'Apr 2025',
+    start: '2019',
+    end: 'Feb 2025',
     description:
-      'Investment & Due Diligence: Served as Technical Lead during investor audits. GenAI Pioneering: Led integration of generative AI workflows using AWS Bedrock and Anthropic Claude. Established SDLC governance and mentored engineers. Orchestrated heavy AWS environments, achieving a 90% reduction in vulnerabilities.',
+      'Investment & Due Diligence: Served as Technical Lead during investor audits. GenAI Pioneering: Led integration of generative AI workflows using AWS Bedrock and Anthropic Claude. Established SDLC governance and mentored engineers. Orchestrated heavy AWS environments, closing ~80% of security vulnerabilities and cutting ~30% off the AWS bill.',
   },
   {
     company: 'Kuno Digital',
@@ -85,9 +86,9 @@ const work = [
     title: 'Senior Technical Consultant (Embedded)',
     logoUrl: '/kuno-digital.png',
     start: '2023',
-    end: '2023',
+    end: '2024',
     description:
-      'Served as primary technical authority for marketing automation and system integrations. Architected integrations for WhatsApp, SalesManago, and Kommo CRM, and mentored technical staff.',
+      'Served as primary technical authority for marketing automation and system integrations for clients in Panama, Colombia and Ecuador. Architected integrations for WhatsApp, SALESmanago, and Kommo CRM, and mentored technical staff.',
   },
   {
     company: 'Atentamente',
