@@ -763,10 +763,10 @@ export const TIMELINE_DATA: {
 
     '2025': [
       {
-        title: 'Benekiva / Ro - Lifecycle Engineering',
-        area: 'Healthtech / Insurtech',
+        title: 'Benekiva - Insurance Platform Engineering',
+        area: 'Insurtech',
         kind: 'SaaS / Engineering',
-        stack: ['AWS Lambda', 'RDS', 'S3', 'Braze', 'Webhooks'],
+        stack: ['Angular', 'Node.js', 'Express', 'MongoDB', 'AWS', 'Cursor'],
         country: 'United States',
         flag: '🇺🇸',
         client: 'Benekiva',
@@ -774,14 +774,18 @@ export const TIMELINE_DATA: {
         period: 'Apr – Sep 2025',
         role: 'Senior Full-Stack Engineer (contract)',
         summary:
-          'Contract through HireWorks: patient-journey messaging for Ro, on AWS held to SOC 2 Type II.',
+          'Benekiva runs the insurance lifecycle for enterprise carriers: notifications, documents, e-signatures and claims, with each client configured to its own rules and formulas.',
         challenges: [
-          'Patient journeys had to send the right message on the right event, inside a SOC 2 Type II environment',
+          'The original engineers had left, the code was barely documented, and every answer meant asking five people',
+          'Race conditions, documents that never generated, and MongoDB relations that drifted out of shape',
         ],
         solutions: [
-          'Architected the journey eventing with Braze, webhooks and HTML templates',
-          'Built real-time dashboards for the marketing KPIs',
-          'Acted as reliability and incident-response lead on secure AWS (Lambda, RDS, S3)',
+          'Reverse-engineered the platform and documented it, so the AI tools and every new hire had context to work from',
+          'Fixed the race conditions, document and contract generation, and the address-integration bugs',
+          'Shipped features for enterprise clients inside a SOC 2, regulated environment',
+        ],
+        achievements: [
+          'Many bugs closed, far better documentation, and a faster, more stable platform',
         ],
       },
       {
@@ -800,6 +804,7 @@ export const TIMELINE_DATA: {
         country: 'United States',
         flag: '🇺🇸',
         client: 'Turnstile',
+        via: 'HireWorks',
         period: 'Sep 2025 – Feb 2026',
         role: 'Product Engineer (contract)',
         summary:

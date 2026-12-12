@@ -2,7 +2,7 @@ import { SKILLS_DICT } from './skills-dict';
 
 const work = [
   {
-    company: 'Turnstile',
+    company: 'HireWorks — Client: Turnstile',
     href: 'https://turnstile.ai',
     badges: [
       SKILLS_DICT.REACT,
@@ -20,14 +20,14 @@ const work = [
       'MVP to Market-Fit: Partnered with the technical founders of a B2B SaaS billing platform, translating complex business logic into a scalable React/Node.js stack. Engineered mission-critical integrations with Stripe, Twilio, Segment, and Salesforce. Designed robust REST/GraphQL APIs and PostgreSQL schemas optimized for high-velocity startup iterations.',
   },
   {
-    company: 'HireWorks — Client: Benekiva/Ro',
+    company: 'HireWorks — Client: Benekiva',
     href: 'https://benekiva.com',
     badges: [
+      'Angular',
+      SKILLS_DICT.NODEJS,
+      SKILLS_DICT.EXPRESS,
+      SKILLS_DICT.MONGODB,
       SKILLS_DICT.AWS,
-      SKILLS_DICT.AWS_LAMBDA,
-      SKILLS_DICT.RDS,
-      SKILLS_DICT.AWS_S3,
-      'Braze',
     ],
     location: 'Remote',
     title: 'Senior Full-Stack Engineer (Contract)',
@@ -35,7 +35,7 @@ const work = [
     start: 'Apr 2025',
     end: 'Sept 2025',
     description:
-      'Lifecycle Architecture: Architected complex patient journey eventing for Ro, utilizing Braze, webhooks, and HTML templates. Developed real-time dashboards for marketing KPIs. Acted as SME for reliability, implementing secure AWS architectures aligned with SOC 2 Type II compliance.',
+      'Insurance Platform: Full-stack work (Angular, Node.js/Express, MongoDB, AWS) on a platform that runs the insurance lifecycle for enterprise carriers. Took over a barely documented codebase after the original engineers left, reverse-engineered and documented it, and fixed race conditions, document-generation and data-model bugs. Shipped features for enterprise clients in a SOC 2, regulated environment.',
   },
   {
     company: 'Evermuse (Usermuse, Inc.)',

@@ -19,17 +19,17 @@ Experienced in leading production systems within SOC 2–regulated environments,
 
 # **Professional Experience**
 
-**Product Engineer (Contract)** **Turnstile** · Sept 2025 – February 2026 · Remote
+**Product Engineer (Contract)** **HireWorks — Client: Turnstile** · Sept 2025 – February 2026 · Remote
 
 - **MVP to Market-Fit:** Partnered with technical founders of a B2B SaaS billing platform, translated complex business logic into a scalable React/Node.js stack.
 - **Third-Party Orchestration:** Engineered mission-critical integrations with Stripe, Twilio, Segment, and Salesforce to drive product functionality and user growth.
 - **Backend Architecture:** Designed robust REST/GraphQL APIs and PostgreSQL schemas optimized for high-velocity startup iterations and system reliability.
 
-**Senior Full-Stack Engineer (Contract)** **HireWorks — Client: Benekiva/Ro** · Apr 2025 – Sept 2025 · Remote
+**Senior Full-Stack Engineer (Contract)** **HireWorks — Client: Benekiva** · Apr 2025 – Sept 2025 · Remote
 
-- **Lifecycle Architecture:** Architected complex patient journey eventing for Ro, utilizing **Braze**, webhooks, and HTML templates to deliver automated multi-channel experiences.
-- **Data-Driven Growth:** Developed real-time dashboards and data tools to monitor marketing KPIs, enabling precision targeting and segmentation for lifecycle channels.
-- **Platform Hardening:** Acted as SME for reliability and incident response, implementing secure AWS architectures (Lambda, RDS, S3) aligned with SOC 2 Type II compliance.
+- **Insurance Platform:** Full-stack work with **Angular**, **Node.js/Express**, **MongoDB** and AWS on a platform that runs the insurance lifecycle (notifications, documents, e-signatures, claims) for enterprise carriers.
+- **Knowledge Recovery:** Took over a barely documented codebase after the original engineers left; reverse-engineered and documented it so AI-assisted development (Cursor) and new hires had context to work from.
+- **Reliability:** Fixed race conditions, document- and contract-generation failures and MongoDB data-model inconsistencies; shipped features for enterprise clients in a SOC 2, regulated environment.
 
 **Senior Software Engineer (AI Specialist)** **Evermuse (Usermuse, Inc.)** · Oct 2024 – Jan 2025 · Remote
 
