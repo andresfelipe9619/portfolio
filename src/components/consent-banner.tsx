@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Cookie } from 'lucide-react';
 import { setConsent } from '@/lib/consent';
 import { useConsent } from '@/hooks/use-consent';
+import { useIsClient } from '@/hooks/use-is-client';
 
 /**
  * A small, non-blocking ask. No dark patterns, no "legitimate interest"
@@ -13,7 +14,10 @@ import { useConsent } from '@/hooks/use-consent';
 export function ConsentBanner() {
   const { t } = useTranslation();
   // Only ask people who haven't answered — in this tab or any other.
-  const visible = useConsent() === 'unset';
+  // Not in the prerendered HTML: crawlers have nothing to consent to, and it
+  // would be the first text on every page they read.
+  const isClient = useIsClient();
+  const visible = useConsent() === 'unset' && isClient;
 
   useEffect(() => {
     // A fixed banner floats over whatever is at the bottom of the page, which

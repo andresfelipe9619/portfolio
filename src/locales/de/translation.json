@@ -160,7 +160,7 @@
     "submit": "Diagnosebericht Senden"
   },
   "notFound": {
-    "metaTitle": "404 — Seite nicht gefunden | Andrés Suárez",
+    "metaTitle": "404 — Seite nicht gefunden",
     "metaDescription": "Diese Seite ist verschwunden. Der Rest des Portfolios ist sehr wohl da.",
     "title0": "Diese Seite ist",
     "title1": "von der Karte",
@@ -181,27 +181,27 @@
   },
   "seo": {
     "home": {
-      "title": "Unabhängiger Berater & Forward Deployed Engineer",
+      "title": "Software-Audits & Forward Deployed Engineering",
       "description": "Ihr Produkt wurde schnell gebaut, von einer Agentur, einem Freelancer oder einer KI. Ich mache daraus etwas Verlässliches, Betreibbares und Bezahlbares. Festpreis-Audits, Einsätze im Team, kostenloses 30-Min-Gespräch."
     },
     "projects": {
-      "title": "Projekte",
+      "title": "SaaS-, Cloud- & KI-Projekte in 12 Ländern",
       "description": "Ausgewählte Arbeiten aus Fintech, SaaS, E-Commerce, Gesundheitswesen und Logistik — ausgeliefert in zwölf Ländern und immer noch in Betrieb."
     },
     "oss": {
-      "title": "Open Source",
+      "title": "Open-Source-Tools für Node.js & React",
       "description": "Produktionsreife Tools, Serverless-Experimente und kampferprobte Utilities. Forken, kaputtmachen, remixen."
     },
     "contact": {
-      "title": "Gespräch buchen",
+      "title": "Kostenloses 30-Minuten-Gespräch buchen",
       "description": "Ein kostenloses 30-Minuten-Gespräch: Ihre Situation, was Sie beunruhigt, und 3 ehrliche Empfehlungen. Schriftliche Zusammenfassung innerhalb von 24 Stunden."
     },
     "caseStudy": {
-      "suffix": "Im Detail",
-      "fallbackTitle": "Fallstudie Nicht Gefunden"
+      "fallbackTitle": "Fallstudie Nicht Gefunden",
+      "title": "{{service}} für {{client}}: Fallstudie"
     },
     "checklist": {
-      "title": "Bevor Sie sich darauf verlassen: 10 Dinge, die ich prüfe",
+      "title": "Code- & Cloud-Audit-Checkliste: 10 Punkte",
       "description": "Eine kostenlose Checkliste für jede Codebasis, Cloud-Rechnung oder jeden KI-Piloten: Rechnungen, Backups, Zugangsdaten, Deployments, KI-Kosten pro Anfrage und mehr."
     }
   },

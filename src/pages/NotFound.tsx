@@ -3,7 +3,7 @@ import { ShimmerButton } from '@/components/magicui/shimmer-button';
 import { MoveLeft, Mail } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import BlurFade from '@/components/magicui/blur-fade';
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '@/components/seo';
 import { useTranslation } from 'react-i18next';
 
 /**
@@ -20,11 +20,12 @@ export default function NotFound() {
 
   return (
     <>
-      <Helmet>
-        <title>{t('notFound.metaTitle')}</title>
-        <meta name="description" content={t('notFound.metaDescription')} />
-        <meta name="robots" content="noindex, follow" />
-      </Helmet>
+      <Seo
+        title={t('notFound.metaTitle')}
+        description={t('notFound.metaDescription')}
+        path={location.pathname}
+        noIndex
+      />
 
       <main className="min-h-[80vh] flex flex-col items-center justify-center px-6 py-24 text-center">
         <BlurFade delay={0.1}>

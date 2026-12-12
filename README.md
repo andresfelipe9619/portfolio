@@ -58,16 +58,21 @@ A modern, performant, and highly interactive web application built with a curate
 
 ### SEO, discoverability, and social metadata
 
-- **Site-wide social card** in `index.html`: Open Graph and Twitter tags pointing at `public/og-card.jpg` (1200×630), plus keywords and author. Social crawlers don't run JavaScript, so this is the card every shared link shows.
-- **Structured data (JSON-LD)** using `schema.org/Person`.
-- **Sitemap + robots** in `public/sitemap.xml` and `public/robots.txt`.
-- **Per-page metadata** via a shared `<Seo>` component — every route renders its
-  own localized title, description and canonical (or `noindex`). `index.html`
-  deliberately ships none of these: under React 19 a static default sits next
-  to the page's own tag instead of being replaced by it.
-- **Generated sitemap**: `npm run sitemap` runs as part of the build from one list
-  of indexable routes. `noindex` pages like `/blog` are left out on purpose, and
-  the output is deterministic, so a build never dirties the working tree.
+- **Prerendered pages**: `npm run build` renders every page in every language
+  (`/`, `/es/`, `/fr/`, `/de/`) to static HTML (`scripts/prerender.mjs`), which
+  the browser hydrates. Crawlers, link previews and AI search read real
+  content instead of an empty `<div id="root">`.
+- **Per-page metadata** via a shared `<Seo>` component: localized title (leading
+  with the service), description, canonical, hreflang for every language plus
+  `x-default`, Open Graph and Twitter cards (`public/og-card.jpg`), or `noindex`.
+- **Structured data (JSON-LD)**: `Person`, `ProfessionalService` with the four
+  offers and their prices, and `FAQPage` on the home page; an `Article` per case
+  study.
+- **Generated sitemap and robots.txt**, written at build time from the same route
+  list (`src/lib/site.ts`), with hreflang alternates and git-based `lastmod`.
+  `noindex` pages like `/blog` are left out on purpose.
+- **One host**: `https://www.andressuarez.dev` (`SITE_URL`); the old vercel.app
+  host redirects there with a 308.
 - **Custom 404** on a catch-all route, so unknown URLs stop returning a blank
   page behind an HTTP 200.
 - **`<html lang>` follows the language the text is actually in** — including

@@ -19,8 +19,15 @@ import { TESTIMONIALS, TIMELINE_DATA, type Testimonial } from '@/data/timeline';
 import { flattenTimeline, type FlattenedItem } from '@/lib/timeline';
 import { Marquee } from '@/components/magicui/marquee';
 import { useTranslation } from 'react-i18next';
-import { useReducedMotion } from 'motion/react';
+import { useIsClient } from '@/hooks/use-is-client';
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { Seo } from '@/components/seo';
+import { usePageLanguage } from '@/hooks/use-page-language';
+import {
+  faqJsonLd,
+  personJsonLd,
+  professionalServiceJsonLd,
+} from '@/lib/structured-data';
 import { useDecorativeEffects } from '@/hooks/use-decorative-effects';
 import { showEasterEggToast } from '@/hooks/use-easter-egg';
 import { BOOKING_PATH } from '@/data/consulting';
@@ -79,18 +86,144 @@ const OFFSCREEN =
   '[content-visibility:auto] [contain-intrinsic-size:auto_800px]';
 
 /**
+ * The hero's words and buttons. Its own component on purpose: whether the
+ * intro animates is only known in the browser (a returning visitor, or one who
+ * prefers reduced motion), so it's settled one render after hydration. Kept
+ * in here, that render touches the hero alone; in Home it reached the lazy
+ * sections still hydrating below, and React threw their HTML away.
+ */
+function HeroCopy({
+  heroStats,
+  onBook,
+  onSeeOffers,
+}: {
+  heroStats: Array<{ value: string; label: string }>;
+  onBook: () => void;
+  onSeeOffers: () => void;
+}) {
+  const { t } = useTranslation();
+  const isClient = useIsClient();
+  const hasSeenHero =
+    isClient && sessionStorage.getItem('hasSeenHero') === 'true';
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const skipAnimation = hasSeenHero || prefersReducedMotion;
+
+  const line1 = t('hero.line1');
+  const line2 = t('hero.line2');
+  const punch = t('hero.punch');
+
+  // The first line is there from the first frame: it's the largest thing on
+  // the page, so when it appears is when the page feels loaded. The rest types
+  // out as setup and punchline in about a second and a half.
+  const setupAt = 250;
+  const punchlineAt = setupAt + line2.length * TYPE_MS + 150;
+  const introDoneAt = punchlineAt + punch.length * TYPE_MS + 250;
+
+  useEffect(() => {
+    if (skipAnimation) return;
+    const timer = setTimeout(
+      () => sessionStorage.setItem('hasSeenHero', 'true'),
+      introDoneAt,
+    );
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const fade = (ms: number) =>
+    skipAnimation ? 0.1 : (introDoneAt + ms) / 1000;
+
+  return (
+    <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-6 text-center">
+      <p className="font-mono text-xs uppercase tracking-[0.25em] text-blue-300/80">
+        {t('hero.eyebrow')}
+      </p>
+      <h1 className="mt-6 tracking-tight">
+        {/* Screen readers get the sentence once, not letter by letter. */}
+        <span className="sr-only">{`${line1} ${line2} ${punch}`}</span>
+        <span aria-hidden className="block">
+          <TypingAnimation disabled as="span" className={`block ${HERO_TYPE}`}>
+            {line1}
+          </TypingAnimation>
+          <span className={`mt-2 block min-h-[1.1em] ${HERO_TYPE}`}>
+            <TypingAnimation
+              as="span"
+              disabled={skipAnimation}
+              delay={skipAnimation ? 0 : setupAt}
+              duration={TYPE_MS}
+              className={HERO_TYPE}
+            >
+              {line2}
+            </TypingAnimation>{' '}
+            <Highlighter
+              iterations={3}
+              action={'underline'}
+              inView={true}
+              delay={skipAnimation ? 0 : introDoneAt}
+            >
+              <TypingAnimation
+                as="span"
+                disabled={skipAnimation}
+                delay={skipAnimation ? 0 : punchlineAt}
+                duration={TYPE_MS}
+                className={HERO_TYPE}
+              >
+                {punch}
+              </TypingAnimation>
+            </Highlighter>
+          </span>
+        </span>
+      </h1>
+      <BlurFade delay={fade(100)} inView>
+        <p className="mx-auto mt-8 max-w-2xl text-balance text-white/75 md:text-lg">
+          {t('hero.sub')}
+        </p>
+      </BlurFade>
+      <BlurFade delay={fade(250)} inView>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <RainbowButton className="rounded-full px-6 py-3" onClick={onBook}>
+            {t('hero.ctaPrimary')}
+          </RainbowButton>
+          <ShimmerButton
+            className="rounded-full px-6 py-3"
+            onClick={onSeeOffers}
+          >
+            {t('hero.ctaSecondary')}
+          </ShimmerButton>
+        </div>
+        <p className="mx-auto mt-4 max-w-md text-balance text-xs text-white/55">
+          {t('hero.ctaMicro')}
+        </p>
+      </BlurFade>
+      <BlurFade delay={fade(400)} inView>
+        <dl className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+          {heroStats.map((stat) => (
+            <div
+              key={stat.label}
+              className="flex min-w-0 flex-col-reverse justify-end"
+            >
+              <dt className="text-balance text-xs uppercase tracking-wider text-white/50">
+                {stat.label}
+              </dt>
+              <dd className="text-2xl font-semibold text-white sm:text-3xl">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </BlurFade>
+    </div>
+  );
+}
+
+/**
  * The page follows the message sequence (landing-kb: message-sequence):
  * the visitor's problem → three ways in → what I believe → offers → process
  * → proof → who I am → questions → the same next step again.
  */
 export default function Home() {
   const { t } = useTranslation();
+  const language = usePageLanguage();
 
-  const hasSeenHero =
-    typeof window !== 'undefined' &&
-    sessionStorage.getItem('hasSeenHero') === 'true';
-  const prefersReducedMotion = useReducedMotion();
-  const skipAnimation = hasSeenHero || prefersReducedMotion === true;
   const decor = useDecorativeEffects();
 
   const [showVirusScan, setShowVirusScan] = useState(false);
@@ -104,16 +237,6 @@ export default function Home() {
   );
 
   const navigate = useNavigate();
-  const line1 = t('hero.line1');
-  const line2 = t('hero.line2');
-  const punch = t('hero.punch');
-
-  // The first line is there from the first frame: it's the largest thing on
-  // the page, so when it appears is when the page feels loaded. The rest types
-  // out as setup and punchline in about a second and a half.
-  const setupAt = 250;
-  const punchlineAt = setupAt + line2.length * TYPE_MS + 150;
-  const introDoneAt = punchlineAt + punch.length * TYPE_MS + 250;
 
   const FAQ_ITEMS = t('faq', { returnObjects: true }) as
     | Array<{ id?: string; question: string; answer: string }>
@@ -124,16 +247,6 @@ export default function Home() {
     | Array<{ value: string; label: string }>
     | string;
   const heroStats = Array.isArray(HERO_STATS) ? HERO_STATS : [];
-
-  useEffect(() => {
-    if (skipAnimation) return;
-    const timer = setTimeout(
-      () => sessionStorage.setItem('hasSeenHero', 'true'),
-      introDoneAt,
-    );
-    return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   // Every "book" button goes straight to the booking page. No confetti delay:
   // jokes never stand between a visitor and the thing they asked for.
@@ -167,15 +280,18 @@ export default function Home() {
     }
   };
 
-  const fade = (ms: number) =>
-    skipAnimation ? 0.1 : (introDoneAt + ms) / 1000;
-
   return (
     <>
       <Seo
         title={t('seo.home.title')}
         description={t('seo.home.description')}
         path="/"
+        ogType="profile"
+        jsonLd={[
+          personJsonLd(t),
+          professionalServiceJsonLd(t, language),
+          faqJsonLd(typedFaqItems),
+        ]}
       />
       <main className="relative flex flex-col min-h-[100dvh] overflow-hidden bg-gray-950 text-white">
         <Suspense fallback={null}>
@@ -208,92 +324,11 @@ export default function Home() {
               />
             </Suspense>
           )}
-          <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-6 text-center">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-blue-300/80">
-              {t('hero.eyebrow')}
-            </p>
-            <h1 className="mt-6 tracking-tight">
-              {/* Screen readers get the sentence once, not letter by letter. */}
-              <span className="sr-only">{`${line1} ${line2} ${punch}`}</span>
-              <span aria-hidden className="block">
-                <TypingAnimation
-                  disabled
-                  as="span"
-                  className={`block ${HERO_TYPE}`}
-                >
-                  {line1}
-                </TypingAnimation>
-                <span className={`mt-2 block min-h-[1.1em] ${HERO_TYPE}`}>
-                  <TypingAnimation
-                    as="span"
-                    disabled={skipAnimation}
-                    delay={skipAnimation ? 0 : setupAt}
-                    duration={TYPE_MS}
-                    className={HERO_TYPE}
-                  >
-                    {line2}
-                  </TypingAnimation>{' '}
-                  <Highlighter
-                    iterations={3}
-                    action={'underline'}
-                    inView={true}
-                    delay={skipAnimation ? 0 : introDoneAt}
-                  >
-                    <TypingAnimation
-                      as="span"
-                      disabled={skipAnimation}
-                      delay={skipAnimation ? 0 : punchlineAt}
-                      duration={TYPE_MS}
-                      className={HERO_TYPE}
-                    >
-                      {punch}
-                    </TypingAnimation>
-                  </Highlighter>
-                </span>
-              </span>
-            </h1>
-            <BlurFade delay={fade(100)} inView>
-              <p className="mx-auto mt-8 max-w-2xl text-balance text-white/75 md:text-lg">
-                {t('hero.sub')}
-              </p>
-            </BlurFade>
-            <BlurFade delay={fade(250)} inView>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <RainbowButton
-                  className="rounded-full px-6 py-3"
-                  onClick={() => handleBookClick('Hero')}
-                >
-                  {t('hero.ctaPrimary')}
-                </RainbowButton>
-                <ShimmerButton
-                  className="rounded-full px-6 py-3"
-                  onClick={handleSeeOffersClick}
-                >
-                  {t('hero.ctaSecondary')}
-                </ShimmerButton>
-              </div>
-              <p className="mx-auto mt-4 max-w-md text-balance text-xs text-white/55">
-                {t('hero.ctaMicro')}
-              </p>
-            </BlurFade>
-            <BlurFade delay={fade(400)} inView>
-              <dl className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
-                {heroStats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="flex min-w-0 flex-col-reverse justify-end"
-                  >
-                    <dt className="text-balance text-xs uppercase tracking-wider text-white/50">
-                      {stat.label}
-                    </dt>
-                    <dd className="text-2xl font-semibold text-white sm:text-3xl">
-                      {stat.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </BlurFade>
-          </div>
+          <HeroCopy
+            heroStats={heroStats}
+            onBook={() => handleBookClick('Hero')}
+            onSeeOffers={handleSeeOffersClick}
+          />
         </section>
 
         {/* 2. Three ways in (landing-kb: homepage-welcome-video-and-paths) */}
@@ -423,7 +458,12 @@ export default function Home() {
                           value={item.id ?? `item-${col}-${idx}`}
                         >
                           <AccordionTrigger>{item.question}</AccordionTrigger>
-                          <AccordionContent>{item.answer}</AccordionContent>
+                          {/* Mounted while closed (Radix marks it hidden), so
+                              the answers are in the prerendered HTML that the
+                              FAQPage structured data describes. */}
+                          <AccordionContent forceMount>
+                            {item.answer}
+                          </AccordionContent>
                         </AccordionItem>
                       ))}
                     </Accordion>

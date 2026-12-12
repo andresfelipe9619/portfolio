@@ -163,7 +163,7 @@
     "submit": "Enviar Informe de Diagnóstico"
   },
   "notFound": {
-    "metaTitle": "404 — Página no encontrada | Andrés Suárez",
+    "metaTitle": "404 — Página no encontrada",
     "metaDescription": "Esta página se perdió. El resto del portafolio sigue aquí, muy presente.",
     "title0": "Esta página está",
     "title1": "fuera del mapa",
@@ -184,27 +184,27 @@
   },
   "seo": {
     "home": {
-      "title": "Consultor independiente y Forward Deployed Engineer",
+      "title": "Auditorías de software y Forward Deployed Engineering",
       "description": "Tu producto se construyó rápido, con una agencia, un freelancer o una IA. Lo convierto en algo confiable, operable y asequible. Auditorías a precio fijo, trabajo embebido y llamada gratis de 30 min."
     },
     "projects": {
-      "title": "Proyectos",
+      "title": "Proyectos SaaS, cloud e IA en 12 países",
       "description": "Trabajo seleccionado en fintech, SaaS, e-commerce, salud y logística — entregado en doce países y todavía en pie."
     },
     "oss": {
-      "title": "Código Abierto",
+      "title": "Herramientas open source para Node.js y React",
       "description": "Herramientas listas para producción, experimentos serverless y utilidades probadas en batalla. Hazles fork, rómpelas, remézclalas."
     },
     "contact": {
-      "title": "Agenda una llamada",
+      "title": "Agenda una llamada gratis de 30 minutos",
       "description": "Una llamada gratis de 30 minutos: tu situación, lo que te preocupa y 3 recomendaciones honestas. Resumen escrito en menos de 24 horas."
     },
     "caseStudy": {
-      "suffix": "A Fondo",
-      "fallbackTitle": "Caso de Estudio No Encontrado"
+      "fallbackTitle": "Caso de Estudio No Encontrado",
+      "title": "{{service}} para {{client}}: caso de estudio"
     },
     "checklist": {
-      "title": "Antes de confiar en él: 10 cosas que reviso",
+      "title": "Checklist de auditoría de código y cloud: 10 puntos",
       "description": "Un checklist gratis para cualquier código, factura de la nube o piloto de IA: facturas, backups, secretos, despliegues, costo por petición de IA y más."
     }
   },

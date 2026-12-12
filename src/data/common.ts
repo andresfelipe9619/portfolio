@@ -1,9 +1,10 @@
 import { SKILLS_DICT } from './skills-dict';
+import { SITE_URL } from '@/lib/site';
 
 export const PROFILE = {
   name: 'Andrés Suárez',
   initials: 'AS',
-  url: 'https://portfolio-lake-nine-unco625inq.vercel.app',
+  url: SITE_URL,
   location: 'Cali, Colombia',
   locationLink: 'https://www.google.com/maps/place/Cali',
   // The avatar shows at 112 CSS px, so it ships at 1x/2x/3x (2–7 kB each).

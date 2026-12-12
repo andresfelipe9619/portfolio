@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 
 export interface DecorativeEffects {
   particles: boolean;
@@ -57,10 +57,11 @@ export function useDecorativeEffects(): DecorativeEffects {
       if (cancelled) return;
       const saveData =
         (navigator as NavigatorWithConnection).connection?.saveData === true;
-      setEffects({
-        particles: !saveData,
-        globe: !saveData && hasHardwareWebGL(),
-      });
+      const globe = !saveData && hasHardwareWebGL();
+      // A transition, so React may finish hydrating the lazy sections below
+      // the hero first. An urgent update landing on a section that hasn't
+      // hydrated yet makes React drop its prerendered HTML and render anew.
+      startTransition(() => setEffects({ particles: !saveData, globe }));
     };
 
     const whenIdle = () => {

@@ -163,7 +163,7 @@
     "submit": "Submit Diagnostic Report"
   },
   "notFound": {
-    "metaTitle": "404 — Page Not Found | Andrés Suárez",
+    "metaTitle": "404 — Page Not Found",
     "metaDescription": "This page went missing. The rest of the portfolio is very much here.",
     "title0": "This page is",
     "title1": "off the map",
@@ -184,27 +184,27 @@
   },
   "seo": {
     "home": {
-      "title": "Independent consultant & Forward Deployed Engineer",
+      "title": "Software audits & Forward Deployed Engineering",
       "description": "Your product was built fast, by an agency, a freelancer or an AI. I make it something you can trust, run and afford. Fixed-price audits, embedded engagements, free 30-min fit call."
     },
     "projects": {
-      "title": "Projects",
+      "title": "SaaS, cloud & AI projects in 12 countries",
       "description": "Selected work across fintech, SaaS, e-commerce, healthcare and logistics — shipped in twelve countries and still standing."
     },
     "oss": {
-      "title": "Open Source",
+      "title": "Open-source tools for Node.js & React",
       "description": "Production-ready tools, serverless experiments and battle-tested utilities. Fork them, break them, remix them."
     },
     "contact": {
-      "title": "Book a fit call",
+      "title": "Book a free 30-minute fit call",
       "description": "A free 30-minute call: your situation, what's worrying you, and 3 honest recommendations. Written summary within 24 hours."
     },
     "caseStudy": {
-      "suffix": "Deep Dive",
-      "fallbackTitle": "Case Study Not Found"
+      "fallbackTitle": "Case Study Not Found",
+      "title": "{{service}} for {{client}}: case study"
     },
     "checklist": {
-      "title": "Before you trust it: 10 things I check",
+      "title": "Code & cloud audit checklist: 10 checks",
       "description": "A free checklist for any codebase, cloud bill or AI pilot: invoices, backups, secrets, deploys, AI cost per request and more."
     }
   },
@@ -467,7 +467,7 @@
       },
       "brooklyn": {
         "hook": "I've been the one answering the investors' questions.",
-        "context": "Brooklyn Vendor Assurance is a regtech SaaS for vendor risk and compliance, used by regulated enterprises such as banks. I led its engineering from 2019 to 2025, and when investors ran their technical due diligence, the platform had to answer for its security and its AWS bill.",
+        "context": "Brooklyn Vendor Assurance is a regtech SaaS for vendor risk and compliance, used by regulated companies such as banks. I led its engineering from 2019 to 2025, and when investors ran their technical due diligence, the platform had to answer for its security and its AWS bill.",
         "decision": "Redesigned infrastructure with AWS security controls and a secure SDLC under SOC 2, right-sized the architecture, and brought generative AI (AWS Bedrock) into production for vendor risk assessments.",
         "against": "Treating due diligence as a slide deck instead of a system that has to survive questions.",
         "result": "~30% off the infrastructure bill and ~80% of security vulnerabilities closed. So when I audit your system, I know what the other side will ask.",

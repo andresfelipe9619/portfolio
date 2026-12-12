@@ -1,8 +1,15 @@
 {
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/((?!assets/).*)",
-      "destination": "/index.html"
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfolio-lake-nine-unco625inq.vercel.app"
+        }
+      ],
+      "destination": "https://www.andressuarez.dev/:path*",
+      "permanent": true
     }
   ],
   "headers": [

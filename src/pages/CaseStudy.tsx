@@ -7,12 +7,15 @@ import { Badge } from '@/components/ui/badge';
 import { Particles } from '@/components/magicui/particles';
 import { useTranslation } from 'react-i18next';
 import { Seo } from '@/components/seo';
+import { usePageLanguage } from '@/hooks/use-page-language';
+import { caseStudyJsonLd } from '@/lib/structured-data';
 import { TIMELINE_DATA } from '@/data/timeline';
 
 export default function CaseStudy() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const language = usePageLanguage();
 
   // Scroll to top on mount
   useEffect(() => {
@@ -23,6 +26,15 @@ export default function CaseStudy() {
   const project = Object.values(TIMELINE_DATA.timeline)
     .flat()
     .find((item) => item.caseStudyId === id);
+
+  // Lead with the service: "Web App & CMS for Sentir Creativo: case study".
+  const [client, ...service] = (project?.title ?? '').split(' - ');
+  const seoTitle = project
+    ? t('seo.caseStudy.title', {
+        service: service.join(' - ') || project.kind,
+        client: project.client ?? client,
+      })
+    : t('seo.caseStudy.fallbackTitle');
 
   return (
     <div className="relative min-h-screen bg-gray-950 text-white font-sans overflow-hidden">
@@ -35,13 +47,11 @@ export default function CaseStudy() {
       />
 
       <Seo
-        title={
-          project
-            ? `${project.title} — ${t('seo.caseStudy.suffix')}`
-            : t('seo.caseStudy.fallbackTitle')
-        }
+        title={seoTitle}
         description={project?.summary ?? project?.description}
         path={`/case-studies/${id ?? ''}`}
+        ogType="article"
+        jsonLd={project ? [caseStudyJsonLd(project, seoTitle, language)] : []}
         // An unknown case-study id renders the "not found" state; don't let
         // search engines index that under whatever URL someone typed.
         noIndex={!project}

@@ -160,7 +160,7 @@
     "submit": "Soumettre le Rapport de Diagnostic"
   },
   "notFound": {
-    "metaTitle": "404 — Page introuvable | Andrés Suárez",
+    "metaTitle": "404 — Page introuvable",
     "metaDescription": "Cette page a disparu. Le reste du portfolio est bien là.",
     "title0": "Cette page est",
     "title1": "hors des sentiers",
@@ -181,27 +181,27 @@
   },
   "seo": {
     "home": {
-      "title": "Consultant indépendant et Forward Deployed Engineer",
+      "title": "Audits logiciels & Forward Deployed Engineering",
       "description": "Votre produit a été construit vite, par une agence, un freelance ou une IA. J'en fais quelque chose de fiable, exploitable et abordable. Audits à prix fixe, missions intégrées, appel gratuit de 30 min."
     },
     "projects": {
-      "title": "Projets",
+      "title": "Projets SaaS, cloud et IA dans 12 pays",
       "description": "Une sélection de projets en fintech, SaaS, e-commerce, santé et logistique — livrés dans douze pays et toujours debout."
     },
     "oss": {
-      "title": "Open Source",
+      "title": "Outils open source pour Node.js et React",
       "description": "Des outils prêts pour la production, des expériences serverless et des utilitaires éprouvés. Forkez-les, cassez-les, remixez-les."
     },
     "contact": {
-      "title": "Réserver un appel",
+      "title": "Réservez un appel gratuit de 30 minutes",
       "description": "Un appel gratuit de 30 minutes : votre situation, ce qui vous inquiète, et 3 recommandations honnêtes. Résumé écrit sous 24 heures."
     },
     "caseStudy": {
-      "suffix": "En Profondeur",
-      "fallbackTitle": "Étude de Cas Introuvable"
+      "fallbackTitle": "Étude de Cas Introuvable",
+      "title": "{{service}} pour {{client}} : étude de cas"
     },
     "checklist": {
-      "title": "Avant de vous y fier : 10 points que je vérifie",
+      "title": "Checklist d'audit code et cloud : 10 points",
       "description": "Une checklist gratuite pour tout code, facture cloud ou pilote d'IA : factures, sauvegardes, clés exposées, déploiements, coût par requête d'IA, et plus."
     }
   },

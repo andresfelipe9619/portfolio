@@ -1,14 +1,31 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
 
 import enTranslation from '../locales/en/translation.json';
 import { createLazyBackend } from './i18n-backend';
+import { LANGUAGES, languageFromPath } from './site';
 
-export const SUPPORTED_LANGUAGES = ['en', 'es', 'fr', 'de'] as const;
+export const SUPPORTED_LANGUAGES = LANGUAGES;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
-i18n
+/**
+ * The URL decides the language: / is English, /es/, /fr/ and /de/ are the
+ * others. Each one is a prerendered page of its own, so the first render in
+ * the browser has to be in the language the HTML was written in, or hydration
+ * throws the page away and starts over.
+ *
+ * (It used to be guessed from the browser, which gave every language the same
+ * URL: search engines could only ever index one of them.) The browser's
+ * preference now only decides where a first visit to an English URL is sent;
+ * see redirectToPreferredLanguage.
+ */
+const initialLanguage =
+  typeof window === 'undefined'
+    ? 'en'
+    : languageFromPath(window.location.pathname);
+
+/** Resolves once the page's dictionary has arrived. Hydrate after it. */
+export const i18nReady = i18n
   // Only English ships in the main bundle. The other three are fetched the
   // first time someone actually needs them — previously every visitor
   // downloaded all four dictionaries to read the site in one of them.
@@ -19,9 +36,9 @@ i18n
       de: () => import('../locales/de/translation.json'),
     }),
   )
-  .use(LanguageDetector)
   .use(initReactI18next)
   .init({
+    lng: initialLanguage,
     supportedLngs: [...SUPPORTED_LANGUAGES],
     resources: {
       en: { translation: enTranslation },
@@ -29,22 +46,9 @@ i18n
     // English is bundled; everything else comes through the backend above.
     partialBundledLanguages: true,
     fallbackLng: 'en',
-    // Treat "de-DE" as a match for "de" and fetch the "de" dictionary for it.
-    // Without this, i18next prefers any *exact* match anywhere in the detected
-    // list, so a visitor whose browser says ['de-DE', 'en-US', 'en'] got the
-    // English they listed last instead of the German they listed first.
     load: 'languageOnly',
     interpolation: {
       escapeValue: false, // react already safes from xss
-    },
-    detection: {
-      // Only signals that actually come from the visitor. 'htmlTag' used to be
-      // in here, reading back the static lang="en" in index.html — so for a
-      // browser reporting just 'de-DE' (Safari, typically) that hardcoded "en"
-      // was an exact match that outranked the visitor's own language. 'path'
-      // and 'subdomain' went too: routes here are pages, not language codes.
-      order: ['querystring', 'cookie', 'localStorage', 'navigator'],
-      caches: ['localStorage', 'cookie'],
     },
   });
 

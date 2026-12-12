@@ -73,8 +73,8 @@ You are here to help, not to replace. Here’s how you can be a good collaborato
 - **Where the jokes go**: humor lives in the places that cost nothing — toasts, tooltips, the 404, the loading terminal, F12. Never on the path to something a visitor came for: a button that promises something does it, and the joke rides along (the hero's "Explore" button scrolls _and_ jokes; the résumé scan has a one-click skip).
 - **`/src/data/`**: The single source of truth for content.
   - **`resume.tsx`**: Defines the developer's professional experience and configuration details.
-  - **The numbers**: 9+ years, 30+ projects, 12 countries, 15 industries; the title is **Independent consultant & Forward Deployed Engineer**. Positioning, offers and prices come from `.agents/personal-brand.md` (kept local and gitignored: it holds rates and client notes); read it before writing copy. They appear in the locales, `common.ts`, `timeline.ts`, `index.html`, `llms.txt`, the résumé and `og-card.jpg`. Change one, change them all.
-  - **The site URL**: `https://portfolio-lake-nine-unco625inq.vercel.app` while the custom domain is gone. It lives in `seo.tsx`, `generate-sitemap.mjs`, `index.html`, `common.ts`, `robots.txt` and `instrument.ts`. Moving to a new domain means changing all of them in one commit.
+  - **The numbers**: 9+ years, 30+ projects, 12 countries, 15 industries; the title is **Independent consultant & Forward Deployed Engineer**. Positioning, offers and prices come from `.agents/personal-brand.md` (kept local and gitignored: it holds rates and client notes); read it before writing copy. They appear in the locales, `common.ts`, `timeline.ts`, `llms.txt`, the résumé and `og-card.jpg`. Change one, change them all.
+  - **The site URL**: `https://www.andressuarez.dev`, defined once as `SITE_URL` in `src/lib/site.ts`. The canonicals, social cards, JSON-LD, sitemap, robots.txt, `common.ts` and Sentry all read it from there; `public/llms.txt` spells it out and a test keeps the two in step. `vercel.json` sends the old `portfolio-lake-nine-unco625inq.vercel.app` host to it with a 308.
   - **`timeline.ts`**: Contains elaborate CV history blocks. Keep big lists here.
 - **`/src/locales/`**: The single source of truth for UI copy (`en`, `es`, `fr`, `de`). When editing text on pages, update the JSON files here.
 - **`/src/assets/`**: Static assets like images and logos.
@@ -86,7 +86,7 @@ You are here to help, not to replace. Here’s how you can be a good collaborato
 
 - **Build & Dev**: The project uses **Vite**.
   - `npm run dev`: Starts the development server.
-  - `npm run build`: Generates the sitemap, typechecks, then builds.
+  - `npm run build`: Typechecks, builds, then prerenders every page in every language and writes `sitemap.xml` and `robots.txt` (`scripts/prerender.mjs`).
   - `npm run lint`: Lints the codebase with ESLint.
   - `npm run typecheck`: TypeScript in strict mode.
   - `npm test` / `npm run test:coverage`: Vitest, with an enforced ratchet.
@@ -146,11 +146,23 @@ You are here to help, not to replace. Here’s how you can be a good collaborato
   - The critical-path budget (230 kB, `npm run size`) only goes down.
 
 - **SEO rules**:
-  - Every route renders `<Seo>` with localized copy. `index.html` ships no
-    `<title>`, description or canonical: React 19 adds page tags next to static
-    ones instead of replacing them, so a "default" there duplicates on every
-    page. A test enforces this.
-  - `noindex` pages stay out of `scripts/generate-sitemap.mjs`.
+  - Every page is prerendered at build time, once per language (`/`, `/es/`,
+    `/fr/`, `/de/`), and hydrated in the browser. Anything that renders
+    differently on the server than on the first browser render (reading
+    `localStorage`, `window` or the clock during render) breaks hydration:
+    read those in an effect, or through `useSyncExternalStore` with a server
+    snapshot.
+  - Every route renders `<Seo>` with localized copy, and titles lead with the
+    service. `<Seo>` renders no tags itself: the prerender writes them, and it
+    replaces them on navigation. `index.html` is the template and ships no
+    page tags (a test enforces this).
+  - The language lives in the URL. Links stay plain (`/contact`): the router's
+    basename adds the prefix.
+  - New pages go in `INDEXABLE_PATHS` (or `NOINDEX_PATHS`) in `src/lib/site.ts`,
+    which feeds both the prerender and the sitemap. `noindex` pages stay out
+    of the sitemap.
+  - JSON-LD only says what the page shows: offers and prices come from the
+    same locale strings as the offer cards.
 - **Commits & Version Control**: We _strictly_ use **Gitmoji**.
   - Always prefix your commits with the appropriate emoji (e.g., `✨ feat:`, `🐛 fix:`, `📝 docs:`). This is Andrés's signature style. If you don't use Gitmoji, you're not doing it right.
 - **Animations**: Animations are a core part of the experience.
