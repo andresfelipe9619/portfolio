@@ -14,6 +14,10 @@ export type TimelineItem = {
   location?: string;
   date?: string;
   role?: string;
+  /** Shown instead of the year when the work ran longer than one. */
+  period?: string;
+  /** The agency or firm the work came through, when it wasn't direct. */
+  via?: string;
   links?: { label: string; href: string }[];
 
   summary?: string;
@@ -207,14 +211,7 @@ export const TIMELINE_DATA: {
         country: 'United Kingdom',
         flag: '🇬🇧',
         client: 'Brooklyn Vendor Assurance',
-        challenges: [
-          'Every Lambda opened its own MySQL connection, so traffic peaks saturated the database',
-          'One isolated AWS account per client, across 10-15 environments, without drift',
-        ],
-        solutions: [
-          'Tuned the pool and made Lambdas reuse connections, so the platform scaled out instead of choking',
-          'Least-privilege CloudFormation and IAM, isolated environments, bastion access and proper secret handling',
-        ],
+        period: '2019 – 2025',
       },
       {
         title: 'COGESTEC - Colombia - WebAPP',
@@ -620,6 +617,24 @@ export const TIMELINE_DATA: {
         tags: ['Mobile', 'React Native'],
       },
       {
+        title: 'Atentamente - Data Platform on AWS',
+        area: 'Nonprofit / Wellbeing',
+        kind: 'Data Platform',
+        stack: ['AWS', 'PostgreSQL (RDS)', 'Strapi'],
+        country: 'Mexico',
+        flag: '🇲🇽',
+        client: 'Atentamente',
+        summary:
+          'A Mexico City nonprofit that runs free socio-emotional wellbeing programs for educators, health workers and caregivers.',
+        challenges: [
+          'Its data lived in fragmented sources, with no single place to manage it',
+        ],
+        solutions: [
+          'Consolidated the sources into one AWS platform on PostgreSQL (RDS)',
+          'Built an internal data-management dashboard on Strapi',
+        ],
+      },
+      {
         title: 'Kuno Digital - Make & CRM Integrations',
         area: 'Marketing',
         kind: 'CRM / Automation',
@@ -633,6 +648,7 @@ export const TIMELINE_DATA: {
         country: 'Panama',
         flag: '🇵🇦',
         client: 'Kuno Digital',
+        period: '2023 – 2024',
       },
     ],
 
@@ -659,30 +675,47 @@ export const TIMELINE_DATA: {
         flag: '🇺🇸',
       },
       {
-        title: 'Pizzaamericana - Salesmanago Integration',
-        area: 'E-commerce / Restaurants',
+        title: 'Pizza Americana - SALESmanago Lead Tracking',
+        area: 'Restaurants',
         kind: 'Marketing Automation',
-        stack: ['SALESmanago API', 'Node.js'],
-        country: 'Panama',
-        flag: '🇵🇦',
+        stack: ['SALESmanago API', 'Make', 'Node.js'],
+        country: 'Colombia',
+        flag: '🇨🇴',
+        client: 'Pizza Americana',
+        via: 'Kuno Digital',
         summary:
-          'Lead tracking for a restaurant chain, through Kuno Digital: leads followed across two sites on different domains, deduplicated and cleaned on the way into SALESmanago.',
+          'A pizza chain in Medellín, with stores across the metro area and orders by web, WhatsApp and phone.',
         challenges: [
-          'Two pages on different domains, so a lead vanished between them',
+          'A lead crossed two sites on different domains and vanished between them',
         ],
         solutions: [
-          'A window.postMessage bridge that carries the lead across, plus deduplication and normalization',
+          'A window.postMessage bridge that carries the lead across',
+          'Deduplication and cleanup before each lead reaches SALESmanago',
+        ],
+        achievements: [
+          'Every lead traceable from first click to the CRM, with fewer manual hours and errors',
         ],
       },
       {
-        title: 'El Hornero - Salesmanago Consultancy',
-        area: 'E-commerce / Restaurants',
+        title: 'El Hornero - SALESmanago Funnel Automation',
+        area: 'Restaurants',
         kind: 'Marketing Automation / Consultancy',
-        stack: ['SALESmanago', 'WhatsApp', 'Make', 'Data Mapping'],
-        country: 'Panama',
-        flag: '🇵🇦',
-        summary:
-          'Sales-funnel automation for a restaurant, through Kuno Digital: leads tagged automatically from their WhatsApp replies and moved through the funnel by bots, instead of by hand.',
+        stack: ['SALESmanago', 'WhatsApp', 'Make', 'Dapta'],
+        country: 'Ecuador',
+        flag: '🇪🇨',
+        client: 'El Hornero',
+        via: 'Kuno Digital',
+        summary: 'A pizza and Italian-style restaurant brand in Ecuador.',
+        challenges: [
+          'Leads arrived on WhatsApp and someone had to sort them and move them through the funnel by hand',
+        ],
+        solutions: [
+          'Tagged each lead automatically from its WhatsApp replies',
+          'Bots that move tagged leads through the funnel, with Make and Dapta webhooks mapping the data into SALESmanago',
+        ],
+        achievements: [
+          'Leads traceable end to end, answered faster, with fewer manual hours and errors',
+        ],
       },
       {
         title: 'Caribescorts - Web App',
@@ -701,32 +734,55 @@ export const TIMELINE_DATA: {
         flag: '🇨🇴',
       },
       {
-        title: 'Usermuse - SaaS Contributions',
-        area: 'SaaS',
-        kind: 'Feature Development',
-        stack: ['Node.js', 'React', 'AWS'],
+        title: 'Evermuse - AI Requirement Engine',
+        area: 'SaaS / AI',
+        kind: 'AI Engineering',
+        stack: [
+          'LangChain',
+          'React',
+          'Firebase',
+          'OpenAI',
+          'Anthropic',
+          'Gemini',
+        ],
         country: 'Israel',
         flag: '🇮🇱',
+        client: 'Evermuse',
+        period: 'Oct 2024 – Jan 2025',
+        summary:
+          'Evermuse (Usermuse, Inc.) turns customer conversations into product context that teams and AI agents can query.',
+        challenges: [
+          'Raw customer conversations had to become roadmap signals a product team could act on',
+        ],
+        solutions: [
+          'Built the requirement-gathering engine on LangChain: multi-model workflows, prompt deduplication and automatic re-prompting',
+          'Full-stack features in React and Firebase, with OpenAI, Anthropic and Gemini behind them',
+        ],
       },
     ],
 
     '2025': [
       {
-        title: 'Benekiva - Senior Software Engineer',
-        area: 'Insurtech',
+        title: 'Benekiva / Ro - Lifecycle Engineering',
+        area: 'Healthtech / Insurtech',
         kind: 'SaaS / Engineering',
-        stack: ['Node.js', 'TypeScript', 'AWS', 'GraphQL', 'PostgreSQL'],
+        stack: ['AWS Lambda', 'RDS', 'S3', 'Braze', 'Webhooks'],
         country: 'United States',
         flag: '🇺🇸',
         client: 'Benekiva',
-        location: 'North Carolina, USA',
-        date: '2021',
-        role: 'Senior Software Engineer',
+        via: 'HireWorks',
+        period: 'Apr – Sep 2025',
+        role: 'Senior Full-Stack Engineer (contract)',
         summary:
-          'Backend engineering and AWS infrastructure for an insurance claims automation SaaS.',
-        description:
-          'Delivered secure APIs with Node.js/GraphQL, optimized SQL & NoSQL performance, and built fraud detection services.',
-        tags: ['Insurtech', 'SaaS', 'AWS'],
+          'Contract through HireWorks: patient-journey messaging for Ro, on AWS held to SOC 2 Type II.',
+        challenges: [
+          'Patient journeys had to send the right message on the right event, inside a SOC 2 Type II environment',
+        ],
+        solutions: [
+          'Architected the journey eventing with Braze, webhooks and HTML templates',
+          'Built real-time dashboards for the marketing KPIs',
+          'Acted as reliability and incident-response lead on secure AWS (Lambda, RDS, S3)',
+        ],
       },
       {
         title: 'Open Source: Audiobaked Platform',
@@ -739,19 +795,23 @@ export const TIMELINE_DATA: {
       {
         title: 'Turnstile - Product Engineer',
         area: 'SaaS / Fintech',
-        kind: 'Engineering',
+        kind: 'Billing Platform',
         stack: ['React', 'Node.js', 'PostgreSQL', 'Stripe', 'Twilio'],
         country: 'United States',
         flag: '🇺🇸',
         client: 'Turnstile',
-        location: 'San Francisco, USA',
-        date: '2025',
-        role: 'Product Engineer',
+        period: 'Sep 2025 – Feb 2026',
+        role: 'Product Engineer (contract)',
         summary:
-          'Partnered with technical founders to build a category-defining SaaS product.',
-        description:
-          'Translated complex business logic into a scalable React/Node.js stack and engineered mission-critical integrations.',
-        tags: ['Fintech', 'SaaS'],
+          'Turnstile is a billing system for B2B SaaS: complex contracts, usage, invoicing and revenue reporting. I built with its technical founders, from MVP toward market fit.',
+        challenges: [
+          'Complex billing logic had to become a product that keeps up with a startup changing every week',
+        ],
+        solutions: [
+          'Turned the business logic into a React and Node.js stack built to scale',
+          'Built the integrations with Stripe, Twilio, Segment and Salesforce',
+          'Designed REST/GraphQL APIs and PostgreSQL schemas for fast iteration',
+        ],
       },
     ],
     '2026': [

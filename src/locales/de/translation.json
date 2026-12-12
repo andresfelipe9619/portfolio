@@ -432,6 +432,7 @@
     "title": "Urteilsvermögen, keine Adjektive",
     "subtitle": "Vier Entscheidungen aus echten Projekten. Spannend ist meist, wovon ich abgeraten habe.",
     "labels": {
+      "problem": "Das Problem",
       "decision": "Was ich getan habe",
       "against": "Wovon ich abgeraten habe",
       "result": "Was sich verändert hat"
@@ -455,7 +456,7 @@
       },
       "kuno": {
         "hook": "Das Werkzeug kam zuletzt.",
-        "context": "Kuno Digital, eine Marketingagentur in Panama, holte mich als Senior Technical Consultant: CRM-, WhatsApp- und Marketing-Automatisierung für ihre Kunden, von Hotels in Panama bis zu Restaurants in Ecuador und Kolumbien.",
+        "context": "Kuno Digital, eine Beratung für digitale Transformation in Panama, holte mich als Senior Technical Consultant für Kunden von Hotels in Panama bis zu Restaurants in Ecuador und Kolumbien. Jede neue Automatisierung wurde von Grund auf gebaut, mit dem Werkzeug, das gerade zur Hand war.",
         "decision": "Je nach Problem zwischen Make, Dapta und eigenen Plugins gewählt, Bewährtes in wiederverwendbare Vorlagen und Prozesse überführt und das Ops-Team geschult.",
         "against": "Eine einzige Plattform für jedes Problem zu erzwingen, nur weil sie schon bezahlt war.",
         "result": "Kunden-Setups aus erprobten Bausteinen, jeder Lead nachverfolgbar statt verloren, und ein Team, das die Flows ohne mich betreibt.",
@@ -463,11 +464,21 @@
       },
       "brooklyn": {
         "hook": "Ich war derjenige, der die Fragen der Investoren beantwortet hat.",
-        "context": "Bei Brooklyn Vendor Assurance, einem Regtech-SaaS für Lieferantenrisiko und Compliance, das regulierte Unternehmen wie Banken nutzen, war ich technischer Lead, als Investoren ihre technische Due Diligence durchführten.",
+        "context": "Brooklyn Vendor Assurance ist ein Regtech-SaaS für Lieferantenrisiko und Compliance, das regulierte Unternehmen wie Banken nutzen. Ich habe die Entwicklung von 2019 bis 2025 geleitet, und als Investoren ihre technische Due Diligence durchführten, musste die Plattform für ihre Sicherheit und ihre AWS-Rechnung geradestehen.",
         "decision": "Infrastruktur mit AWS-Sicherheitskontrollen und sicherem SDLC unter SOC 2 neu aufgebaut, Architektur richtig dimensioniert und generative KI (AWS Bedrock) für Lieferantenrisikobewertungen in Produktion gebracht.",
         "against": "Due Diligence als Foliensatz zu behandeln statt als System, das Fragen standhalten muss.",
         "result": "~30 % weniger Infrastrukturkosten und ~80 % der Sicherheitslücken geschlossen. Wenn ich Ihr System prüfe, weiß ich, was die andere Seite fragen wird.",
-        "placeholder": "[PLACEHOLDER: die Investorenfrage, die Sie überrascht hat, und Ihre Antwort]"
+        "placeholder": "[PLACEHOLDER: die Investorenfrage, die Sie überrascht hat, und Ihre Antwort]",
+        "specifics": {
+          "problem": [
+            "Jede Lambda öffnete ihre eigene MySQL-Verbindung, und Lastspitzen legten die Datenbank lahm",
+            "Ein isoliertes AWS-Konto pro Kunde, über 10–15 Umgebungen, die nicht auseinanderdriften durften"
+          ],
+          "did": [
+            "Den Pool abgestimmt und die Lambdas Verbindungen wiederverwenden lassen, damit die Plattform skaliert statt zu ersticken",
+            "Least Privilege in CloudFormation und IAM, isolierte Umgebungen, Zugang über Bastion und sauberer Umgang mit Secrets"
+          ]
+        }
       }
     }
   },
@@ -547,8 +558,8 @@
   "projectDialog": {
     "stack": "Tech-Stack",
     "objectives": "Was es leisten musste",
-    "hardPart": "Der schwierige Teil",
     "links": "Links",
-    "deepDive": "Die ganze Fallstudie lesen"
+    "deepDive": "Die ganze Fallstudie lesen",
+    "via": "über {{name}}"
   }
 }

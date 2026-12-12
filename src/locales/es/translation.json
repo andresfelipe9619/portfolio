@@ -435,6 +435,7 @@
     "title": "Criterio, no adjetivos",
     "subtitle": "Cuatro decisiones de proyectos reales. Lo interesante suele ser lo que le recomendé al cliente no hacer.",
     "labels": {
+      "problem": "El problema",
       "decision": "Lo que hice",
       "against": "Lo que desaconsejé",
       "result": "Lo que cambió"
@@ -458,7 +459,7 @@
       },
       "kuno": {
         "hook": "Elegir la herramienta fue lo último.",
-        "context": "Kuno Digital, una agencia de marketing en Panamá, me trajo como su consultor técnico senior: integraciones de CRM, WhatsApp y automatización de marketing para sus clientes, desde hoteles en Panamá hasta restaurantes en Ecuador y Colombia.",
+        "context": "Kuno Digital, una consultora de transformación digital en Panamá, me trajo como su consultor técnico senior para clientes que iban desde hoteles en Panamá hasta restaurantes en Ecuador y Colombia. Cada automatización nueva se armaba desde cero, con la herramienta que hubiera a mano.",
         "decision": "Elegí según el problema entre Make, Dapta y plugins propios; convertí lo que funcionaba en plantillas y procesos reutilizables, y acompañé al equipo de operaciones.",
         "against": "Forzar una sola plataforma para todos los problemas porque era la que ya se pagaba.",
         "result": "Implementaciones armadas con piezas probadas, cada lead trazable en vez de perdido, y un equipo que opera los flujos sin mí.",
@@ -466,11 +467,21 @@
       },
       "brooklyn": {
         "hook": "Yo he sido quien responde las preguntas de los inversionistas.",
-        "context": "En Brooklyn Vendor Assurance, un SaaS regtech de riesgo de proveedores y cumplimiento que usan empresas reguladas como bancos, fui el líder técnico cuando los inversionistas hicieron su due diligence técnica.",
+        "context": "Brooklyn Vendor Assurance es un SaaS regtech de riesgo de proveedores y cumplimiento que usan empresas reguladas como bancos. Lideré su ingeniería de 2019 a 2025, y cuando los inversionistas hicieron su due diligence técnica, la plataforma tuvo que responder por su seguridad y por su factura de AWS.",
         "decision": "Rediseñé la infraestructura con controles de seguridad de AWS y un SDLC seguro bajo SOC 2, ajusté la arquitectura y llevé IA generativa (AWS Bedrock) a producción para evaluar riesgo de proveedores.",
         "against": "Tratar la due diligence como una presentación y no como un sistema que tiene que aguantar preguntas.",
         "result": "~30% menos en la factura de infraestructura y ~80% de las vulnerabilidades cerradas. Así que cuando audito tu sistema, sé lo que va a preguntar el otro lado.",
-        "placeholder": "[PLACEHOLDER: la pregunta de un inversionista que te sorprendió, y tu respuesta]"
+        "placeholder": "[PLACEHOLDER: la pregunta de un inversionista que te sorprendió, y tu respuesta]",
+        "specifics": {
+          "problem": [
+            "Cada Lambda abría su propia conexión a MySQL y los picos de tráfico saturaban la base de datos",
+            "Una cuenta de AWS aislada por cliente, en 10–15 ambientes que no podían desalinearse"
+          ],
+          "did": [
+            "Ajusté el pool e hice que las Lambdas reutilizaran conexiones, para que la plataforma escalara en vez de ahogarse",
+            "Mínimo privilegio en CloudFormation e IAM, ambientes aislados, acceso por bastión y secretos bien manejados"
+          ]
+        }
       }
     }
   },
@@ -550,8 +561,8 @@
   "projectDialog": {
     "stack": "Tecnologías",
     "objectives": "Lo que tenía que lograr",
-    "hardPart": "La parte difícil",
     "links": "Enlaces",
-    "deepDive": "Leer el caso completo"
+    "deepDive": "Leer el caso completo",
+    "via": "a través de {{name}}"
   }
 }

@@ -432,6 +432,7 @@
     "title": "Du jugement, pas des adjectifs",
     "subtitle": "Quatre décisions tirées de vrais projets. Le plus intéressant, c'est souvent ce que j'ai conseillé au client de ne pas faire.",
     "labels": {
+      "problem": "Le problème",
       "decision": "Ce que j'ai fait",
       "against": "Ce que j'ai déconseillé",
       "result": "Ce qui a changé"
@@ -455,7 +456,7 @@
       },
       "kuno": {
         "hook": "L'outil, on l'a choisi en dernier.",
-        "context": "Kuno Digital, une agence marketing au Panama, m'a fait venir comme consultant technique senior : intégrations CRM, WhatsApp et automatisation marketing pour ses clients, des hôtels au Panama aux restaurants en Équateur et en Colombie.",
+        "context": "Kuno Digital, un cabinet de transformation numérique au Panama, m'a fait venir comme consultant technique senior pour des clients allant d'hôtels au Panama à des restaurants en Équateur et en Colombie. Chaque nouvelle automatisation repartait de zéro, avec l'outil qui traînait sous la main.",
         "decision": "Choix au cas par cas entre Make, Dapta et des plugins sur mesure, puis transformation de ce qui marchait en modèles et processus réutilisables, et formation de l'équipe ops.",
         "against": "Imposer une seule plateforme à tous les problèmes parce que c'était celle déjà payée.",
         "result": "Des mises en place clients bâties sur des briques éprouvées, chaque lead traçable au lieu d'être perdu, et une équipe qui fait tourner les flux sans moi.",
@@ -463,11 +464,21 @@
       },
       "brooklyn": {
         "hook": "C'est moi qui répondais aux questions des investisseurs.",
-        "context": "Chez Brooklyn Vendor Assurance, un SaaS regtech de gestion du risque fournisseurs et de conformité utilisé par des entreprises réglementées comme des banques, j'étais lead technique lors de la due diligence technique des investisseurs.",
+        "context": "Brooklyn Vendor Assurance est un SaaS regtech de gestion du risque fournisseurs et de conformité, utilisé par des entreprises réglementées comme des banques. J'ai dirigé son ingénierie de 2019 à 2025, et quand les investisseurs ont mené leur due diligence technique, la plateforme a dû répondre de sa sécurité et de sa facture AWS.",
         "decision": "Refonte de l'infrastructure avec les contrôles de sécurité AWS et un SDLC sécurisé sous SOC 2, redimensionnement de l'architecture, et mise en production d'IA générative (AWS Bedrock) pour l'évaluation des risques fournisseurs.",
         "against": "Traiter la due diligence comme une présentation plutôt que comme un système qui doit résister aux questions.",
         "result": "~30 % de moins sur la facture d'infrastructure et ~80 % des vulnérabilités corrigées. Quand j'audite votre système, je sais ce que l'autre côté va demander.",
-        "placeholder": "[PLACEHOLDER : la question d'investisseur qui vous a surpris, et votre réponse]"
+        "placeholder": "[PLACEHOLDER : la question d'investisseur qui vous a surpris, et votre réponse]",
+        "specifics": {
+          "problem": [
+            "Chaque Lambda ouvrait sa propre connexion MySQL, et les pics de trafic saturaient la base",
+            "Un compte AWS isolé par client, sur 10 à 15 environnements qui ne devaient pas diverger"
+          ],
+          "did": [
+            "Réglé le pool et fait réutiliser les connexions aux Lambdas, pour que la plateforme monte en charge au lieu de s'étouffer",
+            "Moindre privilège dans CloudFormation et IAM, environnements isolés, accès par bastion et secrets bien gérés"
+          ]
+        }
       }
     }
   },
@@ -547,8 +558,8 @@
   "projectDialog": {
     "stack": "Technologies",
     "objectives": "Ce qu’il devait faire",
-    "hardPart": "La partie difficile",
     "links": "Liens",
-    "deepDive": "Lire l’étude complète"
+    "deepDive": "Lire l’étude complète",
+    "via": "via {{name}}"
   }
 }

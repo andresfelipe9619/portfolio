@@ -6,32 +6,52 @@ const project = (extra: Partial<FlattenedItem>): FlattenedItem =>
   ({ title: 'Klazia', year: '2022', ...extra }) as FlattenedItem;
 
 describe('ProjectDialog', () => {
-  // The story behind a project is the problem and what was done about it,
-  // so each challenge sits next to its own solution.
-  it('pairs every hard part with what was done about it', () => {
+  // Every project reads the way a client asks about it: the problem, what
+  // was done, and what changed, in that order.
+  it('tells the problem, then what was done, then the result', () => {
     render(
       <ProjectDialog
         open
         onOpenChange={() => {}}
         project={project({
-          challenges: ['Migrating a live platform', 'Cutting cost'],
-          solutions: ['A staged migration', 'Right-sized the server'],
+          challenges: ['Migrating a live platform'],
+          solutions: ['A staged migration'],
+          achievements: ['Zero downtime'],
         })}
       />,
     );
 
-    expect(screen.getByText('projectDialog.hardPart')).toBeVisible();
-    const first = screen.getByText('Migrating a live platform').closest('li');
-    expect(first).toHaveTextContent('A staged migration');
-    expect(first).not.toHaveTextContent('Right-sized the server');
+    const headings = screen
+      .getAllByRole('heading', { level: 4 })
+      .map((h) => h.textContent);
+    expect(headings).toEqual([
+      'stories.labels.problem',
+      'stories.labels.decision',
+      'stories.labels.result',
+    ]);
+    expect(screen.getByText('A staged migration')).toBeVisible();
   });
 
-  it('leaves the section out when there is no story to tell', () => {
+  it('leaves a section out when there is nothing to tell', () => {
     render(
       <ProjectDialog open onOpenChange={() => {}} project={project({})} />,
     );
 
-    expect(screen.queryByText('projectDialog.hardPart')).toBeNull();
+    expect(screen.queryByText('stories.labels.problem')).toBeNull();
+    expect(screen.queryByText('stories.labels.result')).toBeNull();
+  });
+
+  it('says when the work came through an agency, and for how long', () => {
+    render(
+      <ProjectDialog
+        open
+        onOpenChange={() => {}}
+        project={project({ via: 'Kuno Digital', period: '2023 – 2024' })}
+      />,
+    );
+
+    expect(screen.getByText(/2023 – 2024/)).toBeVisible();
+    expect(screen.getByText(/projectDialog\.via/)).toBeVisible();
   });
 
   // One story, one source: a client that is also a judgment story on Home
@@ -45,6 +65,7 @@ describe('ProjectDialog', () => {
       />,
     );
 
+    expect(screen.getByText('stories.labels.problem')).toBeVisible();
     expect(screen.getByText('stories.items.klazia.context')).toBeVisible();
     expect(screen.getByText('stories.items.klazia.against')).toBeVisible();
     expect(screen.getByText('stories.items.klazia.result')).toBeVisible();

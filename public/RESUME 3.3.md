@@ -9,7 +9,7 @@ Experienced in leading production systems within SOC 2–regulated environments,
 ## **Key Achievements**
 
 - **Technical Due Diligence & Investment Support:** Served as technical lead during investor audits, successfully navigating deep technical reviews and strengthening platform credibility.
-- **Platform Hardening (SOC 2):** Reduced security vulnerabilities by 90% through infrastructure redesign, AWS security controls, and secure SDLC governance.
+- **Platform Hardening (SOC 2):** Closed ~80% of security vulnerabilities through infrastructure redesign, AWS security controls, and secure SDLC governance.
 - **Cloud Cost Optimization:** Achieved \~30% AWS cost reduction via architectural right-sizing, observability improvements, and CI/CD optimization.
 - **AI & Automation Integration:** Designed and implemented enterprise-grade AI workflows using AWS Bedrock, LangChain, and multi-model orchestration strategies.
 - **Global Engineering Impact:** Delivered 30+ production systems across 12 countries and 15 industries, demonstrating strong cross-domain adaptability.
@@ -21,7 +21,7 @@ Experienced in leading production systems within SOC 2–regulated environments,
 
 **Product Engineer (Contract)** **Turnstile** · Sept 2025 – February 2026 · Remote
 
-- **MVP to Market-Fit:** Partnered with technical founders to build a category-defining SaaS product, translated complex business logic into a scalable React/Node.js stack.
+- **MVP to Market-Fit:** Partnered with technical founders of a B2B SaaS billing platform, translated complex business logic into a scalable React/Node.js stack.
 - **Third-Party Orchestration:** Engineered mission-critical integrations with Stripe, Twilio, Segment, and Salesforce to drive product functionality and user growth.
 - **Backend Architecture:** Designed robust REST/GraphQL APIs and PostgreSQL schemas optimized for high-velocity startup iterations and system reliability.
 
@@ -31,18 +31,18 @@ Experienced in leading production systems within SOC 2–regulated environments,
 - **Data-Driven Growth:** Developed real-time dashboards and data tools to monitor marketing KPIs, enabling precision targeting and segmentation for lifecycle channels.
 - **Platform Hardening:** Acted as SME for reliability and incident response, implementing secure AWS architectures (Lambda, RDS, S3) aligned with SOC 2 Type II compliance.
 
-**Senior Software Engineer (AI Specialist)** **Usermuse.AI** · Oct 2024 – Jan 2025 · Remote
+**Senior Software Engineer (AI Specialist)** **Evermuse (Usermuse, Inc.)** · Oct 2024 – Jan 2025 · Remote
 
 - **AI Orchestration:** Developed an intelligent requirement-gathering engine using **LangChain**, focusing on multi-model workflows, prompt deduplication, and automated re-prompting logic with help of Vellum.
 - **Product Insights:** Built full-stack features using React and Firebase to transform raw customer conversations into structured, actionable product roadmap signals.
 - **High-Velocity Prototyping:** Integrated OpenAI, Anthropic, and Gemini APIs to accelerate discovery phases while maintaining enterprise-grade code quality.
 
-**Lead Full-Stack Developer / Engineering Lead** **Brooklyn Vendor Assurance** · Dec 2018 – Apr 2025 · Remote
+**Lead Full-Stack Developer / Engineering Lead** **Brooklyn Vendor Assurance** · 2019 – Feb 2025 · Remote
 
 - **Investment & Due Diligence:** Served as **Technical Lead during investor audits**; successfully navigated deep-dive technical due diligence to secure funding rounds.
 - **GenAI Pioneering:** Led the integration of generative AI workflows using **AWS Bedrock** and **Anthropic Claude**to automate enterprise vendor risk assessments.
 - **Team Leadership:** Acted as core maintainer and lead for the dev team, establishing SDLC governance and mentoring engineers to improve shipping velocity.
-- **Infrastructure Security:** Orchestrated heavy AWS environments using CDK and CloudFormation; implemented **AWS GuardDuty** and KMS, achieving a 90% reduction in vulnerabilities.
+- **Infrastructure Security:** Orchestrated heavy AWS environments using CDK and CloudFormation; implemented **AWS GuardDuty** and KMS, closing ~80% of security vulnerabilities.
 
 ---
 
@@ -50,10 +50,10 @@ Experienced in leading production systems within SOC 2–regulated environments,
 
 ### **Kuno Digital — Senior Technical Consultant (Embedded)**
 
-2023 · Panama · Marketing Automation
+2023 – 2024 · Panama · Marketing Automation (clients in Panama, Colombia and Ecuador)
 
 - Served as primary technical authority for marketing automation and system integrations.
-- Architected Make (Integromat), WhatsApp, SalesManago, and Kommo CRM integrations.
+- Architected Make (Integromat), WhatsApp, SALESmanago, and Kommo CRM integrations.
 - Mentored junior technical staff and marketing operations teams.
 - Contributed to integration architecture and technical governance discussions.
 
@@ -61,7 +61,7 @@ Experienced in leading production systems within SOC 2–regulated environments,
 
 ### **Atentamente — Platform Architect & Data Engineering Consultant**
 
-2023 · Mexico · HealthTech
+2023 · Mexico · Nonprofit / Wellbeing
 
 - Led consolidation of fragmented data sources into a centralized AWS-based platform.
 - Designed PostgreSQL infrastructure using Amazon RDS to establish a single source of truth.

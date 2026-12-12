@@ -180,6 +180,16 @@ export default function ExperienceRoulette({
                       <div className="font-semibold text-base tracking-wide text-white/95">
                         {it.title}
                       </div>
+                      {(it.period || it.via) && (
+                        <div className="mt-0.5 text-xs text-white/55">
+                          {[
+                            it.period,
+                            it.via && t('projectDialog.via', { name: it.via }),
+                          ]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </div>
+                      )}
                       <div className="text-xs text-white/60 mt-1">
                         {it.area && (
                           <span className="text-blue-200/80 uppercase tracking-wider text-[10px]">

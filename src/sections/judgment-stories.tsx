@@ -50,26 +50,27 @@ export function JudgmentStories() {
               >
                 {t(`stories.items.${id}.hook`)}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-white/70">
-                {t(`stories.items.${id}.context`)}
-              </p>
               <dl className="mt-5 space-y-4 text-sm">
-                {(['decision', 'against', 'result'] as const).map((part) => (
-                  <div key={part}>
-                    <dt
-                      className={
-                        part === 'against'
-                          ? 'font-medium text-rose-200/90'
-                          : 'font-medium text-blue-200'
-                      }
-                    >
-                      {t(`stories.labels.${part}`)}
-                    </dt>
-                    <dd className="mt-1 leading-relaxed text-white/80">
-                      {t(`stories.items.${id}.${part}`)}
-                    </dd>
-                  </div>
-                ))}
+                {(['problem', 'decision', 'against', 'result'] as const).map(
+                  (part) => (
+                    <div key={part}>
+                      <dt
+                        className={
+                          part === 'against'
+                            ? 'font-medium text-rose-200/90'
+                            : 'font-medium text-blue-200'
+                        }
+                      >
+                        {t(`stories.labels.${part}`)}
+                      </dt>
+                      <dd className="mt-1 leading-relaxed text-white/80">
+                        {t(
+                          `stories.items.${id}.${part === 'problem' ? 'context' : part}`,
+                        )}
+                      </dd>
+                    </div>
+                  ),
+                )}
               </dl>
               <PlaceholderNote text={t(`stories.items.${id}.placeholder`)} />
               {quote && (

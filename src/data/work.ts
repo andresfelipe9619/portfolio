@@ -17,7 +17,7 @@ const work = [
     start: 'Sept 2025',
     end: 'February 2026',
     description:
-      'MVP to Market-Fit: Partnered with technical founders to build a category-defining SaaS product, translating complex business logic into a scalable React/Node.js stack. Engineered mission-critical integrations with Stripe, Twilio, Segment, and Salesforce. Designed robust REST/GraphQL APIs and PostgreSQL schemas optimized for high-velocity startup iterations.',
+      'MVP to Market-Fit: Partnered with the technical founders of a B2B SaaS billing platform, translating complex business logic into a scalable React/Node.js stack. Engineered mission-critical integrations with Stripe, Twilio, Segment, and Salesforce. Designed robust REST/GraphQL APIs and PostgreSQL schemas optimized for high-velocity startup iterations.',
   },
   {
     company: 'HireWorks — Client: Benekiva/Ro',
@@ -38,8 +38,8 @@ const work = [
       'Lifecycle Architecture: Architected complex patient journey eventing for Ro, utilizing Braze, webhooks, and HTML templates. Developed real-time dashboards for marketing KPIs. Acted as SME for reliability, implementing secure AWS architectures aligned with SOC 2 Type II compliance.',
   },
   {
-    company: 'Usermuse.AI',
-    href: '#',
+    company: 'Evermuse (Usermuse, Inc.)',
+    href: 'https://evermuse.com/',
     badges: [
       SKILLS_DICT.LANGCHAIN,
       SKILLS_DICT.REACT,
@@ -67,10 +67,10 @@ const work = [
     location: 'Remote',
     title: 'Lead Full-Stack Developer / Engineering Lead',
     logoUrl: '/brooklyn.jpeg',
-    start: 'Dec 2018',
-    end: 'Apr 2025',
+    start: '2019',
+    end: 'Feb 2025',
     description:
-      'Investment & Due Diligence: Served as Technical Lead during investor audits. GenAI Pioneering: Led integration of generative AI workflows using AWS Bedrock and Anthropic Claude. Established SDLC governance and mentored engineers. Orchestrated heavy AWS environments, achieving a 90% reduction in vulnerabilities.',
+      'Investment & Due Diligence: Served as Technical Lead during investor audits. GenAI Pioneering: Led integration of generative AI workflows using AWS Bedrock and Anthropic Claude. Established SDLC governance and mentored engineers. Orchestrated heavy AWS environments, closing ~80% of security vulnerabilities and cutting ~30% off the AWS bill.',
   },
   {
     company: 'Kuno Digital',
@@ -85,9 +85,9 @@ const work = [
     title: 'Senior Technical Consultant (Embedded)',
     logoUrl: '/kuno-digital.png',
     start: '2023',
-    end: '2023',
+    end: '2024',
     description:
-      'Served as primary technical authority for marketing automation and system integrations. Architected integrations for WhatsApp, SalesManago, and Kommo CRM, and mentored technical staff.',
+      'Served as primary technical authority for marketing automation and system integrations for clients in Panama, Colombia and Ecuador. Architected integrations for WhatsApp, SALESmanago, and Kommo CRM, and mentored technical staff.',
   },
   {
     company: 'Atentamente',
