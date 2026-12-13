@@ -14,7 +14,7 @@ import { useEffect, useState, useMemo, Suspense, lazy } from 'react';
 import BlurFade from '@/components/magicui/blur-fade.tsx';
 import { RainbowButton } from '@/components/magicui/rainbow-button.tsx';
 import { logEvent } from '@/lib/ga';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { TESTIMONIALS, TIMELINE_DATA, type Testimonial } from '@/data/timeline';
 import { flattenTimeline, type FlattenedItem } from '@/lib/timeline';
 import { Marquee } from '@/components/magicui/marquee';
@@ -30,7 +30,7 @@ import {
 } from '@/lib/structured-data';
 import { useDecorativeEffects } from '@/hooks/use-decorative-effects';
 import { showEasterEggToast } from '@/hooks/use-easter-egg';
-import { BOOKING_PATH } from '@/data/consulting';
+import { BOOKING_LINK_PROPS } from '@/data/consulting';
 import { scrollToSection } from '@/lib/scroll';
 import { SituationPaths } from '@/sections/situation-paths';
 
@@ -180,8 +180,10 @@ function HeroCopy({
       </BlurFade>
       <BlurFade delay={fade(250)} inView>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <RainbowButton className="rounded-full px-6 py-3" onClick={onBook}>
-            {t('hero.ctaPrimary')}
+          <RainbowButton asChild className="rounded-full px-6 py-3">
+            <a {...BOOKING_LINK_PROPS} onClick={onBook}>
+              {t('hero.ctaPrimary')}
+            </a>
           </RainbowButton>
           <ShimmerButton
             className="rounded-full px-6 py-3"
@@ -236,8 +238,6 @@ export default function Home() {
     [],
   );
 
-  const navigate = useNavigate();
-
   const FAQ_ITEMS = t('faq', { returnObjects: true }) as
     | Array<{ id?: string; question: string; answer: string }>
     | string;
@@ -248,11 +248,10 @@ export default function Home() {
     | string;
   const heroStats = Array.isArray(HERO_STATS) ? HERO_STATS : [];
 
-  // Every "book" button goes straight to the booking page. No confetti delay:
-  // jokes never stand between a visitor and the thing they asked for.
+  // Every "book" button is a plain link to the calendar (new tab). No confetti
+  // delay: jokes never stand between a visitor and the thing they asked for.
   function handleBookClick(where: string) {
     logEvent('Contact', 'Intent', where);
-    navigate(BOOKING_PATH);
   }
 
   // The button does the scrolling; the joke rides along as a toast.
@@ -491,11 +490,13 @@ export default function Home() {
             {t('finalCta.subtitle')}
           </p>
           <div className="mt-8 flex justify-center">
-            <RainbowButton
-              className="rounded-full px-6 py-3"
-              onClick={() => handleBookClick('Final CTA')}
-            >
-              {t('finalCta.primary')}
+            <RainbowButton asChild className="rounded-full px-6 py-3">
+              <a
+                {...BOOKING_LINK_PROPS}
+                onClick={() => handleBookClick('Final CTA')}
+              >
+                {t('finalCta.primary')}
+              </a>
             </RainbowButton>
           </div>
           <p className="mt-3 text-xs text-white/55">{t('finalCta.micro')}</p>

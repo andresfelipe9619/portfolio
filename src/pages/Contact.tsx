@@ -22,7 +22,7 @@ import { logEvent } from '@/lib/ga';
 import { useTranslation } from 'react-i18next';
 import * as Sentry from '@sentry/react';
 import { Seo } from '@/components/seo';
-import { BOOKING_URL } from '@/data/consulting';
+import { BOOKING_LINK_PROPS } from '@/data/consulting';
 import { CalendarDays } from 'lucide-react';
 
 // Web3Forms access keys are public by design (this one ships in the bundle to
@@ -207,31 +207,27 @@ export default function ContactPage() {
             </dl>
           </section>
 
-          {BOOKING_URL && (
-            <section
-              aria-labelledby="booking-title"
-              className="mb-8 flex flex-col gap-4 rounded-2xl border border-blue-300/40 bg-blue-400/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between"
+          <section
+            aria-labelledby="booking-title"
+            className="mb-8 flex flex-col gap-4 rounded-2xl border border-blue-300/40 bg-blue-400/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div>
+              <h2 id="booking-title" className="text-lg font-semibold">
+                {t('contact.bookingTitle')}
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {t('contact.bookingDesc')}
+              </p>
+            </div>
+            <a
+              {...BOOKING_LINK_PROPS}
+              onClick={() => logEvent('Contact', 'Open Calendar', 'Booking')}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-gray-950 hover:bg-white/90"
             >
-              <div>
-                <h2 id="booking-title" className="text-lg font-semibold">
-                  {t('contact.bookingTitle')}
-                </h2>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {t('contact.bookingDesc')}
-                </p>
-              </div>
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => logEvent('Contact', 'Open Calendar', 'Booking')}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-gray-950 hover:bg-white/90"
-              >
-                <CalendarDays className="h-4 w-4" aria-hidden />
-                {t('contact.bookingBtn')}
-              </a>
-            </section>
-          )}
+              <CalendarDays className="h-4 w-4" aria-hidden />
+              {t('contact.bookingBtn')}
+            </a>
+          </section>
 
           {/* Intake Form */}
           <Card className="shadow-lg border-0 bg-card/50 backdrop-blur-sm p-2 sm:p-6">

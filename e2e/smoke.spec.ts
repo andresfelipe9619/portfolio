@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures';
+import { test, expect, hydrated } from './fixtures';
 
 /**
  * Puts the browser in the state of a returning visitor: hero animation already
@@ -229,6 +229,7 @@ test.describe('contact form', () => {
     );
 
     await page.goto('/contact');
+    await hydrated(page.getByRole('button', { name: /request my fit call/i }));
 
     await page.getByLabel(/call you/i).fill('Ada Lovelace');
     await page.getByLabel(/email/i).fill('ada@example.com');
@@ -253,6 +254,7 @@ test.describe('contact form', () => {
     );
 
     await page.goto('/contact');
+    await hydrated(page.getByRole('button', { name: /request my fit call/i }));
 
     const draft = 'This message must survive a server error.';
     await page.getByLabel(/call you/i).fill('Ada Lovelace');
@@ -372,7 +374,7 @@ test.describe('motion', () => {
     // On screen, where a visitor can see it. click() scrolls to its target
     // first, so this passed while the button sat 3,500 px to the page's right.
     await expect(pause).toBeInViewport();
-    await pause.click();
+    await (await hydrated(pause)).click();
     // Hover and focus pause it too, so take both away: this proves the button.
     await page.mouse.move(0, 0);
     await page.evaluate(() => (document.activeElement as HTMLElement)?.blur());
@@ -390,7 +392,9 @@ test.describe('motion', () => {
     const clients = page.locator('#clients');
     await clients.scrollIntoViewIfNeeded();
 
-    await clients.getByRole('button', { name: /pause/i }).click();
+    await (
+      await hydrated(clients.getByRole('button', { name: /pause/i }))
+    ).click();
     await clients.getByRole('button', { name: /resume/i }).click();
 
     // No mouse.move and no blur: the pointer and focus stay where they were.
@@ -409,7 +413,9 @@ test.describe('motion', () => {
     const clients = page.locator('#clients');
     await clients.scrollIntoViewIfNeeded();
     // Hold it still, so each logo stays where it was measured.
-    await clients.getByRole('button', { name: /pause/i }).click();
+    await (
+      await hydrated(clients.getByRole('button', { name: /pause/i }))
+    ).click();
 
     const answers = await clients.evaluate((section) =>
       [...section.querySelectorAll('a')]

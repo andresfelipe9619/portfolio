@@ -1,4 +1,4 @@
-import { test as base, expect } from '@playwright/test';
+import { test as base, expect, type Locator } from '@playwright/test';
 
 /**
  * Third-party measurement endpoints. Production builds carry real GA and
@@ -37,6 +37,22 @@ export const test = base.extend<Fixtures>({
         (route) => route.abort(),
       );
 
+      // The loading screen's IP lookup. A free API with a daily cap: when
+      // ipapi.co rate-limits the runner, its 429 has no CORS header and the
+      // console fills with errors that have nothing to do with the site.
+      await page.route('https://ipapi.co/json/', (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          headers: { 'access-control-allow-origin': '*' },
+          body: JSON.stringify({
+            ip: '203.0.113.7',
+            city: 'Testville',
+            country_name: 'Playwright',
+          }),
+        }),
+      );
+
       await use(attempted);
     },
     { auto: true },
@@ -44,3 +60,21 @@ export const test = base.extend<Fixtures>({
 });
 
 export { expect };
+
+/**
+ * Waits until React has hydrated `locator`'s element, so its handlers are
+ * wired up. Every page is prerendered, so its buttons and fields are on
+ * screen (and clickable) before React has taken them over. A click lands on
+ * nothing, and what a test types is replaced by the empty value React renders.
+ * Lazy routes hydrate last, which is where CI kept catching it.
+ */
+export async function hydrated(locator: Locator): Promise<Locator> {
+  await expect
+    .poll(() =>
+      locator.evaluate((node) =>
+        Object.keys(node).some((key) => key.startsWith('__reactProps$')),
+      ),
+    )
+    .toBe(true);
+  return locator;
+}
