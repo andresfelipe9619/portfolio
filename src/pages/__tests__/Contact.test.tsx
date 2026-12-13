@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@/test/utils';
 import Contact from '../Contact';
+import { BOOKING_URL } from '@/data/consulting';
 
 const tMap: Record<string, string> = {
   'contact.title0': "Let's",
@@ -255,6 +256,22 @@ describe('Contact page', () => {
     const body = fetchMock.mock.calls[0][1].body as FormData;
     expect(body.get('situation')).toBe('running');
     expect(body.get('subject')).toBe('Fit call request: Andres (running)');
+  });
+
+  // The calendar is the fast path; the form is there for those who'd rather write.
+  it('offers the booking calendar above the form, in a new tab', () => {
+    render(<Contact />);
+
+    const link = screen.getByRole('link', { name: /contact.bookingBtn/ });
+    expect(link).toHaveAttribute('href', BOOKING_URL);
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    fireEvent.click(link);
+    expect(logEventMock).toHaveBeenCalledWith(
+      'Contact',
+      'Open Calendar',
+      'Booking',
+    );
   });
 
   it('ignores a situation it does not know', () => {

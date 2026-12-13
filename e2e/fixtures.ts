@@ -37,6 +37,22 @@ export const test = base.extend<Fixtures>({
         (route) => route.abort(),
       );
 
+      // The loading screen's IP lookup. A free API with a daily cap: when
+      // ipapi.co rate-limits the runner, its 429 has no CORS header and the
+      // console fills with errors that have nothing to do with the site.
+      await page.route('https://ipapi.co/json/', (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          headers: { 'access-control-allow-origin': '*' },
+          body: JSON.stringify({
+            ip: '203.0.113.7',
+            city: 'Testville',
+            country_name: 'Playwright',
+          }),
+        }),
+      );
+
       await use(attempted);
     },
     { auto: true },

@@ -1,11 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { RainbowButton } from '@/components/magicui/rainbow-button';
 import { Footer } from '@/sections/footer';
 import { Seo } from '@/components/seo';
 import { logEvent } from '@/lib/ga';
-import { BOOKING_PATH } from '@/data/consulting';
+import { BOOKING_LINK_PROPS } from '@/data/consulting';
 
 type Item = { title: string; body: string };
 
@@ -16,7 +15,6 @@ type Item = { title: string; body: string };
  */
 export default function Checklist() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const items = t('checklist.items', { returnObjects: true }) as
     | Item[]
     | string;
@@ -70,14 +68,13 @@ export default function Checklist() {
             <p className="mx-auto mt-3 max-w-md text-white/70">
               {t('checklist.ctaBody')}
             </p>
-            <RainbowButton
-              className="mt-6 rounded-full px-6 py-3"
-              onClick={() => {
-                logEvent('Contact', 'Intent', 'Checklist');
-                navigate(BOOKING_PATH);
-              }}
-            >
-              {t('checklist.cta')}
+            <RainbowButton asChild className="mt-6 rounded-full px-6 py-3">
+              <a
+                {...BOOKING_LINK_PROPS}
+                onClick={() => logEvent('Contact', 'Intent', 'Checklist')}
+              >
+                {t('checklist.cta')}
+              </a>
             </RainbowButton>
           </section>
         </article>

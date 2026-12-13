@@ -1,9 +1,9 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@/test/utils';
 import Home from '../Home';
 import { vi } from 'vitest';
-import { Route, Routes } from 'react-router-dom';
 import { logEvent } from '@/lib/ga';
 import { showEasterEggToast } from '@/hooks/use-easter-egg';
+import { BOOKING_URL } from '@/data/consulting';
 
 vi.mock('@/lib/ga', () => ({ logEvent: vi.fn() }));
 vi.mock('@/hooks/use-easter-egg', () => ({ showEasterEggToast: vi.fn() }));
@@ -87,19 +87,19 @@ describe('Home page', () => {
 
   // The primary button used to fire two seconds of confetti before leaving.
   // Jokes never stand between a visitor and what they asked for.
-  it('takes the primary button straight to the booking page', async () => {
+  it('takes the primary button straight to the booking calendar', () => {
     sessionStorage.setItem('hasSeenHero', 'true');
-    render(
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/contact" element={<p>booking page</p>} />
-      </Routes>,
-    );
+    render(<Home />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'hero.ctaPrimary' }));
-
-    expect(await screen.findByText('booking page')).toBeInTheDocument();
+    const hero = screen.getByRole('link', { name: 'hero.ctaPrimary' });
+    expect(hero).toHaveAttribute('href', BOOKING_URL);
+    expect(hero).toHaveAttribute('target', '_blank');
+    fireEvent.click(hero);
     expect(logEvent).toHaveBeenCalledWith('Contact', 'Intent', 'Hero');
+
+    expect(
+      screen.getByRole('link', { name: 'finalCta.primary' }),
+    ).toHaveAttribute('href', BOOKING_URL);
   });
 
   // landing-kb: cta-say-what-happens-next. The button's promise is spelled

@@ -4,6 +4,7 @@ import { JudgmentStories } from '../judgment-stories';
 import { OfferLadder } from '../offer-ladder';
 import { logEvent } from '@/lib/ga';
 import { fireEvent } from '@testing-library/react';
+import { BOOKING_URL } from '@/data/consulting';
 
 vi.mock('@/lib/ga', () => ({ logEvent: vi.fn() }));
 
@@ -68,20 +69,16 @@ describe('JudgmentStories', () => {
 });
 
 describe('OfferLadder', () => {
-  // landing-kb: cta-say-what-happens-next. Each button lands on the booking
-  // page with the right situation already picked.
-  it('sends each offer to the booking page, pre-picking a situation only when certain', () => {
+  // Every offer starts with the fit call, so every card opens the calendar.
+  it('sends each offer to the booking calendar in a new tab', () => {
     render(<OfferLadder />);
 
-    expect(
-      screen.getByRole('link', { name: 'offers.items.fitCall.cta' }),
-    ).toHaveAttribute('href', '/contact');
-    expect(
-      screen.getByRole('link', { name: 'offers.items.realityCheck.cta' }),
-    ).toHaveAttribute('href', '/contact');
-    expect(
-      screen.getByRole('link', { name: 'offers.items.embedded.cta' }),
-    ).toHaveAttribute('href', '/contact?situation=ship');
+    for (const id of ['fitCall', 'realityCheck', 'embedded', 'keepWatch']) {
+      const link = screen.getByRole('link', { name: `offers.items.${id}.cta` });
+      expect(link).toHaveAttribute('href', BOOKING_URL);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
   });
 
   it('marks the Reality Check as where most people start', () => {

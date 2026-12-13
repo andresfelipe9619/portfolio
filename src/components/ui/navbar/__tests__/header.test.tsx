@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from '@/test/utils';
 import { vi, afterEach } from 'vitest';
 import { Header } from '../header';
+import { BOOKING_URL } from '@/data/consulting';
 
 vi.mock('@/lib/ga', () => ({
   logEvent: vi.fn(),
@@ -19,13 +20,12 @@ describe('Header', () => {
   });
 
   // Every page carries the next step, not just Home.
-  it('links to the booking page from every page', () => {
+  it('links to the booking calendar from every page, in a new tab', () => {
     render(<Header onClick={vi.fn()} />);
 
-    expect(screen.getByRole('link', { name: 'nav.book' })).toHaveAttribute(
-      'href',
-      '/contact',
-    );
+    const link = screen.getByRole('link', { name: 'nav.book' });
+    expect(link).toHaveAttribute('href', BOOKING_URL);
+    expect(link).toHaveAttribute('target', '_blank');
   });
 
   it('exposes an accessible name on the explorer toggle', () => {

@@ -1,19 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { Check, X } from 'lucide-react';
-import { BOOKING_PATH, OFFERS, type OfferId } from '@/data/consulting';
+import { BOOKING_LINK_PROPS, OFFERS } from '@/data/consulting';
 import { SectionHeading } from '@/components/section-heading';
 import { logEvent } from '@/lib/ga';
 import { cn } from '@/lib/utils';
-
-/**
- * Which intake answer each offer's button pre-selects on the booking page.
- * The Reality Check serves both ideas and running systems, so it guesses
- * neither: the visitor picks.
- */
-const SITUATION_FOR: Partial<Record<OfferId, string>> = {
-  embedded: 'ship',
-};
 
 /**
  * The offer ladder (landing-kb: offer-ladder-entry-and-recurring,
@@ -45,10 +35,6 @@ export function OfferLadder() {
           const gets = t(`offers.items.${id}.gets`, {
             returnObjects: true,
           }) as string[] | string;
-          const situation = SITUATION_FOR[id];
-          const href = situation
-            ? `${BOOKING_PATH}?situation=${situation}`
-            : BOOKING_PATH;
           return (
             <li
               key={id}
@@ -105,8 +91,9 @@ export function OfferLadder() {
                   ))}
                 </ul>
               )}
-              <Link
-                to={href}
+              {/* Every offer starts with the fit call, so every card books it. */}
+              <a
+                {...BOOKING_LINK_PROPS}
                 onClick={() => logEvent('Offers', 'CTA Click', id)}
                 className={cn(
                   'mt-auto inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium transition-colors',
@@ -117,7 +104,7 @@ export function OfferLadder() {
                 )}
               >
                 {t(`offers.items.${id}.cta`)}
-              </Link>
+              </a>
             </li>
           );
         })}

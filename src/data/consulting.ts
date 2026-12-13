@@ -6,15 +6,24 @@
  * Positioning source of truth: `.agents/personal-brand.md`.
  */
 
-/** Where every "book a call" button goes. */
-export const BOOKING_PATH = '/contact';
+/**
+ * Where every "book a call" button goes: the Google Calendar appointment page
+ * for the free 30-min fit call. `VITE_BOOKING_URL` overrides it (say, a test
+ * calendar on a preview deploy).
+ */
+export const BOOKING_URL: string =
+  import.meta.env.VITE_BOOKING_URL ||
+  'https://calendar.app.google/gavQWV5mbGRAaGk3A';
 
 /**
- * A scheduling link (Cal.com, Calendly…) for the booking page. Until one is
- * set, the intake form is the booking: Andrés replies with times.
+ * Spread onto an `<a>`: the calendar opens in a new tab, so the site stays
+ * where the visitor left it. A real link, so it works before hydration too.
  */
-export const BOOKING_URL: string | undefined =
-  import.meta.env.VITE_BOOKING_URL || undefined;
+export const BOOKING_LINK_PROPS = {
+  href: BOOKING_URL,
+  target: '_blank',
+  rel: 'noopener noreferrer',
+} as const;
 
 export type SituationId = 'idea' | 'running' | 'ship';
 

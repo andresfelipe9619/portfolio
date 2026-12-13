@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@/test/utils';
-import { Route, Routes } from 'react-router-dom';
+import { BOOKING_URL } from '@/data/consulting';
 import { vi } from 'vitest';
 import Checklist from '../Checklist';
 import { logEvent } from '@/lib/ga';
@@ -15,18 +15,14 @@ describe('Checklist page', () => {
 
   // Useful first, then one clear next step (landing-kb:
   // lead-magnet-nurture-system). And no email gate in front of it.
-  it('ends with a single next step that goes to the booking page', async () => {
-    render(
-      <Routes>
-        <Route path="/" element={<Checklist />} />
-        <Route path="/contact" element={<p>booking page</p>} />
-      </Routes>,
-    );
+  it('ends with a single next step that opens the booking calendar', () => {
+    render(<Checklist />);
 
     expect(screen.queryByRole('textbox')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'checklist.cta' }));
-
-    expect(await screen.findByText('booking page')).toBeInTheDocument();
+    const cta = screen.getByRole('link', { name: 'checklist.cta' });
+    expect(cta).toHaveAttribute('href', BOOKING_URL);
+    expect(cta).toHaveAttribute('target', '_blank');
+    fireEvent.click(cta);
     expect(logEvent).toHaveBeenCalledWith('Contact', 'Intent', 'Checklist');
   });
 });
