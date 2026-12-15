@@ -124,7 +124,10 @@
     "linkedinTooltip": "🤝 Bestätigt für \"Weiß tatsächlich, was er tut\"",
     "githubTooltip": "🍷 Ah, ein Mann von gutem Geschmack",
     "instagramTooltip": "📸 Versuche cool auszusehen, wenn ich nicht programmiere",
-    "sourceLink": "Offen gebaut — werfen Sie einen Blick unter die Haube"
+    "sourceLink": "Offen gebaut — werfen Sie einen Blick unter die Haube",
+    "navLabel": "Kontakt und Rechtliches",
+    "contact": "Kontakt",
+    "privacy": "Datenschutz"
   },
   "loading": {
     "skipBtn": "🤖 Ich bin nicht wegen der Logs hier, zeig mir den Code →",
@@ -203,6 +206,10 @@
     "checklist": {
       "title": "Code- & Cloud-Audit-Checkliste: 10 Punkte",
       "description": "Eine kostenlose Checkliste für jede Codebasis, Cloud-Rechnung oder jeden KI-Piloten: Rechnungen, Backups, Zugangsdaten, Deployments, KI-Kosten pro Anfrage und mehr."
+    },
+    "privacy": {
+      "title": "Datenschutz: was diese Website erfasst und warum",
+      "description": "Was andressuarez.dev erfasst, warum und wie du ablehnst: Analyse nur mit deiner Zustimmung, anonyme Fehlerberichte und ein Formular, das direkt in meinem Postfach landet."
     }
   },
   "marquee": {
@@ -561,5 +568,37 @@
     "links": "Links",
     "deepDive": "Die ganze Fallstudie lesen",
     "via": "über {{name}}"
+  },
+  "privacy": {
+    "kicker": "/datenschutz",
+    "title": "Datenschutz, ohne Juristendeutsch",
+    "subtitle": "Kein Paragrafen-Marathon. Hier steht, was diese Website erfasst, warum und wie du Nein sagst. Kurz gesagt: weniger als deine Wetter-App. Keine Werbung, kein Datenverkauf, kein Retargeting.",
+    "updated": "Zuletzt aktualisiert: 15. Dezember 2026",
+    "sections": [
+      {
+        "title": "Wer hinter dieser Website steht",
+        "body": "Ich, Andrés Suárez, unabhängiger Software-Berater aus Cali, Kolumbien. Fragen zu deinen Daten gehen an {{email}}."
+      },
+      {
+        "title": "Analyse nur mit deinem Ja",
+        "body": "Google Analytics, Microsoft Clarity und Vercel Analytics laden erst, nachdem du im Banner zustimmst. Sie zählen Besuche und zeigen, welche Seiten nützlich sind und wie sie genutzt werden. Sagst du Nein, lädt nichts davon, und die Website funktioniert genauso."
+      },
+      {
+        "title": "Fehlerberichte",
+        "body": "Wenn etwas kaputtgeht, bekommt Sentry einen Bericht, damit ich es reparieren kann: den Fehler, die Seite und deinen Browser, dazu anonyme Ladezeiten. Kein Name, keine E-Mail, keine Cookies. Hast du der Analyse zugestimmt, kann Sentry zusätzlich eine kurze Aufzeichnung des Besuchs speichern, mit verborgenem Text und verborgenen Bildern."
+      },
+      {
+        "title": "Kontaktformular und Termine",
+        "body": "Was du ins Formular schreibst, geht über Web3Forms direkt in mein Postfach, und ich nutze es nur, um dir zu antworten. Gespräche werden über Google Calendar gebucht, nach Googles eigener Datenschutzerklärung."
+      },
+      {
+        "title": "Der Ladebildschirm",
+        "body": "Der verspielte Startbildschirm fragt ipapi.co nach deiner ungefähren Stadt, um sie dir anzuzeigen. Das Ergebnis bleibt in deinem Browser und wird nirgends gespeichert."
+      },
+      {
+        "title": "Deine Wahl",
+        "body": "Meinung geändert? Lösche die Daten dieser Website in deinem Browser, dann fragt das Banner erneut. Um etwas einzusehen oder zu löschen, das du mir geschickt hast, schreib an {{email}}, und ich kümmere mich darum."
+      }
+    ]
   }
 }

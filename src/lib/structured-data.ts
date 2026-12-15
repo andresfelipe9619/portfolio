@@ -12,6 +12,23 @@ import { SITE_URL, absoluteUrl, localizedPath, type Language } from './site';
 
 const PERSON_ID = `${SITE_URL}/#person`;
 const SERVICE_ID = `${SITE_URL}/#service`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
+/** The public address the footer shows on every page. */
+export const CONTACT_EMAIL = 'andresfelipe9619@gmail.com';
+
+/**
+ * Every profile the footer links to. Search engines and AI assistants use
+ * `sameAs` to tie these to one person, so keep it in step with the footer.
+ */
+export const SAME_AS = [
+  'https://github.com/andresfelipe9619',
+  'https://www.linkedin.com/in/suarezdev96/',
+  'https://www.instagram.com/suarezdev96/',
+] as const;
+
+/** The AS mark from the favicon, as a 512px PNG (Google wants a raster logo). */
+export const LOGO_URL = absoluteUrl('/logo-512.png');
 
 export function personJsonLd(t: TFunction) {
   return {
@@ -23,15 +40,27 @@ export function personJsonLd(t: TFunction) {
     image: absoluteUrl('/me.jpeg'),
     jobTitle: 'Independent consultant & Forward Deployed Engineer',
     description: t('seo.home.description'),
+    email: `mailto:${CONTACT_EMAIL}`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Cali',
       addressCountry: 'CO',
     },
-    sameAs: [
-      'https://github.com/andresfelipe9619',
-      'https://www.linkedin.com/in/suarezdev96/',
-    ],
+    sameAs: [...SAME_AS],
+  };
+}
+
+/** The site itself, so search engines know its name and who runs it. */
+export function websiteJsonLd(t: TFunction, language: Language) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    name: 'Andrés Suárez',
+    url: SITE_URL,
+    description: t('seo.home.description'),
+    inLanguage: language,
+    publisher: { '@id': PERSON_ID },
   };
 }
 
@@ -90,6 +119,15 @@ export function professionalServiceJsonLd(t: TFunction, language: Language) {
     description: t('seo.home.description'),
     url,
     image: absoluteUrl('/og-card.jpg'),
+    logo: LOGO_URL,
+    email: CONTACT_EMAIL,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      email: CONTACT_EMAIL,
+      url: absoluteUrl(localizedPath('/contact', language)),
+    },
+    sameAs: [...SAME_AS],
     founder: { '@id': PERSON_ID },
     employee: { '@id': PERSON_ID },
     address: {

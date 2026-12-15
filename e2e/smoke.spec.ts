@@ -23,6 +23,7 @@ test.describe('routes', () => {
     { path: '/oss', titleContains: 'Open-source tools' },
     { path: '/contact', titleContains: 'fit call' },
     { path: '/checklist', titleContains: 'audit checklist' },
+    { path: '/privacy', titleContains: 'Privacy' },
     { path: '/blog', titleContains: 'Blog' },
   ];
 
@@ -310,6 +311,7 @@ test.describe('accessibility basics', () => {
       '/projects',
       '/contact',
       '/checklist',
+      '/privacy',
       '/blog',
       '/nope',
     ]) {

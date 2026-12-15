@@ -124,7 +124,10 @@
     "linkedinTooltip": "🤝 Endorsed for \"Actually knowing what I'm doing\"",
     "githubTooltip": "🍷 Ah, a man of good taste",
     "instagramTooltip": "📸 Trying to look cool when I'm not coding",
-    "sourceLink": "Built in the open — peek under the hood"
+    "sourceLink": "Built in the open — peek under the hood",
+    "navLabel": "Contact and legal",
+    "contact": "Contact",
+    "privacy": "Privacy"
   },
   "loading": {
     "skipBtn": "🤖 I'm not here for logs, show me the code →",
@@ -206,6 +209,10 @@
     "checklist": {
       "title": "Code & cloud audit checklist: 10 checks",
       "description": "A free checklist for any codebase, cloud bill or AI pilot: invoices, backups, secrets, deploys, AI cost per request and more."
+    },
+    "privacy": {
+      "title": "Privacy policy: what this site collects and why",
+      "description": "What andressuarez.dev collects, why, and how to say no: analytics only with your consent, anonymous error reports, and a contact form that goes straight to my inbox."
     }
   },
   "marquee": {
@@ -564,5 +571,37 @@
     "links": "Links",
     "deepDive": "Read the full deep dive",
     "via": "through {{name}}"
+  },
+  "privacy": {
+    "kicker": "/privacy",
+    "title": "Privacy, in plain words",
+    "subtitle": "No legalese marathon. Here's what this site collects, why, and how to say no. Short version: less than your average weather app. No ads, no selling, no creepy retargeting.",
+    "updated": "Last updated: December 15, 2026",
+    "sections": [
+      {
+        "title": "Who's behind this site",
+        "body": "Me, Andrés Suárez, an independent software consultant based in Cali, Colombia. Any question about your data goes to {{email}}."
+      },
+      {
+        "title": "Analytics, only if you say yes",
+        "body": "Google Analytics, Microsoft Clarity and Vercel Analytics load only after you accept the banner. They count visits and show which pages are useful and how they get scrolled and clicked. Say no and none of them load, and the site works exactly the same."
+      },
+      {
+        "title": "Error reports",
+        "body": "When something breaks, Sentry gets a report so I can fix it: the error, the page and your browser, plus anonymous speed timings. No name, no email, no cookies. If you accepted analytics, Sentry may also keep a short replay of the visit with every bit of text and media hidden."
+      },
+      {
+        "title": "The contact form and bookings",
+        "body": "What you type in the form travels through Web3Forms straight to my inbox, and I use it only to answer you. Booking a call happens on Google Calendar, under Google's own privacy policy."
+      },
+      {
+        "title": "The loading screen",
+        "body": "The playful boot screen asks ipapi.co for your approximate city so it can show it back to you. That result stays in your browser and isn't stored anywhere."
+      },
+      {
+        "title": "Your choices",
+        "body": "Changed your mind? Clear this site's data in your browser and the banner will ask again. To see or delete anything you've sent me, write to {{email}} and I'll take care of it."
+      }
+    ]
   }
 }

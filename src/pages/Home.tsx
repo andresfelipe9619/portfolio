@@ -27,6 +27,7 @@ import {
   faqJsonLd,
   personJsonLd,
   professionalServiceJsonLd,
+  websiteJsonLd,
 } from '@/lib/structured-data';
 import { useDecorativeEffects } from '@/hooks/use-decorative-effects';
 import { showEasterEggToast } from '@/hooks/use-easter-egg';
@@ -287,6 +288,7 @@ export default function Home() {
         path="/"
         ogType="profile"
         jsonLd={[
+          websiteJsonLd(t, language),
           personJsonLd(t),
           professionalServiceJsonLd(t, language),
           faqJsonLd(typedFaqItems),
