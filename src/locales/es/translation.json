@@ -596,7 +596,7 @@
       },
       {
         "title": "La pantalla de carga",
-        "body": "La pantalla de arranque le pregunta a ipapi.co tu ciudad aproximada para mostrártela. Ese dato se queda en tu navegador y no se guarda en ningún lado."
+        "body": "La pantalla de arranque le pregunta a ipapi.co tu ciudad aproximada para mostrártela. Para responder, ipapi.co recibe tu dirección IP desde tu navegador. Yo no guardo ni envío ese dato a ningún lado; la política de privacidad de ipapi.co explica cómo maneja esa consulta."
       },
       {
         "title": "Tus opciones",

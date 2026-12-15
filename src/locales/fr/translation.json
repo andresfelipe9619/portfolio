@@ -593,7 +593,7 @@
       },
       {
         "title": "L'écran de chargement",
-        "body": "L'écran de démarrage demande à ipapi.co votre ville approximative pour vous l'afficher. Ce résultat reste dans votre navigateur et n'est enregistré nulle part."
+        "body": "L'écran de démarrage demande à ipapi.co votre ville approximative pour vous l'afficher. Pour répondre, ipapi.co reçoit votre adresse IP depuis votre navigateur. Je n'enregistre ni n'envoie ce résultat nulle part ; la politique de confidentialité d'ipapi.co explique comment elle traite cette requête."
       },
       {
         "title": "Vos choix",

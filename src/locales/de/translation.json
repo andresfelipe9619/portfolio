@@ -593,7 +593,7 @@
       },
       {
         "title": "Der Ladebildschirm",
-        "body": "Der verspielte Startbildschirm fragt ipapi.co nach deiner ungefähren Stadt, um sie dir anzuzeigen. Das Ergebnis bleibt in deinem Browser und wird nirgends gespeichert."
+        "body": "Der verspielte Startbildschirm fragt ipapi.co nach deiner ungefähren Stadt, um sie dir anzuzeigen. Dafür erhält ipapi.co deine IP-Adresse von deinem Browser. Ich speichere das Ergebnis nicht und gebe es nicht weiter; wie ipapi.co die Anfrage behandelt, regelt dessen eigene Datenschutzerklärung."
       },
       {
         "title": "Deine Wahl",

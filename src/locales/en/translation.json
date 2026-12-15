@@ -596,7 +596,7 @@
       },
       {
         "title": "The loading screen",
-        "body": "The playful boot screen asks ipapi.co for your approximate city so it can show it back to you. That result stays in your browser and isn't stored anywhere."
+        "body": "The playful boot screen asks ipapi.co for your approximate city so it can show it back to you. To answer, ipapi.co receives your IP address from your browser. I don't store or send that result anywhere; ipapi.co's own privacy policy covers how it handles the request."
       },
       {
         "title": "Your choices",
