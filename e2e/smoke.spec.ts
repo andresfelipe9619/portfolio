@@ -476,7 +476,12 @@ test.describe('prerendered pages', () => {
         .evaluateAll((nodes) =>
           nodes.map((n) => JSON.parse(n.textContent ?? '{}')['@type']),
         );
-      expect(types).toEqual(['Person', 'ProfessionalService', 'FAQPage']);
+      expect(types).toEqual([
+        'WebSite',
+        'Person',
+        'ProfessionalService',
+        'FAQPage',
+      ]);
       await expect(page.locator('#faq')).toContainText('NDA by default');
     });
   });
