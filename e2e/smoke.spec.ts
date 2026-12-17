@@ -23,6 +23,7 @@ test.describe('routes', () => {
     { path: '/oss', titleContains: 'Open-source tools' },
     { path: '/contact', titleContains: 'fit call' },
     { path: '/checklist', titleContains: 'audit checklist' },
+    { path: '/privacy', titleContains: 'Privacy' },
     { path: '/blog', titleContains: 'Blog' },
   ];
 
@@ -310,6 +311,7 @@ test.describe('accessibility basics', () => {
       '/projects',
       '/contact',
       '/checklist',
+      '/privacy',
       '/blog',
       '/nope',
     ]) {
@@ -474,7 +476,12 @@ test.describe('prerendered pages', () => {
         .evaluateAll((nodes) =>
           nodes.map((n) => JSON.parse(n.textContent ?? '{}')['@type']),
         );
-      expect(types).toEqual(['Person', 'ProfessionalService', 'FAQPage']);
+      expect(types).toEqual([
+        'WebSite',
+        'Person',
+        'ProfessionalService',
+        'FAQPage',
+      ]);
       await expect(page.locator('#faq')).toContainText('NDA by default');
     });
   });

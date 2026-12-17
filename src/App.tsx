@@ -24,6 +24,7 @@ const Projects = lazy(() => import('./pages/Projects'));
 const Blog = lazy(() => import('./pages/Blog'));
 const CaseStudy = lazy(() => import('./pages/CaseStudy'));
 const Checklist = lazy(() => import('./pages/Checklist'));
+const Privacy = lazy(() => import('./pages/Privacy'));
 // The file explorer and its GitHub-backed tree are code nobody needs until
 // they press Cmd+E or the header button.
 const DraggableExplorer = lazy(() =>
@@ -83,6 +84,7 @@ export default function App() {
                   <Route path="/projects" element={<Projects />} />
                   <Route path="/blog" element={<Blog />} />
                   <Route path="/checklist" element={<Checklist />} />
+                  <Route path="/privacy" element={<Privacy />} />
                   <Route path="/case-studies/:id" element={<CaseStudy />} />
                   {/* Sentry's panic button. In dev, and on Vercel preview
                       deploys so the whole path (report, issue, alert email)

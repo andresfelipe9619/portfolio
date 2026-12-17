@@ -77,6 +77,7 @@ export const INDEXABLE_PATHS: readonly string[] = [
   '/oss',
   '/contact',
   '/checklist',
+  '/privacy',
   ...CASE_STUDY_IDS.map((id) => `/case-studies/${id}`),
 ];
 

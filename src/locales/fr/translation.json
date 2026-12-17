@@ -124,7 +124,10 @@
     "linkedinTooltip": "🤝 Approuvé pour \"Savoir vraiment ce que je fais\"",
     "githubTooltip": "🍷 Ah, un homme de bon goût",
     "instagramTooltip": "📸 J'essaie d'avoir l'air cool quand je ne code pas",
-    "sourceLink": "Construit en public — jetez un œil sous le capot"
+    "sourceLink": "Construit en public — jetez un œil sous le capot",
+    "navLabel": "Contact et mentions légales",
+    "contact": "Contact",
+    "privacy": "Confidentialité"
   },
   "loading": {
     "skipBtn": "🤖 Je ne suis pas là pour les logs, montre-moi le code →",
@@ -203,6 +206,10 @@
     "checklist": {
       "title": "Checklist d'audit code et cloud : 10 points",
       "description": "Une checklist gratuite pour tout code, facture cloud ou pilote d'IA : factures, sauvegardes, clés exposées, déploiements, coût par requête d'IA, et plus."
+    },
+    "privacy": {
+      "title": "Politique de confidentialité : ce que ce site collecte et pourquoi",
+      "description": "Ce que collecte andressuarez.dev, pourquoi, et comment refuser : mesure d'audience seulement avec votre accord, rapports d'erreurs anonymes et un formulaire qui arrive directement dans ma boîte mail."
     }
   },
   "marquee": {
@@ -561,5 +568,37 @@
     "links": "Liens",
     "deepDive": "Lire l’étude complète",
     "via": "via {{name}}"
+  },
+  "privacy": {
+    "kicker": "/confidentialite",
+    "title": "La confidentialité, sans jargon",
+    "subtitle": "Pas de marathon juridique. Voici ce que ce site collecte, pourquoi, et comment dire non. En bref : moins que votre appli météo. Pas de pubs, pas de revente, pas de pistage.",
+    "updated": "Dernière mise à jour : 15 décembre 2026",
+    "sections": [
+      {
+        "title": "Qui est derrière ce site",
+        "body": "Moi, Andrés Suárez, consultant logiciel indépendant basé à Cali, en Colombie. Toute question sur vos données : {{email}}."
+      },
+      {
+        "title": "Mesure d'audience, seulement si vous acceptez",
+        "body": "Google Analytics, Microsoft Clarity et Vercel Analytics ne se chargent qu'après votre accord dans le bandeau. Ils comptent les visites et montrent quelles pages sont utiles et comment on les parcourt. Si vous refusez, rien ne se charge et le site fonctionne exactement pareil."
+      },
+      {
+        "title": "Rapports d'erreurs",
+        "body": "Quand quelque chose casse, Sentry reçoit un rapport pour que je puisse corriger : l'erreur, la page et votre navigateur, plus des mesures de vitesse anonymes. Ni nom, ni e-mail, ni cookies. Si vous avez accepté la mesure d'audience, Sentry peut aussi garder une courte rediffusion de la visite, textes et images masqués."
+      },
+      {
+        "title": "Le formulaire et les rendez-vous",
+        "body": "Ce que vous écrivez dans le formulaire passe par Web3Forms directement dans ma boîte mail, et ne sert qu'à vous répondre. Les appels se réservent sur Google Calendar, selon la politique de confidentialité de Google."
+      },
+      {
+        "title": "L'écran de chargement",
+        "body": "L'écran de démarrage demande à ipapi.co votre ville approximative pour vous l'afficher. Pour répondre, ipapi.co reçoit votre adresse IP depuis votre navigateur. Je n'enregistre ni n'envoie ce résultat nulle part ; la politique de confidentialité d'ipapi.co explique comment elle traite cette requête."
+      },
+      {
+        "title": "Vos choix",
+        "body": "Vous avez changé d'avis ? Effacez les données de ce site dans votre navigateur et le bandeau vous redemandera. Pour consulter ou supprimer ce que vous m'avez envoyé, écrivez à {{email}} et je m'en occupe."
+      }
+    ]
   }
 }

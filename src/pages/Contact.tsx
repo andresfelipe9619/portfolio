@@ -24,6 +24,7 @@ import * as Sentry from '@sentry/react';
 import { Seo } from '@/components/seo';
 import { BOOKING_LINK_PROPS } from '@/data/consulting';
 import { CalendarDays } from 'lucide-react';
+import { Footer } from '@/sections/footer';
 
 // Web3Forms access keys are public by design (this one ships in the bundle to
 // every visitor), so the real protection against abuse lives in the Web3Forms
@@ -385,6 +386,7 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
+      <Footer />
     </>
   );
 }

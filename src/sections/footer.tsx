@@ -4,6 +4,7 @@ import { Dock, DockIcon } from '@/components/magicui/dock.tsx';
 import { Icons } from '@/components/icons.tsx';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import {
   Tooltip,
   TooltipContent,
@@ -15,7 +16,9 @@ const SOURCE_URL = 'https://github.com/andresfelipe9619/portfolio';
 export function Footer() {
   const { t } = useTranslation();
   return (
-    <section id="footer" className="bg-gray-950 text-white">
+    // A real <footer>: crawlers and site checkers look here for the contact
+    // and legal links, and screen readers jump here as the page's end.
+    <footer id="footer" className="bg-gray-950 text-white">
       <div className="mx-auto max-w-6xl px-6 py-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-1 text-sm text-white/60">
           <span>
@@ -32,6 +35,31 @@ export function Footer() {
           >
             {t('footer.sourceLink')} ↗
           </a>
+          <nav
+            aria-label={t('footer.navLabel')}
+            className="mt-1 flex flex-wrap gap-x-4 gap-y-1"
+          >
+            <Link
+              to="/contact"
+              className="text-white/70 underline-offset-4 hover:text-white hover:underline"
+              onClick={() => logEvent('Footer', 'Contact Click', '/contact')}
+            >
+              {t('footer.contact')}
+            </Link>
+            <a
+              href={`mailto:${DATA.contact.email}`}
+              className="text-white/70 underline-offset-4 hover:text-white hover:underline"
+              onClick={() => logEvent('Footer', 'Email Click', 'mailto')}
+            >
+              {DATA.contact.email}
+            </a>
+            <Link
+              to="/privacy"
+              className="text-white/70 underline-offset-4 hover:text-white hover:underline"
+            >
+              {t('footer.privacy')}
+            </Link>
+          </nav>
         </div>
         <Dock className="border-white/10 bg-white/5">
           <Tooltip>
@@ -116,6 +144,6 @@ export function Footer() {
           </Tooltip>
         </Dock>
       </div>
-    </section>
+    </footer>
   );
 }

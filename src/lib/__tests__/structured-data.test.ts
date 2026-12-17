@@ -6,10 +6,15 @@ import es from '@/locales/es/translation.json';
 import fr from '@/locales/fr/translation.json';
 import de from '@/locales/de/translation.json';
 import { OFFERS } from '@/data/consulting';
+import { DATA } from '@/data/resume.tsx';
 import {
+  CONTACT_EMAIL,
   OFFER_PRICES,
+  SAME_AS,
   faqJsonLd,
+  personJsonLd,
   professionalServiceJsonLd,
+  websiteJsonLd,
 } from '../structured-data';
 
 type Dictionary = typeof en;
@@ -99,5 +104,51 @@ describe('what search and AI crawlers are told', () => {
     expect(llms).toContain('regulated companies such as banks');
     expect(llms).toContain('~30% off the infrastructure bill');
     expect(llms).toContain('~80% of security vulnerabilities');
+  });
+});
+
+// "Google can't cleanly read your business name, logo and links": these are
+// the fields a site checker looks for, and each one has to match the footer.
+describe('business details', () => {
+  const service = professionalServiceJsonLd(tFor(en), 'en');
+  const person = personJsonLd(tFor(en));
+
+  it('names a logo that exists in public/', () => {
+    expect(service.logo).toBe('https://www.andressuarez.dev/logo-512.png');
+    expect(() =>
+      readFileSync(resolve(__dirname, '../../../public/logo-512.png')),
+    ).not.toThrow();
+  });
+
+  it('uses the email the footer shows', () => {
+    expect(CONTACT_EMAIL).toBe(DATA.contact.email);
+    expect(service.email).toBe(DATA.contact.email);
+    expect(service.contactPoint.url).toBe(
+      'https://www.andressuarez.dev/contact',
+    );
+  });
+
+  it('lists every profile the footer links to', () => {
+    const host = (url: string) =>
+      new URL(url).hostname.replace(/^www\./, '') + new URL(url).pathname;
+    const footerProfiles = [
+      DATA.contact.social.GitHub.url,
+      DATA.contact.social.LinkedIn.url,
+      DATA.contact.social.Instagram.url,
+    ].map((url) => host(url).replace(/\/$/, ''));
+    const listed = SAME_AS.map((url) => host(url).replace(/\/$/, ''));
+
+    expect(listed).toEqual(expect.arrayContaining(footerProfiles));
+    expect(service.sameAs).toEqual([...SAME_AS]);
+    expect(person.sameAs).toEqual([...SAME_AS]);
+  });
+
+  it('describes the site and who publishes it', () => {
+    expect(websiteJsonLd(tFor(en), 'es')).toMatchObject({
+      '@type': 'WebSite',
+      url: 'https://www.andressuarez.dev',
+      inLanguage: 'es',
+      publisher: { '@id': 'https://www.andressuarez.dev/#person' },
+    });
   });
 });

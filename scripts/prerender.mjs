@@ -86,6 +86,7 @@ const PAGE_SOURCES = {
   '/oss': ['src/pages/OpenSource.tsx', 'src/data/open-source.ts'],
   '/contact': ['src/pages/Contact.tsx'],
   '/checklist': ['src/pages/Checklist.tsx'],
+  '/privacy': ['src/pages/Privacy.tsx'],
 };
 const lastModified = (path) => {
   const sources = PAGE_SOURCES[path] ?? [
