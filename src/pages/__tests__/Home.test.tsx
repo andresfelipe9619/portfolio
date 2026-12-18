@@ -110,6 +110,17 @@ describe('Home page', () => {
     expect(screen.getByText('hero.ctaMicro')).toBeInTheDocument();
   });
 
+  // Service pages link to "/#offers"; the router doesn't jump to anchors.
+  it('scrolls to the section a link from another page points at', async () => {
+    sessionStorage.setItem('hasSeenHero', 'true');
+    const scroll = vi.fn();
+    Element.prototype.scrollIntoView = scroll;
+    render(<Home />, { initialEntries: ['/#offers'] });
+
+    await waitFor(() => expect(scroll).toHaveBeenCalled());
+    expect(scroll.mock.contexts[0]).toHaveAttribute('id', 'offers');
+  });
+
   // The secondary button does the scrolling; the joke rides along.
   it('scrolls to the offers when asked how it works, with the joke as a toast', async () => {
     sessionStorage.setItem('hasSeenHero', 'true');
