@@ -212,7 +212,7 @@
     },
     "privacy": {
       "title": "Política de privacidad: qué recoge este sitio y por qué",
-      "description": "Qué recoge andressuarez.dev, por qué y cómo decir que no: analítica solo con tu permiso, reportes de errores anónimos y un formulario que llega directo a mi correo."
+      "description": "Qué recoge andressuarez.dev, por qué y cómo decir que no: conteo de visitas sin cookies, Google Analytics y Clarity solo con tu permiso, reportes de errores anónimos y un formulario que llega directo a mi correo."
     }
   },
   "marquee": {
@@ -576,15 +576,15 @@
     "kicker": "/privacidad",
     "title": "Privacidad, sin letra pequeña",
     "subtitle": "Nada de maratones legales. Esto es lo que recoge este sitio, para qué y cómo decir que no. Versión corta: menos que tu app del clima. Sin anuncios, sin vender datos, sin perseguirte por internet.",
-    "updated": "Última actualización: 15 de diciembre de 2026",
+    "updated": "Última actualización: 18 de diciembre de 2026",
     "sections": [
       {
         "title": "Quién está detrás de este sitio",
         "body": "Yo, Andrés Suárez, consultor de software independiente en Cali, Colombia. Cualquier pregunta sobre tus datos va a {{email}}."
       },
       {
-        "title": "Analítica, solo si dices que sí",
-        "body": "Google Analytics, Microsoft Clarity y Vercel Analytics solo cargan después de que aceptas el aviso. Cuentan visitas y muestran qué páginas sirven y cómo se recorren. Si dices que no, ninguna carga y el sitio funciona igual."
+        "title": "Conteo de visitas y analítica",
+        "body": "Vercel Analytics cuenta las visitas de todos, sin cookies y sin nada que te identifique, para saber qué páginas se leen. Google Analytics y Microsoft Clarity solo cargan después de que aceptas el aviso; muestran cómo se recorren y en qué se hace clic. Si dices que no, esas dos nunca cargan y el sitio funciona igual."
       },
       {
         "title": "Reportes de errores",
@@ -603,5 +603,54 @@
         "body": "¿Cambiaste de opinión? Borra los datos de este sitio en tu navegador y el aviso volverá a preguntar. Para ver o borrar algo que me hayas enviado, escríbeme a {{email}} y me encargo."
       }
     ]
+  },
+  "caseStudyPage": {
+    "back": "Volver",
+    "backToProjects": "Volver a proyectos",
+    "stack": "Tecnologías",
+    "description": "Descripción del proyecto",
+    "objectives": "Objetivos y alcance",
+    "achievements": "Logros y resultados",
+    "challenges": "Retos y soluciones",
+    "challenge": "Reto:",
+    "solution": "Solución:",
+    "notFoundTitle": "Caso de estudio no encontrado",
+    "notFoundBody": "No encontramos el detalle del caso \"{{id}}\".",
+    "returnHome": "Volver al inicio"
+  },
+  "caseStudies": {
+    "proaxdata": {
+      "service": "GIS",
+      "kind": "GIS / Mapas",
+      "area": "Datos / Analítica",
+      "country": "México",
+      "summary": "Como arquitecto GIS líder para Proax Data, construí una plataforma geoespacial para bienes raíces, minería, vivienda y desarrollo de tierras: mapas configurables, modelos 3D, vistas 360° y ventanas emergentes completas, todo administrado desde Google Sheets."
+    },
+    "sentir-creativo": {
+      "service": "App web y CMS",
+      "kind": "CMS / Sitio web",
+      "area": "Industria creativa",
+      "country": "Chile",
+      "summary": "Plataforma para gestionar y vender servicios artísticos: portafolios, tienda en línea y talleres, con Strapi CMS.",
+      "objectives": [
+        "Dar a los artistas una herramienta moderna para su presencia en línea y sus servicios.",
+        "Permitir ventas directas con pagos y entregas seguros.",
+        "Impulsar la interacción y el crecimiento de la comunidad."
+      ],
+      "achievements": [
+        "Lanzamiento con una interfaz intuitiva y un diseño atractivo.",
+        "Strapi CMS para perfiles, galerías y servicios.",
+        "Una primera comunidad activa de artistas y compradores."
+      ],
+      "challenges": [
+        "Equilibrar estética y funcionalidad.",
+        "Hacer crecer la comunidad de forma orgánica."
+      ],
+      "solutions": [
+        "Diseño minimalista y adaptable, con pruebas con usuarios.",
+        "SEO, campañas en redes, boletines y eventos en línea."
+      ],
+      "description": "Plataforma completa para gestionar portafolios, servicios, ventas y la comunicación con clientes."
+    }
   }
 }

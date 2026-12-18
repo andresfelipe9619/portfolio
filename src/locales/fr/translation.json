@@ -209,7 +209,7 @@
     },
     "privacy": {
       "title": "Politique de confidentialité : ce que ce site collecte et pourquoi",
-      "description": "Ce que collecte andressuarez.dev, pourquoi, et comment refuser : mesure d'audience seulement avec votre accord, rapports d'erreurs anonymes et un formulaire qui arrive directement dans ma boîte mail."
+      "description": "Ce que collecte andressuarez.dev, pourquoi, et comment refuser : comptage des visites sans cookies, Google Analytics et Clarity seulement avec votre accord, rapports d'erreurs anonymes et un formulaire qui arrive directement dans ma boîte mail."
     }
   },
   "marquee": {
@@ -573,15 +573,15 @@
     "kicker": "/confidentialite",
     "title": "La confidentialité, sans jargon",
     "subtitle": "Pas de marathon juridique. Voici ce que ce site collecte, pourquoi, et comment dire non. En bref : moins que votre appli météo. Pas de pubs, pas de revente, pas de pistage.",
-    "updated": "Dernière mise à jour : 15 décembre 2026",
+    "updated": "Dernière mise à jour : 18 décembre 2026",
     "sections": [
       {
         "title": "Qui est derrière ce site",
         "body": "Moi, Andrés Suárez, consultant logiciel indépendant basé à Cali, en Colombie. Toute question sur vos données : {{email}}."
       },
       {
-        "title": "Mesure d'audience, seulement si vous acceptez",
-        "body": "Google Analytics, Microsoft Clarity et Vercel Analytics ne se chargent qu'après votre accord dans le bandeau. Ils comptent les visites et montrent quelles pages sont utiles et comment on les parcourt. Si vous refusez, rien ne se charge et le site fonctionne exactement pareil."
+        "title": "Comptage des visites et mesure d'audience",
+        "body": "Vercel Analytics compte les visites de tout le monde, sans cookies et sans rien qui vous identifie, pour voir quelles pages sont lues. Google Analytics et Microsoft Clarity ne se chargent qu'après votre accord dans le bandeau ; ils montrent comment on fait défiler et clique sur les pages. Si vous refusez, ces deux-là ne se chargent jamais et le site fonctionne exactement pareil."
       },
       {
         "title": "Rapports d'erreurs",
@@ -600,5 +600,54 @@
         "body": "Vous avez changé d'avis ? Effacez les données de ce site dans votre navigateur et le bandeau vous redemandera. Pour consulter ou supprimer ce que vous m'avez envoyé, écrivez à {{email}} et je m'en occupe."
       }
     ]
+  },
+  "caseStudyPage": {
+    "back": "Retour",
+    "backToProjects": "Retour aux projets",
+    "stack": "Technologies",
+    "description": "Description du projet",
+    "objectives": "Objectifs et périmètre",
+    "achievements": "Réalisations et résultats",
+    "challenges": "Défis et solutions",
+    "challenge": "Défi :",
+    "solution": "Solution :",
+    "notFoundTitle": "Étude de cas introuvable",
+    "notFoundBody": "Impossible de trouver le détail de l'étude « {{id}} ».",
+    "returnHome": "Retour à l'accueil"
+  },
+  "caseStudies": {
+    "proaxdata": {
+      "service": "SIG",
+      "kind": "SIG / Cartographie",
+      "area": "Données / Analytique",
+      "country": "Mexique",
+      "summary": "Architecte SIG principal pour Proax Data, j'ai construit une plateforme géospatiale pour l'immobilier, les mines, le logement et l'aménagement foncier : cartes configurables, modèles 3D, vues à 360° et fenêtres d'information riches, le tout géré depuis Google Sheets."
+    },
+    "sentir-creativo": {
+      "service": "Application web et CMS",
+      "kind": "CMS / Site web",
+      "area": "Industrie créative",
+      "country": "Chili",
+      "summary": "Plateforme pour gérer et vendre des services artistiques : portfolios, boutique en ligne et ateliers, avec Strapi CMS.",
+      "objectives": [
+        "Offrir aux artistes un outil moderne pour leur présence en ligne et leurs services.",
+        "Permettre la vente directe avec paiements et livraisons sécurisés.",
+        "Favoriser les échanges et la croissance de la communauté."
+      ],
+      "achievements": [
+        "Lancement avec une interface intuitive et un design soigné.",
+        "Strapi CMS pour les profils, galeries et services.",
+        "Une première communauté active d'artistes et d'acheteurs."
+      ],
+      "challenges": [
+        "Trouver l'équilibre entre esthétique et fonctionnalité.",
+        "Faire grandir la communauté de façon organique."
+      ],
+      "solutions": [
+        "Design minimaliste et adaptatif, avec tests utilisateurs.",
+        "SEO, campagnes sur les réseaux, newsletters et événements en ligne."
+      ],
+      "description": "Plateforme complète pour gérer portfolios, services, ventes et communication avec les clients."
+    }
   }
 }

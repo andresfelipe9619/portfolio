@@ -212,7 +212,7 @@
     },
     "privacy": {
       "title": "Privacy policy: what this site collects and why",
-      "description": "What andressuarez.dev collects, why, and how to say no: analytics only with your consent, anonymous error reports, and a contact form that goes straight to my inbox."
+      "description": "What andressuarez.dev collects, why, and how to say no: cookieless visit counts, Google Analytics and Clarity only with your consent, anonymous error reports, and a contact form that goes straight to my inbox."
     }
   },
   "marquee": {
@@ -576,15 +576,15 @@
     "kicker": "/privacy",
     "title": "Privacy, in plain words",
     "subtitle": "No legalese marathon. Here's what this site collects, why, and how to say no. Short version: less than your average weather app. No ads, no selling, no creepy retargeting.",
-    "updated": "Last updated: December 15, 2026",
+    "updated": "Last updated: December 18, 2026",
     "sections": [
       {
         "title": "Who's behind this site",
         "body": "Me, Andrés Suárez, an independent software consultant based in Cali, Colombia. Any question about your data goes to {{email}}."
       },
       {
-        "title": "Analytics, only if you say yes",
-        "body": "Google Analytics, Microsoft Clarity and Vercel Analytics load only after you accept the banner. They count visits and show which pages are useful and how they get scrolled and clicked. Say no and none of them load, and the site works exactly the same."
+        "title": "Visit counts and analytics",
+        "body": "Vercel Analytics counts visits for everyone, without cookies and without anything that identifies you, so I can see which pages get read. Google Analytics and Microsoft Clarity load only after you accept the banner; they show how pages get scrolled and clicked. Say no and those two never load, and the site works exactly the same."
       },
       {
         "title": "Error reports",
@@ -603,5 +603,19 @@
         "body": "Changed your mind? Clear this site's data in your browser and the banner will ask again. To see or delete anything you've sent me, write to {{email}} and I'll take care of it."
       }
     ]
+  },
+  "caseStudyPage": {
+    "back": "Back",
+    "backToProjects": "Back to projects",
+    "stack": "Tech Stack",
+    "description": "Project Description",
+    "objectives": "Objectives and Scope",
+    "achievements": "Achievements and Results",
+    "challenges": "Challenges and Solutions",
+    "challenge": "Challenge:",
+    "solution": "Solution:",
+    "notFoundTitle": "Case Study Not Found",
+    "notFoundBody": "We couldn't find the deep dive data for \"{{id}}\".",
+    "returnHome": "Return Home"
   }
 }

@@ -109,6 +109,24 @@ describe('ga', () => {
       });
     });
 
+    // Key events go out under their own GA4 names so they can be marked as
+    // conversions; a category-style event can't be.
+    it('sends key events by name with their parameters', async () => {
+      const { logKeyEvent } = await loadGa('G-TEST123');
+      logKeyEvent('book_call', { location: 'Header' });
+      await settle();
+      expect(eventMock).toHaveBeenCalledWith('book_call', {
+        location: 'Header',
+      });
+    });
+
+    it('sends no key event without consent', async () => {
+      const { logKeyEvent } = await loadGa('G-TEST123', false);
+      logKeyEvent('generate_lead', { method: 'contact_form' });
+      await settle();
+      expect(eventMock).not.toHaveBeenCalled();
+    });
+
     // The download is remembered so it happens once, but a failed one must
     // not be: that would switch GA off until the next page load.
     it('tries the download again after one fails', async () => {

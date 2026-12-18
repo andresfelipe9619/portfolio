@@ -1,13 +1,14 @@
 /**
  * Visitor consent for measurement.
  *
- * Gated behind a yes: Google Analytics, Microsoft Clarity, Vercel Analytics and
- * Sentry Session Replay. None of them start until a visitor accepts, and
- * declining costs nothing — the site works identically either way.
+ * Gated behind a yes: Google Analytics, Microsoft Clarity and Sentry Session
+ * Replay. None of them start until a visitor accepts, and declining costs
+ * nothing — the site works identically either way.
  *
- * Not gated: Sentry error reports and anonymous performance traces. They carry
- * no PII (sendDefaultPii is off), set no cookies, and are how we find out the
- * site is broken for someone.
+ * Not gated: Vercel Web Analytics, Sentry error reports and anonymous
+ * performance traces. They carry no PII (sendDefaultPii is off), set no
+ * cookies, and are how we find out how many people visit and whether the site
+ * is broken for someone.
  */
 
 export const CONSENT_STORAGE_KEY = 'analytics-consent';

@@ -3,7 +3,7 @@ import { vi } from 'vitest';
 import { Footer } from '../footer';
 import { DATA } from '@/data/resume.tsx';
 
-vi.mock('@/lib/ga', () => ({ logEvent: vi.fn() }));
+vi.mock('@/lib/ga', () => ({ logEvent: vi.fn(), logKeyEvent: vi.fn() }));
 
 describe('Footer', () => {
   // Site checkers (and people) look in the footer for a way to get in touch

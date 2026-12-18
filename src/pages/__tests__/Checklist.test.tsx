@@ -4,7 +4,7 @@ import { vi } from 'vitest';
 import Checklist from '../Checklist';
 import { logEvent } from '@/lib/ga';
 
-vi.mock('@/lib/ga', () => ({ logEvent: vi.fn() }));
+vi.mock('@/lib/ga', () => ({ logEvent: vi.fn(), logKeyEvent: vi.fn() }));
 
 describe('Checklist page', () => {
   it('has exactly one h1', () => {

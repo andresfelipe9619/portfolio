@@ -6,7 +6,7 @@ import { logEvent } from '@/lib/ga';
 import { fireEvent } from '@testing-library/react';
 import { BOOKING_URL } from '@/data/consulting';
 
-vi.mock('@/lib/ga', () => ({ logEvent: vi.fn() }));
+vi.mock('@/lib/ga', () => ({ logEvent: vi.fn(), logKeyEvent: vi.fn() }));
 
 // Only Klazia has a published testimonial in this fixture.
 vi.mock('@/data/timeline', () => ({

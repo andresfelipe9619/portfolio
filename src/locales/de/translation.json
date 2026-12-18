@@ -209,7 +209,7 @@
     },
     "privacy": {
       "title": "Datenschutz: was diese Website erfasst und warum",
-      "description": "Was andressuarez.dev erfasst, warum und wie du ablehnst: Analyse nur mit deiner Zustimmung, anonyme Fehlerberichte und ein Formular, das direkt in meinem Postfach landet."
+      "description": "Was andressuarez.dev erfasst, warum und wie du ablehnst: Besuchszählung ohne Cookies, Google Analytics und Clarity nur mit deiner Zustimmung, anonyme Fehlerberichte und ein Formular, das direkt in meinem Postfach landet."
     }
   },
   "marquee": {
@@ -573,15 +573,15 @@
     "kicker": "/datenschutz",
     "title": "Datenschutz, ohne Juristendeutsch",
     "subtitle": "Kein Paragrafen-Marathon. Hier steht, was diese Website erfasst, warum und wie du Nein sagst. Kurz gesagt: weniger als deine Wetter-App. Keine Werbung, kein Datenverkauf, kein Retargeting.",
-    "updated": "Zuletzt aktualisiert: 15. Dezember 2026",
+    "updated": "Zuletzt aktualisiert: 18. Dezember 2026",
     "sections": [
       {
         "title": "Wer hinter dieser Website steht",
         "body": "Ich, Andrés Suárez, unabhängiger Software-Berater aus Cali, Kolumbien. Fragen zu deinen Daten gehen an {{email}}."
       },
       {
-        "title": "Analyse nur mit deinem Ja",
-        "body": "Google Analytics, Microsoft Clarity und Vercel Analytics laden erst, nachdem du im Banner zustimmst. Sie zählen Besuche und zeigen, welche Seiten nützlich sind und wie sie genutzt werden. Sagst du Nein, lädt nichts davon, und die Website funktioniert genauso."
+        "title": "Besuchszählung und Analyse",
+        "body": "Vercel Analytics zählt Besuche von allen, ohne Cookies und ohne etwas, das dich identifiziert, damit ich sehe, welche Seiten gelesen werden. Google Analytics und Microsoft Clarity laden erst, nachdem du im Banner zustimmst; sie zeigen, wie gescrollt und geklickt wird. Sagst du Nein, laden diese beiden nie, und die Website funktioniert genauso."
       },
       {
         "title": "Fehlerberichte",
@@ -600,5 +600,54 @@
         "body": "Meinung geändert? Lösche die Daten dieser Website in deinem Browser, dann fragt das Banner erneut. Um etwas einzusehen oder zu löschen, das du mir geschickt hast, schreib an {{email}}, und ich kümmere mich darum."
       }
     ]
+  },
+  "caseStudyPage": {
+    "back": "Zurück",
+    "backToProjects": "Zurück zu den Projekten",
+    "stack": "Tech-Stack",
+    "description": "Projektbeschreibung",
+    "objectives": "Ziele und Umfang",
+    "achievements": "Erfolge und Ergebnisse",
+    "challenges": "Herausforderungen und Lösungen",
+    "challenge": "Herausforderung:",
+    "solution": "Lösung:",
+    "notFoundTitle": "Fallstudie nicht gefunden",
+    "notFoundBody": "Zur Fallstudie „{{id}}“ gibt es keine Details.",
+    "returnHome": "Zur Startseite"
+  },
+  "caseStudies": {
+    "proaxdata": {
+      "service": "GIS",
+      "kind": "GIS / Kartografie",
+      "area": "Daten / Analytik",
+      "country": "Mexiko",
+      "summary": "Als leitender GIS-Architekt für Proax Data habe ich eine Geodaten-Plattform für Immobilien, Bergbau, Wohnungsbau und Landentwicklung gebaut: konfigurierbare Karten, 3D-Modelle, 360°-Ansichten und ausführliche Pop-ups, gepflegt über Google Sheets."
+    },
+    "sentir-creativo": {
+      "service": "Web-App und CMS",
+      "kind": "CMS / Website",
+      "area": "Kreativwirtschaft",
+      "country": "Chile",
+      "summary": "Plattform zum Verwalten und Verkaufen künstlerischer Leistungen: Portfolios, Onlineshop und Workshops, mit Strapi CMS.",
+      "objectives": [
+        "Künstlern ein modernes Werkzeug für ihren Online-Auftritt und ihre Leistungen geben.",
+        "Direktverkauf mit sicheren Zahlungen und Lieferungen ermöglichen.",
+        "Austausch und Wachstum der Community fördern."
+      ],
+      "achievements": [
+        "Start mit intuitiver Oberfläche und ansprechendem Design.",
+        "Strapi CMS für Profile, Galerien und Leistungen.",
+        "Eine erste aktive Community aus Künstlern und Käufern."
+      ],
+      "challenges": [
+        "Ästhetik und Funktion ausbalancieren.",
+        "Die Community organisch wachsen lassen."
+      ],
+      "solutions": [
+        "Minimalistisches, responsives Design mit Nutzertests.",
+        "SEO, Social-Media-Kampagnen, Newsletter und Online-Events."
+      ],
+      "description": "Komplette Plattform für Portfolios, Leistungen, Verkauf und Kundenkommunikation."
+    }
   }
 }

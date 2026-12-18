@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Check, X } from 'lucide-react';
 import { BOOKING_LINK_PROPS, OFFERS } from '@/data/consulting';
 import { SectionHeading } from '@/components/section-heading';
-import { logEvent } from '@/lib/ga';
+import { logEvent, logKeyEvent } from '@/lib/ga';
 import { cn } from '@/lib/utils';
 
 /**
@@ -94,7 +94,10 @@ export function OfferLadder() {
               {/* Every offer starts with the fit call, so every card books it. */}
               <a
                 {...BOOKING_LINK_PROPS}
-                onClick={() => logEvent('Offers', 'CTA Click', id)}
+                onClick={() => {
+                  logEvent('Offers', 'CTA Click', id);
+                  logKeyEvent('book_call', { location: `Offer: ${id}` });
+                }}
                 className={cn(
                   'mt-auto inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium transition-colors',
                   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70',

@@ -9,7 +9,7 @@ import { initClarity } from './lib/clarity';
 import { rootErrorHandlers } from './lib/root-error-handlers';
 import { MotionConfig } from 'motion/react';
 import { hasConsent, onConsentChange } from './lib/consent';
-import { ConsentedAnalytics } from './components/consented-analytics';
+import { SiteAnalytics } from './components/site-analytics';
 import { LanguageRouter } from './components/language-router';
 import { i18nReady } from './lib/i18n';
 import { redirectToPreferredLanguage } from './lib/language-preference';
@@ -29,7 +29,7 @@ const app = (
   <StrictMode>
     {/* Transforms and layout animations stand down for reduced-motion visitors. */}
     <MotionConfig reducedMotion="user">
-      <ConsentedAnalytics />
+      <SiteAnalytics />
       <Suspense fallback={<div>Loading...</div>}>
         <LanguageRouter>
           <App />
