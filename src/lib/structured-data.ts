@@ -153,9 +153,7 @@ export function serviceJsonLd(
   t: TFunction,
   language: Language,
 ) {
-  const url = absoluteUrl(
-    localizedPath(`/services/${service.slug}`, language),
-  );
+  const url = absoluteUrl(localizedPath(`/services/${service.slug}`, language));
   const { monthly } = OFFER_PRICES[service.offer];
   const name = t(`services.items.${service.key}.name`);
   return {
