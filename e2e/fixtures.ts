@@ -6,8 +6,12 @@ import { test as base, expect, type Locator } from '@playwright/test';
  * accepts the consent banner would send genuine hits into the live
  * dashboards.
  */
-const TRACKERS =
-  /google-analytics\.com|googletagmanager\.com|clarity\.ms|\/_vercel\/insights\//;
+const TRACKERS = /google-analytics\.com|googletagmanager\.com|clarity\.ms/;
+/**
+ * Vercel Web Analytics: cookieless, so it counts every visit without waiting
+ * for the banner. Still aborted, so CI never lands in the live numbers.
+ */
+const VISIT_COUNTER = /\/_vercel\/insights\//;
 const SENTRY = /ingest\.(?:[a-z]+\.)?sentry\.io/;
 
 type Fixtures = {
@@ -17,6 +21,8 @@ type Fixtures = {
    * that nothing was attempted — which is the claim that matters.
    */
   trackerRequests: string[];
+  /** Every cookieless visit-count request, aborted and recorded too. */
+  visitCountRequests: string[];
 };
 
 export const test = base.extend<Fixtures>({
@@ -53,6 +59,20 @@ export const test = base.extend<Fixtures>({
         }),
       );
 
+      await use(attempted);
+    },
+    { auto: true },
+  ],
+  visitCountRequests: [
+    async ({ page }, use) => {
+      const attempted: string[] = [];
+      await page.route(
+        (url) => VISIT_COUNTER.test(url.href),
+        (route) => {
+          attempted.push(route.request().url());
+          return route.abort();
+        },
+      );
       await use(attempted);
     },
     { auto: true },
