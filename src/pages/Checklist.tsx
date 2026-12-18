@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { RainbowButton } from '@/components/magicui/rainbow-button';
 import { Footer } from '@/sections/footer';
 import { Seo } from '@/components/seo';
-import { logEvent } from '@/lib/ga';
+import { logEvent, logKeyEvent } from '@/lib/ga';
 import { BOOKING_LINK_PROPS } from '@/data/consulting';
 
 type Item = { title: string; body: string };
@@ -71,7 +71,10 @@ export default function Checklist() {
             <RainbowButton asChild className="mt-6 rounded-full px-6 py-3">
               <a
                 {...BOOKING_LINK_PROPS}
-                onClick={() => logEvent('Contact', 'Intent', 'Checklist')}
+                onClick={() => {
+                  logEvent('Contact', 'Intent', 'Checklist');
+                  logKeyEvent('book_call', { location: 'Checklist' });
+                }}
               >
                 {t('checklist.cta')}
               </a>

@@ -30,8 +30,9 @@ export function Header(props: { onClick: () => void }) {
           <a
             {...BOOKING_LINK_PROPS}
             onClick={() => {
-              import('@/lib/ga').then(({ logEvent }) => {
+              import('@/lib/ga').then(({ logEvent, logKeyEvent }) => {
                 logEvent('Contact', 'Intent', 'Header');
+                logKeyEvent('book_call', { location: 'Header' });
               });
             }}
             className="hidden whitespace-nowrap rounded-full bg-white px-3 py-1.5 font-sans text-xs font-medium text-gray-950 hover:bg-white/90 sm:inline-flex"

@@ -5,6 +5,7 @@ import { BOOKING_URL } from '@/data/consulting';
 
 vi.mock('@/lib/ga', () => ({
   logEvent: vi.fn(),
+  logKeyEvent: vi.fn(),
 }));
 
 describe('Header', () => {

@@ -176,10 +176,11 @@
     "reportIt": "Tell me about it"
   },
   "consent": {
-    "title": "Mind if I count visitors?",
-    "description": "Anonymous analytics only — no ads, no selling, no creepy retargeting. Decline and the site works exactly the same.",
+    "title": "Mind if I measure how the site gets used?",
+    "description": "Visits are counted without cookies either way. Say yes and Google Analytics and Microsoft Clarity use cookies to see which pages get read and where people click. No ads, no selling, and the site works the same if you say no.",
     "accept": "Sure, go ahead",
-    "decline": "No thanks"
+    "decline": "No thanks",
+    "details": "Details"
   },
   "languageLoadError": {
     "title": "Couldn't load that language 📡",
@@ -212,7 +213,7 @@
     },
     "privacy": {
       "title": "Privacy policy: what this site collects and why",
-      "description": "What andressuarez.dev collects, why, and how to say no: analytics only with your consent, anonymous error reports, and a contact form that goes straight to my inbox."
+      "description": "What andressuarez.dev collects, why, and how to say no: cookieless visit counts, Google Analytics and Clarity only with your consent, anonymous error reports, and a contact form that goes straight to my inbox."
     }
   },
   "marquee": {
@@ -576,19 +577,19 @@
     "kicker": "/privacy",
     "title": "Privacy, in plain words",
     "subtitle": "No legalese marathon. Here's what this site collects, why, and how to say no. Short version: less than your average weather app. No ads, no selling, no creepy retargeting.",
-    "updated": "Last updated: December 15, 2026",
+    "updated": "Last updated: December 18, 2026",
     "sections": [
       {
         "title": "Who's behind this site",
         "body": "Me, Andrés Suárez, an independent software consultant based in Cali, Colombia. Any question about your data goes to {{email}}."
       },
       {
-        "title": "Analytics, only if you say yes",
-        "body": "Google Analytics, Microsoft Clarity and Vercel Analytics load only after you accept the banner. They count visits and show which pages are useful and how they get scrolled and clicked. Say no and none of them load, and the site works exactly the same."
+        "title": "What gets measured, and when",
+        "body": "Always, for everyone: Vercel Analytics counts visits without cookies and without storing anything in your browser. It gets the page, the site that sent you, your approximate country and city, and your device type, system and browser. It doesn't keep your IP address, and the way it tells visits apart is thrown away after 24 hours. Only if you say yes: Google Analytics records the pages you view and whether you send the contact form or book a call, and Microsoft Clarity records how you scroll and where you click. Both use cookies. Say no, or don't answer, and those two never load, and the site works exactly the same."
       },
       {
         "title": "Error reports",
-        "body": "When something breaks, Sentry gets a report so I can fix it: the error, the page and your browser, plus anonymous speed timings. No name, no email, no cookies. If you accepted analytics, Sentry may also keep a short replay of the visit with every bit of text and media hidden."
+        "body": "When something breaks, Sentry gets a report so I can fix it: the error, the page and your browser, plus anonymous speed timings. No name, no email, no cookies. Only if you said yes to measurement, Sentry may also keep a short replay of the visit with every bit of text and media hidden."
       },
       {
         "title": "The contact form and bookings",
@@ -600,8 +601,32 @@
       },
       {
         "title": "Your choices",
-        "body": "Changed your mind? Clear this site's data in your browser and the banner will ask again. To see or delete anything you've sent me, write to {{email}} and I'll take care of it."
+        "body": "You can give or take back your yes at any time with the buttons below, and the site works the same either way. To see or delete anything you've sent me, write to {{email}} and I'll take care of it."
       }
-    ]
+    ],
+    "choice": {
+      "title": "Your choice on measurement",
+      "granted": "Right now you've said yes to Google Analytics, Microsoft Clarity and Sentry's replay.",
+      "denied": "Right now you've said no, so Google Analytics, Microsoft Clarity and Sentry's replay don't load.",
+      "unset": "You haven't answered yet, so none of the three load.",
+      "accept": "Say yes",
+      "decline": "Say no",
+      "withdraw": "Take back my yes",
+      "note": "Taking back your yes reloads the page and deletes the Google Analytics and Clarity cookies this site set."
+    }
+  },
+  "caseStudyPage": {
+    "back": "Back",
+    "backToProjects": "Back to projects",
+    "stack": "Tech Stack",
+    "description": "Project Description",
+    "objectives": "Objectives and Scope",
+    "achievements": "Achievements and Results",
+    "challenges": "Challenges and Solutions",
+    "challenge": "Challenge:",
+    "solution": "Solution:",
+    "notFoundTitle": "Case Study Not Found",
+    "notFoundBody": "We couldn't find the deep dive data for \"{{id}}\".",
+    "returnHome": "Return Home"
   }
 }

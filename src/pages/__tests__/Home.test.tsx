@@ -5,7 +5,7 @@ import { logEvent } from '@/lib/ga';
 import { showEasterEggToast } from '@/hooks/use-easter-egg';
 import { BOOKING_URL } from '@/data/consulting';
 
-vi.mock('@/lib/ga', () => ({ logEvent: vi.fn() }));
+vi.mock('@/lib/ga', () => ({ logEvent: vi.fn(), logKeyEvent: vi.fn() }));
 vi.mock('@/hooks/use-easter-egg', () => ({ showEasterEggToast: vi.fn() }));
 
 vi.mock('@/data/timeline', () => ({

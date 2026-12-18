@@ -82,4 +82,15 @@ test.describe('what actually gets measured', () => {
 
     expect(trackerRequests).toEqual([]);
   });
+
+  // Vercel Web Analytics sets no cookies, so it counts the visit whether or
+  // not anyone answers the banner. The privacy page says so.
+  test('the cookieless visit count runs without an answer', async ({
+    page,
+    visitCountRequests,
+  }) => {
+    await page.goto('/');
+
+    await expect.poll(() => visitCountRequests.length).toBeGreaterThan(0);
+  });
 });

@@ -40,6 +40,7 @@ vi.mock('sonner', () => ({
 
 vi.mock('@/lib/ga', () => ({
   logEvent: (...args: unknown[]) => logEventMock(...args),
+  logKeyEvent: vi.fn(),
 }));
 
 vi.mock('@sentry/react', () => ({

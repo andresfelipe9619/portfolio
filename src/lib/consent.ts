@@ -1,13 +1,14 @@
 /**
  * Visitor consent for measurement.
  *
- * Gated behind a yes: Google Analytics, Microsoft Clarity, Vercel Analytics and
- * Sentry Session Replay. None of them start until a visitor accepts, and
- * declining costs nothing — the site works identically either way.
+ * Gated behind a yes: Google Analytics, Microsoft Clarity and Sentry Session
+ * Replay. None of them start until a visitor accepts, and declining costs
+ * nothing — the site works identically either way.
  *
- * Not gated: Sentry error reports and anonymous performance traces. They carry
- * no PII (sendDefaultPii is off), set no cookies, and are how we find out the
- * site is broken for someone.
+ * Not gated: Vercel Web Analytics, Sentry error reports and anonymous
+ * performance traces. They carry no PII (sendDefaultPii is off), set no
+ * cookies, and are how we find out how many people visit and whether the site
+ * is broken for someone.
  */
 
 export const CONSENT_STORAGE_KEY = 'analytics-consent';
@@ -43,6 +44,43 @@ export function setConsent(state: Exclude<ConsentState, 'unset'>) {
     answerThisSession = state;
   }
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: state }));
+}
+
+/**
+ * First-party cookies that Google Analytics and Microsoft Clarity set once a
+ * visitor says yes. Withdrawing consent removes them, so a "no" leaves nothing
+ * of theirs behind on this site.
+ */
+const MEASUREMENT_COOKIE = /^(_ga|_gid|_gat|_clck|_clsk)/;
+
+export function forgetMeasurementCookies() {
+  if (typeof document === 'undefined') return;
+  const host = window.location.hostname;
+  // GA writes on the registrable domain (".example.com"), Clarity on the host.
+  const domains = ['', host, `.${host.replace(/^www\./, '')}`];
+  for (const pair of document.cookie.split(';')) {
+    const name = pair.split('=')[0].trim();
+    if (!MEASUREMENT_COOKIE.test(name)) continue;
+    for (const domain of domains) {
+      const scope = domain ? `; domain=${domain}` : '';
+      document.cookie = `${name}=; Max-Age=0; path=/${scope}`;
+    }
+  }
+}
+
+/**
+ * Takes a yes back. Saying no must be as easy as saying yes, and it has to
+ * actually stop things: scripts that already loaded keep running until the
+ * page goes away, so a visitor who had agreed gets a fresh page with nothing
+ * measuring them.
+ */
+export function withdrawConsent(
+  reload: () => void = () => window.location.reload(),
+) {
+  const wasGranted = getConsent() === 'granted';
+  setConsent('denied');
+  forgetMeasurementCookies();
+  if (wasGranted) reload();
 }
 
 export function hasConsent(): boolean {

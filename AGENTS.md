@@ -111,12 +111,20 @@ You are here to help, not to replace. Here’s how you can be a good collaborato
     `blockAllMedia` on — and only after consent. It is added with
     `enableSessionReplay()`, never listed in `Sentry.init`. There's a contact
     form on this site; what people type into it is theirs.
-  - Analytics (GA, Clarity, Vercel Analytics) wait for consent. Read consent
-    through `useConsent()` or `hasConsent()` at the moment you need it — never
-    once at render time, or "accept" does nothing until the next page load.
-  - Send analytics events through `logEvent` in `src/lib/ga.ts`, never
-    `ReactGA` directly: that's where the consent gate lives.
-  - Declining must never degrade the experience.
+  - Google Analytics and Clarity wait for consent. Read consent through
+    `useConsent()` or `hasConsent()` at the moment you need it — never once at
+    render time, or "accept" does nothing until the next page load.
+  - Vercel Web Analytics is the one exception: it sets no cookies and stores
+    nothing on the device, so it counts every visit without waiting for the
+    banner (Andrés's call, Dec 2026). The privacy page says so; keep the two in
+    step.
+  - Send analytics events through `logEvent` or `logKeyEvent` in
+    `src/lib/ga.ts`, never `ReactGA` directly: that's where the consent gate
+    lives.
+  - Declining must never degrade the experience, and taking a yes back is as
+    easy as giving it: the privacy page has the buttons, and
+    `withdrawConsent()` deletes the GA and Clarity cookies and reloads so
+    nothing already loaded keeps measuring.
   - Source maps are uploaded to Sentry and then deleted, never served.
 
 - **Error-reporting rules** (learned the hard way: months of errors, zero

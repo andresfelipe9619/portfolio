@@ -10,7 +10,7 @@ import { prerenderToNodeStream } from 'react-dom/static';
 import { StaticRouter } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import App from './App';
-import { ConsentedAnalytics } from './components/consented-analytics';
+import { SiteAnalytics } from './components/site-analytics';
 import i18n, { i18nReady } from './lib/i18n';
 import { SeoCollectorContext, type SeoCollector } from './lib/seo-collector';
 import { buildHeadTags, headTagsToHtml } from './lib/seo-head';
@@ -42,7 +42,7 @@ async function renderOnce(
     <StrictMode>
       <MotionConfig reducedMotion="user">
         <SeoCollectorContext.Provider value={collector}>
-          <ConsentedAnalytics />
+          <SiteAnalytics />
           <Suspense fallback={<div>Loading...</div>}>
             <StaticRouter location={url} basename={basenameFor(language)}>
               <App />

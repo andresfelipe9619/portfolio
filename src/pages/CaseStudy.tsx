@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { MoveLeft, Calendar, Globe, Building2, QuoteIcon } from 'lucide-react';
-import { ShimmerButton } from '@/components/magicui/shimmer-button';
 import BlurFade from '@/components/magicui/blur-fade';
 import { Badge } from '@/components/ui/badge';
 import { Particles } from '@/components/magicui/particles';
@@ -11,9 +10,23 @@ import { usePageLanguage } from '@/hooks/use-page-language';
 import { caseStudyJsonLd } from '@/lib/structured-data';
 import { TIMELINE_DATA } from '@/data/timeline';
 
+/** The parts of a case study that read differently in each language. */
+type CaseStudyCopy = {
+  title?: string;
+  kind?: string;
+  area?: string;
+  country?: string;
+  summary?: string;
+  description?: string;
+  service?: string;
+  objectives?: string[];
+  achievements?: string[];
+  challenges?: string[];
+  solutions?: string[];
+};
+
 export default function CaseStudy() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
   const { t } = useTranslation();
   const language = usePageLanguage();
 
@@ -23,15 +36,29 @@ export default function CaseStudy() {
   }, []);
 
   // Find exact metadata from timeline
-  const project = Object.values(TIMELINE_DATA.timeline)
+  const original = Object.values(TIMELINE_DATA.timeline)
     .flat()
     .find((item) => item.caseStudyId === id);
 
+  // A translated case study replaces the English text field by field; a
+  // missing translation comes back as the key itself, and English stays.
+  const translated: unknown = original
+    ? t(`caseStudies.${id}`, { returnObjects: true })
+    : undefined;
+  const copy: CaseStudyCopy =
+    translated && typeof translated === 'object' && !Array.isArray(translated)
+      ? (translated as CaseStudyCopy)
+      : {};
+  const project = original ? { ...original, ...copy } : undefined;
+  const backLabel = t('caseStudyPage.back');
+  const challengeLabel = t('caseStudyPage.challenge');
+  const solutionLabel = t('caseStudyPage.solution');
+
   // Lead with the service: "Web App & CMS for Sentir Creativo: case study".
-  const [client, ...service] = (project?.title ?? '').split(' - ');
+  const [client, ...service] = (original?.title ?? '').split(' - ');
   const seoTitle = project
     ? t('seo.caseStudy.title', {
-        service: service.join(' - ') || project.kind,
+        service: copy.service ?? (service.join(' - ') || project.kind),
         client: project.client ?? client,
       })
     : t('seo.caseStudy.fallbackTitle');
@@ -57,30 +84,33 @@ export default function CaseStudy() {
         noIndex={!project}
       />
 
-      {/* Floating Back Button */}
+      {/* A real link, not history.back(): someone who lands here from a
+          search result has no history on this site to go back to. */}
       <div className="fixed top-24 left-4 md:left-8 z-40">
-        <button
-          onClick={() => navigate(-1)}
+        <Link
+          to="/projects"
           className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-black/40 backdrop-blur-md text-white/70 hover:text-white hover:bg-black/60 transition-all group"
         >
           <MoveLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
-          <span className="text-sm font-medium">Back</span>
-        </button>
+          <span className="text-sm font-medium">{backLabel}</span>
+        </Link>
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 py-24">
         {!project ? (
           <div className="text-center py-32">
-            <h2 className="text-3xl font-bold mb-4">Case Study Not Found</h2>
+            <h2 className="text-3xl font-bold mb-4">
+              {t('caseStudyPage.notFoundTitle')}
+            </h2>
             <p className="text-white/60 mb-8">
-              We couldn't find the deep dive data for "{id}".
+              {t('caseStudyPage.notFoundBody', { id })}
             </p>
-            <ShimmerButton
-              className="mx-auto px-6 py-2"
-              onClick={() => navigate('/')}
+            <Link
+              to="/"
+              className="inline-flex items-center justify-center rounded-full bg-white px-6 py-2 text-sm font-medium text-gray-950 hover:bg-white/90"
             >
-              Return Home
-            </ShimmerButton>
+              {t('caseStudyPage.returnHome')}
+            </Link>
           </div>
         ) : (
           <>
@@ -133,7 +163,7 @@ export default function CaseStudy() {
                 {project.stack && project.stack.length > 0 && (
                   <div className="mb-12">
                     <h3 className="text-sm text-white/40 uppercase tracking-widest font-semibold mb-4">
-                      Tech Stack
+                      {t('caseStudyPage.stack')}
                     </h3>
                     <div className="flex flex-wrap gap-2">
                       {project.stack.map((tech) => (
@@ -157,7 +187,7 @@ export default function CaseStudy() {
                 <BlurFade delay={0.2} inView>
                   <section>
                     <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white/90 mb-6 pb-4 border-b border-white/10">
-                      Project Description
+                      {t('caseStudyPage.description')}
                     </h2>
                     <div className="space-y-4 text-white/80 leading-relaxed text-lg">
                       {project.summary && <p>{project.summary}</p>}
@@ -175,7 +205,7 @@ export default function CaseStudy() {
                 <BlurFade delay={0.25} inView>
                   <section>
                     <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white/90 mb-6 pb-4 border-b border-white/10">
-                      Objectives and Scope
+                      {t('caseStudyPage.objectives')}
                     </h2>
                     <ul className="list-disc pl-5 space-y-3 text-white/80 leading-relaxed text-lg">
                       {project.objectives.map((obj, i) => (
@@ -191,7 +221,7 @@ export default function CaseStudy() {
                 <BlurFade delay={0.3} inView>
                   <section>
                     <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white/90 mb-6 pb-4 border-b border-white/10">
-                      Achievements and Results
+                      {t('caseStudyPage.achievements')}
                     </h2>
                     <ul className="list-disc pl-5 space-y-3 text-white/80 leading-relaxed text-lg">
                       {project.achievements.map((ach, i) => (
@@ -208,13 +238,13 @@ export default function CaseStudy() {
                 <BlurFade delay={0.35} inView>
                   <section>
                     <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white/90 mb-6 pb-4 border-b border-white/10">
-                      Challenges and Solutions
+                      {t('caseStudyPage.challenges')}
                     </h2>
                     <div className="space-y-6 text-white/80 leading-relaxed text-lg">
                       {project.challenges?.map((challenge, i) => (
                         <div key={`c-${i}`}>
                           <p className="font-semibold text-white/95 mb-2">
-                            Challenge:{' '}
+                            {challengeLabel}{' '}
                             <span className="font-normal text-white/80">
                               {challenge}
                             </span>
@@ -222,7 +252,7 @@ export default function CaseStudy() {
                           {project.solutions && project.solutions[i] && (
                             <ul className="list-[circle] pl-8 mt-2 space-y-1 text-white/60">
                               <li>
-                                <strong>Solution:</strong>{' '}
+                                <strong>{solutionLabel}</strong>{' '}
                                 {project.solutions[i]}
                               </li>
                             </ul>
@@ -252,12 +282,13 @@ export default function CaseStudy() {
             </div>
 
             <div className="mt-24 pt-12 border-t border-white/10 flex justify-center">
-              <ShimmerButton className="px-8 py-3" onClick={() => navigate(-1)}>
-                <span className="flex items-center gap-2">
-                  <MoveLeft className="h-4 w-4" />
-                  Back to Portfolio
-                </span>
-              </ShimmerButton>
+              <Link
+                to="/projects"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black px-8 py-3 font-medium text-white transition-colors hover:bg-white/10"
+              >
+                <MoveLeft className="h-4 w-4" />
+                {t('caseStudyPage.backToProjects')}
+              </Link>
             </div>
           </>
         )}

@@ -13,7 +13,7 @@ import { Highlighter } from '@/components/magicui/highlighter.tsx';
 import { useEffect, useState, useMemo, Suspense, lazy } from 'react';
 import BlurFade from '@/components/magicui/blur-fade.tsx';
 import { RainbowButton } from '@/components/magicui/rainbow-button.tsx';
-import { logEvent } from '@/lib/ga';
+import { logEvent, logKeyEvent } from '@/lib/ga';
 import { Link } from 'react-router-dom';
 import { TESTIMONIALS, TIMELINE_DATA, type Testimonial } from '@/data/timeline';
 import { flattenTimeline, type FlattenedItem } from '@/lib/timeline';
@@ -253,6 +253,7 @@ export default function Home() {
   // delay: jokes never stand between a visitor and the thing they asked for.
   function handleBookClick(where: string) {
     logEvent('Contact', 'Intent', where);
+    logKeyEvent('book_call', { location: where });
   }
 
   // The button does the scrolling; the joke rides along as a toast.

@@ -173,10 +173,11 @@
     "reportIt": "Dites-le moi"
   },
   "consent": {
-    "title": "Puis-je compter les visites ?",
-    "description": "Analytique anonyme uniquement — pas de pub, pas de revente, pas de reciblage inquiétant. Si vous refusez, le site fonctionne exactement pareil.",
+    "title": "Puis-je mesurer l'utilisation du site ?",
+    "description": "Les visites sont comptées sans cookies dans tous les cas. Si vous acceptez, Google Analytics et Microsoft Clarity utilisent des cookies pour voir quelles pages sont lues et où l'on clique. Pas de pub, pas de revente, et le site fonctionne pareil si vous refusez.",
     "accept": "Bien sûr",
-    "decline": "Non merci"
+    "decline": "Non merci",
+    "details": "Détails"
   },
   "languageLoadError": {
     "title": "Impossible de charger cette langue 📡",
@@ -209,7 +210,7 @@
     },
     "privacy": {
       "title": "Politique de confidentialité : ce que ce site collecte et pourquoi",
-      "description": "Ce que collecte andressuarez.dev, pourquoi, et comment refuser : mesure d'audience seulement avec votre accord, rapports d'erreurs anonymes et un formulaire qui arrive directement dans ma boîte mail."
+      "description": "Ce que collecte andressuarez.dev, pourquoi, et comment refuser : comptage des visites sans cookies, Google Analytics et Clarity seulement avec votre accord, rapports d'erreurs anonymes et un formulaire qui arrive directement dans ma boîte mail."
     }
   },
   "marquee": {
@@ -573,19 +574,19 @@
     "kicker": "/confidentialite",
     "title": "La confidentialité, sans jargon",
     "subtitle": "Pas de marathon juridique. Voici ce que ce site collecte, pourquoi, et comment dire non. En bref : moins que votre appli météo. Pas de pubs, pas de revente, pas de pistage.",
-    "updated": "Dernière mise à jour : 15 décembre 2026",
+    "updated": "Dernière mise à jour : 18 décembre 2026",
     "sections": [
       {
         "title": "Qui est derrière ce site",
         "body": "Moi, Andrés Suárez, consultant logiciel indépendant basé à Cali, en Colombie. Toute question sur vos données : {{email}}."
       },
       {
-        "title": "Mesure d'audience, seulement si vous acceptez",
-        "body": "Google Analytics, Microsoft Clarity et Vercel Analytics ne se chargent qu'après votre accord dans le bandeau. Ils comptent les visites et montrent quelles pages sont utiles et comment on les parcourt. Si vous refusez, rien ne se charge et le site fonctionne exactement pareil."
+        "title": "Ce qui est mesuré, et quand",
+        "body": "Toujours, pour tout le monde : Vercel Analytics compte les visites sans cookies et sans rien enregistrer dans votre navigateur. Il reçoit la page, le site qui vous a envoyé, votre pays et votre ville approximatifs, et le type d'appareil, le système et le navigateur. Il ne garde pas votre adresse IP, et ce qui lui sert à distinguer les visites est effacé au bout de 24 heures. Seulement si vous acceptez : Google Analytics enregistre les pages consultées et si vous envoyez le formulaire de contact ou réservez un appel, et Microsoft Clarity enregistre comment vous faites défiler et où vous cliquez. Tous deux utilisent des cookies. Si vous refusez, ou ne répondez pas, ces deux-là ne se chargent jamais et le site fonctionne exactement pareil."
       },
       {
         "title": "Rapports d'erreurs",
-        "body": "Quand quelque chose casse, Sentry reçoit un rapport pour que je puisse corriger : l'erreur, la page et votre navigateur, plus des mesures de vitesse anonymes. Ni nom, ni e-mail, ni cookies. Si vous avez accepté la mesure d'audience, Sentry peut aussi garder une courte rediffusion de la visite, textes et images masqués."
+        "body": "Quand quelque chose casse, Sentry reçoit un rapport pour que je puisse corriger : l'erreur, la page et votre navigateur, plus des mesures de vitesse anonymes. Ni nom, ni e-mail, ni cookies. Seulement si vous avez accepté la mesure, Sentry peut aussi garder une courte rediffusion de la visite, textes et images masqués."
       },
       {
         "title": "Le formulaire et les rendez-vous",
@@ -597,8 +598,69 @@
       },
       {
         "title": "Vos choix",
-        "body": "Vous avez changé d'avis ? Effacez les données de ce site dans votre navigateur et le bandeau vous redemandera. Pour consulter ou supprimer ce que vous m'avez envoyé, écrivez à {{email}} et je m'en occupe."
+        "body": "Vous pouvez donner ou retirer votre accord à tout moment avec les boutons ci-dessous, et le site fonctionne pareil dans les deux cas. Pour consulter ou supprimer ce que vous m'avez envoyé, écrivez à {{email}} et je m'en occupe."
       }
-    ]
+    ],
+    "choice": {
+      "title": "Votre choix sur la mesure",
+      "granted": "Pour l'instant, vous acceptez Google Analytics, Microsoft Clarity et la rediffusion de Sentry.",
+      "denied": "Pour l'instant, vous avez refusé : Google Analytics, Microsoft Clarity et la rediffusion de Sentry ne se chargent pas.",
+      "unset": "Vous n'avez pas encore répondu, donc aucun des trois ne se charge.",
+      "accept": "Accepter",
+      "decline": "Refuser",
+      "withdraw": "Retirer mon accord",
+      "note": "Retirer votre accord recharge la page et supprime les cookies que Google Analytics et Clarity ont déposés sur ce site."
+    }
+  },
+  "caseStudyPage": {
+    "back": "Retour",
+    "backToProjects": "Retour aux projets",
+    "stack": "Technologies",
+    "description": "Description du projet",
+    "objectives": "Objectifs et périmètre",
+    "achievements": "Réalisations et résultats",
+    "challenges": "Défis et solutions",
+    "challenge": "Défi :",
+    "solution": "Solution :",
+    "notFoundTitle": "Étude de cas introuvable",
+    "notFoundBody": "Impossible de trouver le détail de l'étude « {{id}} ».",
+    "returnHome": "Retour à l'accueil"
+  },
+  "caseStudies": {
+    "proaxdata": {
+      "title": "Proaxdata - SIG",
+      "service": "SIG",
+      "kind": "SIG / Cartographie",
+      "area": "Données / Analytique",
+      "country": "Mexique",
+      "summary": "Architecte SIG principal pour Proax Data, j'ai construit une plateforme géospatiale pour l'immobilier, les mines, le logement et l'aménagement foncier : cartes configurables, modèles 3D, vues à 360° et fenêtres d'information riches, le tout géré depuis Google Sheets."
+    },
+    "sentir-creativo": {
+      "title": "Sentir Creativo - Application web et CMS",
+      "service": "Application web et CMS",
+      "kind": "CMS / Site web",
+      "area": "Industrie créative",
+      "country": "Chili",
+      "summary": "Plateforme pour gérer et vendre des services artistiques : portfolios, boutique en ligne et ateliers, avec Strapi CMS.",
+      "objectives": [
+        "Offrir aux artistes un outil moderne pour leur présence en ligne et leurs services.",
+        "Permettre la vente directe avec paiements et livraisons sécurisés.",
+        "Favoriser les échanges et la croissance de la communauté."
+      ],
+      "achievements": [
+        "Lancement avec une interface intuitive et un design soigné.",
+        "Strapi CMS pour les profils, galeries et services.",
+        "Une première communauté active d'artistes et d'acheteurs."
+      ],
+      "challenges": [
+        "Trouver l'équilibre entre esthétique et fonctionnalité.",
+        "Faire grandir la communauté de façon organique."
+      ],
+      "solutions": [
+        "Design minimaliste et adaptatif, avec tests utilisateurs.",
+        "SEO, campagnes sur les réseaux, newsletters et événements en ligne."
+      ],
+      "description": "Plateforme complète pour gérer portfolios, services, ventes et communication avec les clients."
+    }
   }
 }

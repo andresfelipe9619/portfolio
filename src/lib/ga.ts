@@ -46,6 +46,19 @@ export const logPageView = () => {
   );
 };
 
+/**
+ * The two moments that mean someone wants to talk. They go to GA4 under
+ * their own names, so they can be marked as key events there: a generic
+ * "Submit" would count failed submissions too.
+ */
+export const logKeyEvent = (
+  name: 'generate_lead' | 'book_call',
+  params?: Record<string, string>,
+) => {
+  if (!enabled()) return;
+  void ready().then((ReactGA) => ReactGA.event(name, params), ignore);
+};
+
 export const logEvent = (
   category: string,
   action: string,

@@ -1,16 +1,6 @@
-import { fireEvent, render, screen } from '@/test/utils';
+import { render, screen } from '@/test/utils';
 import { Route, Routes } from 'react-router-dom';
 import CaseStudy from '../CaseStudy';
-
-const navigateMock = vi.fn();
-
-vi.mock('react-router-dom', async () => {
-  const actual = await vi.importActual('react-router-dom');
-  return {
-    ...actual,
-    useNavigate: () => navigateMock,
-  };
-});
 
 vi.mock('@/data/timeline', () => ({
   TIMELINE_DATA: {
@@ -59,6 +49,24 @@ describe('CaseStudy page', () => {
     expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
   });
 
+  // Visitors from a search result have no history to go back to, so both
+  // ways out are real links to the projects page.
+  it('links back to the projects page instead of relying on history', () => {
+    render(
+      <Routes>
+        <Route path="/case-studies/:id" element={<CaseStudy />} />
+      </Routes>,
+      { initialEntries: ['/case-studies/rocket-app'] },
+    );
+
+    expect(
+      screen.getByRole('link', { name: 'caseStudyPage.back' }),
+    ).toHaveAttribute('href', '/projects');
+    expect(
+      screen.getByRole('link', { name: 'caseStudyPage.backToProjects' }),
+    ).toHaveAttribute('href', '/projects');
+  });
+
   it('shows a not-found state for an unknown id', () => {
     render(
       <Routes>
@@ -67,9 +75,9 @@ describe('CaseStudy page', () => {
       { initialEntries: ['/case-studies/unknown'] },
     );
 
-    expect(screen.getByText('Case Study Not Found')).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: /return home/i }));
-    expect(navigateMock).toHaveBeenCalledWith('/');
+    expect(screen.getByText('caseStudyPage.notFoundTitle')).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'caseStudyPage.returnHome' }),
+    ).toHaveAttribute('href', '/');
   });
 });

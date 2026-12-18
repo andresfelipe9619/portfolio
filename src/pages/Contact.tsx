@@ -18,7 +18,7 @@ import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { AuroraText } from '@/components/magicui/aurora-text.tsx';
 import { RetroGrid } from '@/components/magicui/retro-grid.tsx';
-import { logEvent } from '@/lib/ga';
+import { logEvent, logKeyEvent } from '@/lib/ga';
 import { useTranslation } from 'react-i18next';
 import * as Sentry from '@sentry/react';
 import { Seo } from '@/components/seo';
@@ -143,6 +143,7 @@ export default function ContactPage() {
         description: t('contact.successDesc'),
       });
       logEvent('Contact Form', 'Submit', 'Success');
+      logKeyEvent('generate_lead', { method: 'contact_form' });
       setFormData(EMPTY);
     } catch (error) {
       // The draft stays exactly where they left it. Losing someone's carefully
@@ -222,7 +223,10 @@ export default function ContactPage() {
             </div>
             <a
               {...BOOKING_LINK_PROPS}
-              onClick={() => logEvent('Contact', 'Open Calendar', 'Booking')}
+              onClick={() => {
+                logEvent('Contact', 'Open Calendar', 'Booking');
+                logKeyEvent('book_call', { location: 'Contact' });
+              }}
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-gray-950 hover:bg-white/90"
             >
               <CalendarDays className="h-4 w-4" aria-hidden />

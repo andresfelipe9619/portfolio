@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import { Cookie } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { setConsent } from '@/lib/consent';
 import { useConsent } from '@/hooks/use-consent';
 import { useIsClient } from '@/hooks/use-is-client';
@@ -59,7 +60,13 @@ export function ConsentBanner() {
                 {t('consent.title')}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-white/60">
-                {t('consent.description')}
+                {t('consent.description')}{' '}
+                <Link
+                  to="/privacy"
+                  className="underline underline-offset-2 hover:text-white"
+                >
+                  {t('consent.details')}
+                </Link>
               </p>
             </div>
 

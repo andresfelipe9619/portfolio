@@ -141,4 +141,47 @@ describe('consent', () => {
       expect(onChange).not.toHaveBeenCalled();
     });
   });
+
+  describe('withdrawConsent', () => {
+    afterEach(() => {
+      for (const name of ['_ga', '_clck', 'theme']) {
+        document.cookie = `${name}=; Max-Age=0; path=/`;
+      }
+    });
+
+    it('turns a yes into a no and starts a fresh page', async () => {
+      const consent = await loadConsent();
+      consent.setConsent('granted');
+      const reload = vi.fn();
+
+      consent.withdrawConsent(reload);
+
+      expect(consent.getConsent()).toBe('denied');
+      expect(reload).toHaveBeenCalledOnce();
+    });
+
+    it("doesn't reload when nothing was running", async () => {
+      const { withdrawConsent, getConsent } = await loadConsent();
+      const reload = vi.fn();
+
+      withdrawConsent(reload);
+
+      expect(getConsent()).toBe('denied');
+      expect(reload).not.toHaveBeenCalled();
+    });
+
+    it('deletes the measurement cookies and keeps the rest', async () => {
+      const { setConsent, withdrawConsent } = await loadConsent();
+      setConsent('granted');
+      document.cookie = '_ga=GA1.1.123; path=/';
+      document.cookie = '_clck=abc; path=/';
+      document.cookie = 'theme=dark; path=/';
+
+      withdrawConsent(vi.fn());
+
+      expect(document.cookie).not.toContain('_ga=');
+      expect(document.cookie).not.toContain('_clck=');
+      expect(document.cookie).toContain('theme=dark');
+    });
+  });
 });
