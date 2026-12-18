@@ -1,4 +1,4 @@
-import { render, screen } from '@/test/utils';
+import { render, screen, within } from '@/test/utils';
 import { Route, Routes } from 'react-router-dom';
 import { vi } from 'vitest';
 import ServicePage from '../Service';
@@ -40,12 +40,15 @@ describe('Service page', () => {
 
   it('links to the other services, not to itself', () => {
     renderAt('/services/code-audit');
+    const related = within(
+      screen.getByRole('navigation', { name: 'services.related' }),
+    );
 
     expect(
-      screen.getByRole('link', { name: 'services.items.cloudCost.name' }),
+      related.getByRole('link', { name: 'services.items.cloudCost.name' }),
     ).toHaveAttribute('href', '/services/cloud-cost');
     expect(
-      screen.queryByRole('link', { name: 'services.items.codeAudit.name' }),
+      related.queryByRole('link', { name: 'services.items.codeAudit.name' }),
     ).not.toBeInTheDocument();
   });
 
