@@ -1,5 +1,6 @@
 import type { TFunction } from 'i18next';
 import { OFFERS, type OfferId } from '@/data/consulting';
+import type { Service } from '@/data/services';
 import type { TimelineItem } from '@/data/timeline';
 import { SITE_URL, absoluteUrl, localizedPath, type Language } from './site';
 
@@ -139,6 +140,43 @@ export function professionalServiceJsonLd(t: TFunction, language: Language) {
       '@type': 'OfferCatalog',
       name: t('offers.kicker'),
       itemListElement: OFFERS.map(({ id }) => offerJsonLd(id, t, url)),
+    },
+  };
+}
+
+/**
+ * One service page. The price is the lowest the page itself states, so the
+ * structured data never promises a cheaper start than the visitor reads.
+ */
+export function serviceJsonLd(
+  service: Service,
+  t: TFunction,
+  language: Language,
+) {
+  const url = absoluteUrl(
+    localizedPath(`/services/${service.slug}`, language),
+  );
+  const { monthly } = OFFER_PRICES[service.offer];
+  const name = t(`services.items.${service.key}.name`);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name,
+    serviceType: name,
+    description: t(`services.items.${service.key}.seoDescription`),
+    url,
+    inLanguage: language,
+    provider: { '@id': PERSON_ID, '@type': 'Person', name: 'Andrés Suárez' },
+    offers: {
+      '@type': 'Offer',
+      url,
+      priceCurrency: 'USD',
+      priceSpecification: {
+        '@type': monthly ? 'UnitPriceSpecification' : 'PriceSpecification',
+        priceCurrency: 'USD',
+        minPrice: service.price,
+        ...(monthly ? { unitCode: 'MON', unitText: 'month' } : {}),
+      },
     },
   };
 }

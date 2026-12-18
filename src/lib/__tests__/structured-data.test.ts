@@ -6,6 +6,7 @@ import es from '@/locales/es/translation.json';
 import fr from '@/locales/fr/translation.json';
 import de from '@/locales/de/translation.json';
 import { OFFERS } from '@/data/consulting';
+import { SERVICES } from '@/data/services';
 import { DATA } from '@/data/resume.tsx';
 import {
   CONTACT_EMAIL,
@@ -14,6 +15,7 @@ import {
   faqJsonLd,
   personJsonLd,
   professionalServiceJsonLd,
+  serviceJsonLd,
   websiteJsonLd,
 } from '../structured-data';
 
@@ -88,6 +90,31 @@ describe('FAQPage', () => {
 
 // Names that must never reach a crawler or an AI summary: NDA clients, and
 // anything beyond "regulated companies such as banks" for Brooklyn's.
+describe('service pages in JSON-LD', () => {
+  // The floor in structured data is the floor the page states in words.
+  it.each([
+    ['en', en],
+    ['es', es],
+    ['fr', fr],
+    ['de', de],
+  ] as const)('match the page price in %s', (language, dictionary) => {
+    const t = tFor(dictionary as Dictionary);
+    for (const service of SERVICES) {
+      const { facts } = (dictionary as Dictionary).services.items[service.key];
+      const json = serviceJsonLd(service, t, language);
+
+      expect(json['@type']).toBe('Service');
+      const prefix = language === 'en' ? '' : `/${language}`;
+      const path = `${prefix}/services/${service.slug}`;
+      expect(json.url).toBe(`https://www.andressuarez.dev${path}`);
+      expect(json.offers.priceSpecification.minPrice).toBe(service.price);
+      expect(digits(facts.map((f) => f.body).join(' '))).toContain(
+        String(service.price),
+      );
+    }
+  });
+});
+
 describe('what search and AI crawlers are told', () => {
   const llms = readFileSync(
     resolve(__dirname, '../../../public/llms.txt'),

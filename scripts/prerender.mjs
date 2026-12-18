@@ -88,11 +88,12 @@ const PAGE_SOURCES = {
   '/checklist': ['src/pages/Checklist.tsx'],
   '/privacy': ['src/pages/Privacy.tsx'],
 };
+const SERVICE_SOURCES = ['src/pages/Service.tsx', 'src/data/services.ts'];
+const CASE_STUDY_SOURCES = ['src/pages/CaseStudy.tsx', 'src/data/timeline.ts'];
 const lastModified = (path) => {
-  const sources = PAGE_SOURCES[path] ?? [
-    'src/pages/CaseStudy.tsx',
-    'src/data/timeline.ts',
-  ];
+  const sources =
+    PAGE_SOURCES[path] ??
+    (path.startsWith('/services/') ? SERVICE_SOURCES : CASE_STUDY_SOURCES);
   try {
     const date = execFileSync(
       'git',

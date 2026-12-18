@@ -406,6 +406,193 @@
       ]
     }
   },
+  "services": {
+    "navLabel": "Services",
+    "related": "Other ways I can help",
+    "allOffers": "All offers and prices",
+    "faqTitle": "Questions",
+    "ctaTitle": "Start with a free 30-minute call",
+    "ctaBody": "Your situation, read back in plain words, and 3 honest recommendations, even if we never work together.",
+    "readMore": "See what's included",
+    "items": {
+      "codeAudit": {
+        "name": "Code & architecture audit",
+        "seoTitle": "Code & architecture audit for startups",
+        "seoDescription": "Fixed-price audit of code, architecture, cloud bill and security for products built fast by an agency, a freelancer or an AI. 1–2 weeks, from USD 1,500.",
+        "kicker": "The Reality Check",
+        "title": "Can you trust the code you paid for?",
+        "intro": "Your product was built fast, by an agency, a freelancer or an AI. It works, mostly, but nobody wants to touch it, the developer who knew it has left, or an investor or a big customer is about to look. The Reality Check tells you what you actually have before you spend more on it.",
+        "sections": [
+          {
+            "title": "Who it's for",
+            "items": [
+              "Founders whose agency or freelancer has moved on",
+              "Teams about to face investor technical due diligence",
+              "Anyone about to spend real money on a build, a vendor or an AI feature who wants someone with no stake in the sale to look first"
+            ]
+          },
+          {
+            "title": "What you get",
+            "items": [
+              "Code, architecture, cloud bill, security and delivery, reviewed",
+              "A written report with a prioritized plan, with prices",
+              "A \"don't do\" list. Often the most valuable page",
+              "A 60-min walkthrough with you and your team",
+              "Fee credited to an embedded engagement within 30 days"
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "label": "Price and time",
+            "body": "An idea from USD 1,500, a running system from USD 2,500. 1–2 weeks."
+          },
+          {
+            "label": "How it works",
+            "body": "Receipts First. I read the bills, logs, traffic and repo before recommending anything, then we decide together what to keep, cut, build and not do, in writing."
+          },
+          {
+            "label": "Proof",
+            "body": "I led engineering at Brooklyn Vendor Assurance, a regtech SaaS used by regulated companies such as banks, from 2019 to 2025. When investors ran technical due diligence, we took about 30% off the infrastructure bill and closed about 80% of security vulnerabilities. So I know what the other side will ask."
+          }
+        ],
+        "faq": [
+          {
+            "question": "Why pay for an audit instead of just starting?",
+            "answer": "Because the most expensive line of code is the one that solves the wrong problem. The Reality Check costs less than one month of the mistake it usually prevents, and the fee is credited if we keep working together within 30 days."
+          },
+          {
+            "question": "What about confidentiality?",
+            "answer": "NDA by default. Nothing about your project appears on this site, or anywhere, without your written permission."
+          }
+        ],
+        "cta": "Book the free 30-min fit call"
+      },
+      "cloudCost": {
+        "name": "AWS cost review",
+        "seoTitle": "AWS cost review: why the bill keeps growing",
+        "seoDescription": "I read your AWS bills and logs first, then right-size, remove what nobody uses, and leave a plan your team can keep. Fixed price, from USD 2,500.",
+        "kicker": "Cloud costs",
+        "title": "Why is your AWS bill so high?",
+        "intro": "The first thing I open is the invoice, not the code. Bills and logs show how a system is really used; the repo shows how someone imagined it. Most products need less infrastructure, not more.",
+        "sections": [
+          {
+            "title": "Where the money usually goes",
+            "items": [
+              "Always-on servers for an app that's used a few times a day",
+              "Daily backups kept forever",
+              "Load balancers and instances nobody remembers creating",
+              "Capacity kept \"just in case\" and paid for every month"
+            ]
+          },
+          {
+            "title": "What clients got",
+            "items": [
+              "Klazia (Colombia): finished a stalled Strapi and database migration, right-sized the server, moved backups from daily to every two days keeping the last seven, and removed unused instances, load balancers and storage.",
+              "Factoring Abogados (Colombia): an event-driven system on AWS Lambda for about 500 judicial cases, so it only costs money while someone is using it.",
+              "Brooklyn Vendor Assurance (United Kingdom): about 30% off the infrastructure bill."
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "label": "How to start",
+            "body": "A Reality Check for a running system, from USD 2,500, 1–2 weeks. Afterwards, Keep Watch (from USD 800 a month) is a monthly cost and architecture review so the bill doesn't quietly drift back."
+          }
+        ],
+        "faq": [
+          {
+            "question": "What do you work with?",
+            "answer": "Mostly TypeScript and Node.js on AWS, React and Next.js up front, PostgreSQL underneath, and LLMs (Bedrock, OpenAI, Anthropic, LangChain) where they earn their keep. Make, n8n or Apps Script when code would be overkill."
+          }
+        ],
+        "cta": "Book the free 30-min fit call"
+      },
+      "forwardDeployed": {
+        "name": "Forward Deployed Engineer",
+        "seoTitle": "Part-time senior engineer, embedded in your team",
+        "seoDescription": "Forward deployed on the hard part: part-time, about 10–15 hours a week, weekly demos and handover docs. From USD 4,000 a month, one-month minimum.",
+        "kicker": "Embedded",
+        "title": "Senior hands for the hard part, without a months-long hire",
+        "intro": "You know what to build. Your team doesn't have the senior hands, or the hours, for the hard part, and hiring a senior takes months.",
+        "sections": [
+          {
+            "title": "What you get",
+            "items": [
+              "I join your team and own the hard part",
+              "Weekly demos, not weekly status reports",
+              "Handover docs so you're never dependent on me"
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "label": "Terms",
+            "body": "Part-time, about 10–15 hours a week, one-month minimum, booked ahead. From USD 4,000 a month. Spots are few."
+          },
+          {
+            "label": "Proof",
+            "body": "At Kuno Digital, a digital-transformation consultancy in Panama, I chose the right tool per problem, turned what worked into reusable templates, and mentored the ops team until it ran the flows without me. At Brooklyn Vendor Assurance I led engineering for six years."
+          }
+        ],
+        "faq": [
+          {
+            "question": "We already have developers. Why would we need you?",
+            "answer": "Good: they know things I don't. I make the hard decisions easier and the hard part shippable, then get out of the way. Most of my work ends with your team owning everything."
+          },
+          {
+            "question": "Do you work alone?",
+            "answer": "I lead every engagement and I'm the one you talk to. When a job needs more hands, trusted specialists join, and I stay accountable for their work."
+          },
+          {
+            "question": "Are you available full-time?",
+            "answer": "No, and that's on purpose. Embedded work is part-time (~10–15 h/week) and booked ahead. Audits have fixed scopes and dates. If you need someone 40 hours a week tomorrow, I'll tell you on the fit call and point you somewhere better."
+          }
+        ],
+        "cta": "Ask about availability"
+      },
+      "aiInProduction": {
+        "name": "AI in production",
+        "seoTitle": "Take your AI pilot to production",
+        "seoDescription": "An AI demo is 10% of the work. I make the other 90% boring: predictable cost, failure handling, evaluation, and a team that can maintain it next year.",
+        "kicker": "AI in production",
+        "title": "Your AI demo works. Now it has to run.",
+        "intro": "An AI demo is 10% of the work. The other 90% is making it boring: predictable cost, failure handling, evaluation, and someone who can maintain it next year. Many pilots never reach production for exactly that reason.",
+        "sections": [
+          {
+            "title": "What I look at",
+            "items": [
+              "Is the AI part a product or a demo?",
+              "What does each call cost, and what happens when usage grows?",
+              "What happens when the model is wrong, slow or down?",
+              "How do you know it's still good next month?"
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "label": "Proof",
+            "body": "At Brooklyn Vendor Assurance I brought generative AI (AWS Bedrock) into production for vendor risk assessments, in a platform used by regulated companies such as banks."
+          },
+          {
+            "label": "Stack",
+            "body": "AWS Bedrock, OpenAI, Anthropic and LangChain, on TypeScript and Node.js."
+          },
+          {
+            "label": "How to start",
+            "body": "A Reality Check for an idea (from USD 1,500) if you haven't built it yet, or for a running system (from USD 2,500) if the pilot exists. Embedded work if you need it shipped."
+          }
+        ],
+        "faq": [
+          {
+            "question": "What happens after the fit call?",
+            "answer": "Within 24 hours you get a short written summary of what we discussed. If a Reality Check makes sense, it comes with a fixed price and dates. If it doesn't, I'll say so, and you keep the recommendations."
+          }
+        ],
+        "cta": "Book the free 30-min fit call"
+      }
+    }
+  },
   "process": {
     "kicker": "The process",
     "title": "Receipts First",

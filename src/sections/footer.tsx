@@ -5,6 +5,7 @@ import { Icons } from '@/components/icons.tsx';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import { SERVICES } from '@/data/services';
 import {
   Tooltip,
   TooltipContent,
@@ -59,6 +60,22 @@ export function Footer() {
             >
               {t('footer.privacy')}
             </Link>
+          </nav>
+          {/* Every service page, on every page: crawlers find them, and so
+              does anyone who scrolled past the offer that fits. */}
+          <nav
+            aria-label={t('services.navLabel')}
+            className="flex flex-wrap gap-x-4 gap-y-1"
+          >
+            {SERVICES.map(({ slug, key }) => (
+              <Link
+                key={slug}
+                to={`/services/${slug}`}
+                className="text-white/70 underline-offset-4 hover:text-white hover:underline"
+              >
+                {t(`services.items.${key}.name`)}
+              </Link>
+            ))}
           </nav>
         </div>
         <Dock className="border-white/10 bg-white/5">

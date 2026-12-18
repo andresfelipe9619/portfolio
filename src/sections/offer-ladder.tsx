@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { Check, X } from 'lucide-react';
 import { BOOKING_LINK_PROPS, OFFERS } from '@/data/consulting';
+import { OFFER_SERVICE } from '@/data/services';
 import { SectionHeading } from '@/components/section-heading';
 import { logEvent, logKeyEvent } from '@/lib/ga';
 import { cn } from '@/lib/utils';
@@ -35,6 +37,7 @@ export function OfferLadder() {
           const gets = t(`offers.items.${id}.gets`, {
             returnObjects: true,
           }) as string[] | string;
+          const servicePage = OFFER_SERVICE[id];
           return (
             <li
               key={id}
@@ -90,6 +93,15 @@ export function OfferLadder() {
                     </li>
                   ))}
                 </ul>
+              )}
+              {servicePage && (
+                <Link
+                  to={`/services/${servicePage}`}
+                  className="mb-4 text-sm text-blue-200 underline-offset-4 hover:text-white hover:underline"
+                  onClick={() => logEvent('Offers', 'Details Click', id)}
+                >
+                  {t('services.readMore')} →
+                </Link>
               )}
               {/* Every offer starts with the fit call, so every card books it. */}
               <a

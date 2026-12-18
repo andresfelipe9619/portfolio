@@ -403,6 +403,193 @@
       ]
     }
   },
+  "services": {
+    "navLabel": "Leistungen",
+    "related": "Wobei ich sonst helfen kann",
+    "allOffers": "Alle Angebote und Preise",
+    "faqTitle": "Fragen",
+    "ctaTitle": "Starten Sie mit einem kostenlosen 30-Minuten-Gespräch",
+    "ctaBody": "Ihre Lage, in klaren Worten zusammengefasst, und 3 ehrliche Empfehlungen, auch wenn wir nie zusammenarbeiten.",
+    "readMore": "Was enthalten ist",
+    "items": {
+      "codeAudit": {
+        "name": "Code- und Architektur-Audit",
+        "seoTitle": "Code- und Architektur-Audit für Startups",
+        "seoDescription": "Festpreis-Audit von Code, Architektur, Cloud-Rechnung und Sicherheit für Produkte, die schnell von einer Agentur oder KI gebaut wurden. Ab 1.500 USD.",
+        "kicker": "The Reality Check",
+        "title": "Können Sie dem Code trauen, für den Sie bezahlt haben?",
+        "intro": "Ihr Produkt wurde schnell gebaut, von einer Agentur, einem Freelancer oder einer KI. Es läuft, meistens, aber niemand will es anfassen, der Entwickler, der es kannte, ist weg, oder ein Investor oder ein großer Kunde schaut bald genau hin. The Reality Check zeigt Ihnen, was Sie wirklich haben, bevor Sie mehr hineinstecken.",
+        "sections": [
+          {
+            "title": "Für wen",
+            "items": [
+              "Gründer, deren Agentur oder Freelancer weitergezogen ist",
+              "Teams vor der technischen Due Diligence eines Investors",
+              "Alle, die gleich echtes Geld für eine Entwicklung, einen Dienstleister oder eine KI-Funktion ausgeben und vorher jemanden ohne Interesse am Verkauf draufschauen lassen wollen"
+            ]
+          },
+          {
+            "title": "Was Sie bekommen",
+            "items": [
+              "Code, Architektur, Cloud-Rechnung, Sicherheit und Delivery geprüft",
+              "Ein schriftlicher Bericht mit priorisiertem Plan und Preisen",
+              "Eine „Finger weg“-Liste. Oft die wertvollste Seite",
+              "Eine 60-minütige Besprechung mit Ihnen und Ihrem Team",
+              "Wird angerechnet, wenn innerhalb von 30 Tagen ein Einsatz im Team folgt"
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "label": "Preis und Dauer",
+            "body": "Eine Idee ab 1.500 USD, ein laufendes System ab 2.500 USD. 1–2 Wochen."
+          },
+          {
+            "label": "So läuft es",
+            "body": "Receipts First. Ich lese Rechnungen, Logs, Traffic und Repository, bevor ich etwas empfehle. Dann entscheiden wir gemeinsam und schriftlich, was bleibt, was wegfällt, was gebaut wird und was nicht."
+          },
+          {
+            "label": "Der Beleg",
+            "body": "Von 2019 bis 2025 habe ich die Entwicklung bei Brooklyn Vendor Assurance geleitet, einem Regtech-SaaS für regulierte Unternehmen wie Banken. Als Investoren die technische Due Diligence durchführten, senkten wir die Infrastrukturkosten um rund 30 % und schlossen rund 80 % der Sicherheitslücken. Ich weiß also, was die andere Seite fragen wird."
+          }
+        ],
+        "faq": [
+          {
+            "question": "Warum für ein Audit zahlen, statt direkt loszulegen?",
+            "answer": "Weil die teuerste Codezeile die ist, die das falsche Problem löst. Der Reality Check kostet weniger als ein Monat mit dem Fehler, den er meist verhindert, und wird angerechnet, wenn wir innerhalb von 30 Tagen weiterarbeiten."
+          },
+          {
+            "question": "Und die Vertraulichkeit?",
+            "answer": "Standardmäßig mit NDA. Nichts über Ihr Projekt erscheint auf dieser Seite oder sonst irgendwo ohne Ihre schriftliche Zustimmung."
+          }
+        ],
+        "cta": "Kostenloses 30-Min-Gespräch buchen"
+      },
+      "cloudCost": {
+        "name": "AWS-Kostenprüfung",
+        "seoTitle": "AWS-Kostenprüfung: warum die Rechnung weiter steigt",
+        "seoDescription": "Ich lese Ihre AWS-Rechnungen und Logs, passe Größen an, entferne Ungenutztes und hinterlasse einen Plan für Ihr Team. Festpreis, ab 2.500 USD.",
+        "kicker": "Cloud-Kosten",
+        "title": "Warum ist Ihre AWS-Rechnung so hoch?",
+        "intro": "Das Erste, was ich öffne, ist die Rechnung, nicht der Code. Rechnungen und Logs zeigen, wie ein System wirklich genutzt wird; das Repository zeigt, wie es sich jemand vorgestellt hat. Die meisten Produkte brauchen weniger Infrastruktur, nicht mehr.",
+        "sections": [
+          {
+            "title": "Wohin das Geld meistens geht",
+            "items": [
+              "Server, die rund um die Uhr laufen, für eine App, die ein paar Mal am Tag genutzt wird",
+              "Tägliche Backups, die ewig aufbewahrt werden",
+              "Load Balancer und Instanzen, an deren Anlegen sich niemand erinnert",
+              "Kapazität „für alle Fälle“, jeden Monat bezahlt"
+            ]
+          },
+          {
+            "title": "Was Kunden erreicht haben",
+            "items": [
+              "Klazia (Kolumbien): eine festgefahrene Strapi- und Datenbankmigration abgeschlossen, den Server passend dimensioniert, Backups von täglich auf alle zwei Tage umgestellt (die letzten sieben bleiben) und ungenutzte Instanzen, Load Balancer und Speicher entfernt.",
+              "Factoring Abogados (Kolumbien): ein ereignisgesteuertes System auf AWS Lambda für rund 500 Gerichtsverfahren, das nur Geld kostet, während es jemand nutzt.",
+              "Brooklyn Vendor Assurance (Vereinigtes Königreich): rund 30 % weniger Infrastrukturkosten."
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "label": "So fangen wir an",
+            "body": "Ein Reality Check für ein laufendes System, ab 2.500 USD, 1–2 Wochen. Danach ist Keep Watch (ab 800 USD im Monat) eine monatliche Kosten- und Architekturprüfung, damit die Rechnung nicht still und leise wieder steigt."
+          }
+        ],
+        "faq": [
+          {
+            "question": "Womit arbeiten Sie?",
+            "answer": "Vor allem TypeScript und Node.js auf AWS, React und Next.js im Frontend, PostgreSQL darunter und LLMs (Bedrock, OpenAI, Anthropic, LangChain), wo sie sich lohnen. Make, n8n oder Apps Script, wenn Code übertrieben wäre."
+          }
+        ],
+        "cta": "Kostenloses 30-Min-Gespräch buchen"
+      },
+      "forwardDeployed": {
+        "name": "Forward Deployed Engineer",
+        "seoTitle": "Senior-Entwickler in Teilzeit, direkt in Ihrem Team",
+        "seoDescription": "Im Einsatz für den schwierigen Teil: Teilzeit, etwa 10–15 Stunden pro Woche, wöchentliche Demos und Übergabe. Ab 4.000 USD im Monat.",
+        "kicker": "Embedded",
+        "title": "Senior-Erfahrung für den schwierigen Teil, ohne monatelange Suche",
+        "intro": "Sie wissen, was gebaut werden soll. Ihrem Team fehlen die Senior-Erfahrung oder die Stunden für den schwierigen Teil, und eine Senior-Stelle zu besetzen dauert Monate.",
+        "sections": [
+          {
+            "title": "Was Sie bekommen",
+            "items": [
+              "Ich steige in Ihr Team ein und übernehme den schwierigen Teil",
+              "Wöchentliche Demos statt wöchentlicher Statusberichte",
+              "Übergabedokumentation, damit Sie nie von mir abhängig sind"
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "label": "Bedingungen",
+            "body": "Teilzeit, etwa 10–15 Stunden pro Woche, mindestens ein Monat, im Voraus gebucht. Ab 4.000 USD im Monat. Es gibt nur wenige Plätze."
+          },
+          {
+            "label": "Der Beleg",
+            "body": "Bei Kuno Digital, einer Beratung für digitale Transformation in Panama, habe ich für jedes Problem das passende Werkzeug gewählt, Bewährtes zu wiederverwendbaren Vorlagen gemacht und das Ops-Team begleitet, bis es die Abläufe ohne mich betrieb. Bei Brooklyn Vendor Assurance habe ich sechs Jahre lang die Entwicklung geleitet."
+          }
+        ],
+        "faq": [
+          {
+            "question": "Wir haben schon Entwickler. Wozu bräuchten wir Sie?",
+            "answer": "Gut so: Die wissen Dinge, die ich nicht weiß. Ich mache schwierige Entscheidungen leichter und den schwierigen Teil lieferbar, dann ziehe ich mich zurück. Die meisten Einsätze enden damit, dass Ihr Team alles selbst verantwortet."
+          },
+          {
+            "question": "Arbeiten Sie allein?",
+            "answer": "Ich leite jeden Einsatz und bin Ihr Ansprechpartner. Wenn mehr Hände nötig sind, kommen vertrauenswürdige Spezialisten dazu, und ich verantworte ihre Arbeit."
+          },
+          {
+            "question": "Sind Sie in Vollzeit verfügbar?",
+            "answer": "Nein, und das ist Absicht. Einsätze im Team sind Teilzeit (~10–15 Std./Woche) und werden mit Vorlauf gebucht. Audits haben feste Umfänge und Termine. Wenn Sie ab morgen jemanden 40 Stunden pro Woche brauchen, sage ich Ihnen das im Gespräch und empfehle eine bessere Option."
+          }
+        ],
+        "cta": "Nach Verfügbarkeit fragen"
+      },
+      "aiInProduction": {
+        "name": "KI in Produktion",
+        "seoTitle": "Ihren KI-Piloten in Produktion bringen",
+        "seoDescription": "Eine KI-Demo ist 10 % der Arbeit. Ich kümmere mich um die anderen 90 %: planbare Kosten, Fehlerbehandlung, Evaluierung und ein Team, das sie wartet.",
+        "kicker": "KI in Produktion",
+        "title": "Ihre KI-Demo funktioniert. Jetzt muss sie laufen.",
+        "intro": "Eine KI-Demo ist 10 % der Arbeit. Die anderen 90 % bestehen darin, sie langweilig zu machen: planbare Kosten, Fehlerbehandlung, Evaluierung und jemand, der sie nächstes Jahr noch warten kann. Viele Piloten erreichen genau deshalb nie die Produktion.",
+        "sections": [
+          {
+            "title": "Worauf ich schaue",
+            "items": [
+              "Ist der KI-Teil ein Produkt oder eine Demo?",
+              "Was kostet jeder Aufruf, und was passiert, wenn die Nutzung wächst?",
+              "Was passiert, wenn das Modell falsch liegt, langsam ist oder ausfällt?",
+              "Woran erkennen Sie, dass es nächsten Monat noch gut ist?"
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "label": "Der Beleg",
+            "body": "Bei Brooklyn Vendor Assurance habe ich generative KI (AWS Bedrock) für die Risikobewertung von Lieferanten in Produktion gebracht, auf einer Plattform für regulierte Unternehmen wie Banken."
+          },
+          {
+            "label": "Technologien",
+            "body": "AWS Bedrock, OpenAI, Anthropic und LangChain, auf TypeScript und Node.js."
+          },
+          {
+            "label": "So fangen wir an",
+            "body": "Ein Reality Check für eine Idee (ab 1.500 USD), wenn noch nichts gebaut ist, oder für ein laufendes System (ab 2.500 USD), wenn der Pilot existiert. Embedded-Arbeit, wenn er ausgeliefert werden muss."
+          }
+        ],
+        "faq": [
+          {
+            "question": "Was passiert nach dem Gespräch?",
+            "answer": "Innerhalb von 24 Stunden erhalten Sie eine kurze schriftliche Zusammenfassung. Wenn ein Reality Check sinnvoll ist, kommt er mit Festpreis und Terminen. Wenn nicht, sage ich es Ihnen, und Sie behalten die Empfehlungen."
+          }
+        ],
+        "cta": "Kostenloses 30-Min-Gespräch buchen"
+      }
+    }
+  },
   "process": {
     "kicker": "Der Prozess",
     "title": "Receipts First",

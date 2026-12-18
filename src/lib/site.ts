@@ -66,6 +66,15 @@ export function absoluteUrl(path: string): string {
 /** The two case studies with their own page. */
 export const CASE_STUDY_IDS = ['sentir-creativo', 'proaxdata'] as const;
 
+/** The service pages, one per problem: /services/<slug>. */
+export const SERVICE_SLUGS = [
+  'code-audit',
+  'cloud-cost',
+  'forward-deployed',
+  'ai-in-production',
+] as const;
+export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
+
 /**
  * Every page worth indexing, in every language. Leave out anything that
  * renders noindex (/blog, /test-error, the 404): a sitemap that submits a
@@ -78,6 +87,7 @@ export const INDEXABLE_PATHS: readonly string[] = [
   '/contact',
   '/checklist',
   '/privacy',
+  ...SERVICE_SLUGS.map((slug) => `/services/${slug}`),
   ...CASE_STUDY_IDS.map((id) => `/case-studies/${id}`),
 ];
 
