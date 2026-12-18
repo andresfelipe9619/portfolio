@@ -617,6 +617,7 @@
   },
   "caseStudies": {
     "proaxdata": {
+      "title": "Proaxdata - SIG",
       "service": "SIG",
       "kind": "SIG / Cartographie",
       "area": "Données / Analytique",
@@ -624,6 +625,7 @@
       "summary": "Architecte SIG principal pour Proax Data, j'ai construit une plateforme géospatiale pour l'immobilier, les mines, le logement et l'aménagement foncier : cartes configurables, modèles 3D, vues à 360° et fenêtres d'information riches, le tout géré depuis Google Sheets."
     },
     "sentir-creativo": {
+      "title": "Sentir Creativo - Application web et CMS",
       "service": "Application web et CMS",
       "kind": "CMS / Site web",
       "area": "Industrie créative",

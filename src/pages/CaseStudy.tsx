@@ -8,13 +8,16 @@ import { useTranslation } from 'react-i18next';
 import { Seo } from '@/components/seo';
 import { usePageLanguage } from '@/hooks/use-page-language';
 import { caseStudyJsonLd } from '@/lib/structured-data';
-import { TIMELINE_DATA, type TimelineItem } from '@/data/timeline';
+import { TIMELINE_DATA } from '@/data/timeline';
 
 /** The parts of a case study that read differently in each language. */
-type CaseStudyCopy = Pick<
-  TimelineItem,
-  'kind' | 'area' | 'country' | 'summary' | 'description'
-> & {
+type CaseStudyCopy = {
+  title?: string;
+  kind?: string;
+  area?: string;
+  country?: string;
+  summary?: string;
+  description?: string;
   service?: string;
   objectives?: string[];
   achievements?: string[];
@@ -52,7 +55,7 @@ export default function CaseStudy() {
   const solutionLabel = t('caseStudyPage.solution');
 
   // Lead with the service: "Web App & CMS for Sentir Creativo: case study".
-  const [client, ...service] = (project?.title ?? '').split(' - ');
+  const [client, ...service] = (original?.title ?? '').split(' - ');
   const seoTitle = project
     ? t('seo.caseStudy.title', {
         service: copy.service ?? (service.join(' - ') || project.kind),

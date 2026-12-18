@@ -617,6 +617,7 @@
   },
   "caseStudies": {
     "proaxdata": {
+      "title": "Proaxdata - GIS",
       "service": "GIS",
       "kind": "GIS / Kartografie",
       "area": "Daten / Analytik",
@@ -624,6 +625,7 @@
       "summary": "Als leitender GIS-Architekt für Proax Data habe ich eine Geodaten-Plattform für Immobilien, Bergbau, Wohnungsbau und Landentwicklung gebaut: konfigurierbare Karten, 3D-Modelle, 360°-Ansichten und ausführliche Pop-ups, gepflegt über Google Sheets."
     },
     "sentir-creativo": {
+      "title": "Sentir Creativo - Web-App und CMS",
       "service": "Web-App und CMS",
       "kind": "CMS / Website",
       "area": "Kreativwirtschaft",

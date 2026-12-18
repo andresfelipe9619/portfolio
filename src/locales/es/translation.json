@@ -620,13 +620,15 @@
   },
   "caseStudies": {
     "proaxdata": {
-      "service": "GIS",
+      "title": "Proaxdata - SIG",
+      "service": "SIG",
       "kind": "GIS / Mapas",
       "area": "Datos / Analítica",
       "country": "México",
       "summary": "Como arquitecto GIS líder para Proax Data, construí una plataforma geoespacial para bienes raíces, minería, vivienda y desarrollo de tierras: mapas configurables, modelos 3D, vistas 360° y ventanas emergentes completas, todo administrado desde Google Sheets."
     },
     "sentir-creativo": {
+      "title": "Sentir Creativo - App web y CMS",
       "service": "App web y CMS",
       "kind": "CMS / Sitio web",
       "area": "Industria creativa",
