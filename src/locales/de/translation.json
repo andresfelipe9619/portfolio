@@ -173,10 +173,11 @@
     "reportIt": "Sagen Sie es mir"
   },
   "consent": {
-    "title": "Darf ich Besuche zählen?",
-    "description": "Nur anonyme Analyse — keine Werbung, kein Datenverkauf, kein gruseliges Retargeting. Wenn Sie ablehnen, funktioniert die Seite genau gleich.",
+    "title": "Darf ich messen, wie die Seite genutzt wird?",
+    "description": "Besuche werden in jedem Fall ohne Cookies gezählt. Wenn Sie zustimmen, nutzen Google Analytics und Microsoft Clarity Cookies, um zu sehen, welche Seiten gelesen und wo geklickt wird. Keine Werbung, kein Datenverkauf, und die Seite funktioniert gleich, wenn Sie ablehnen.",
     "accept": "Klar, gerne",
-    "decline": "Nein danke"
+    "decline": "Nein danke",
+    "details": "Details"
   },
   "languageLoadError": {
     "title": "Diese Sprache ließ sich nicht laden 📡",
@@ -580,12 +581,12 @@
         "body": "Ich, Andrés Suárez, unabhängiger Software-Berater aus Cali, Kolumbien. Fragen zu deinen Daten gehen an {{email}}."
       },
       {
-        "title": "Besuchszählung und Analyse",
-        "body": "Vercel Analytics zählt Besuche von allen, ohne Cookies und ohne etwas, das dich identifiziert, damit ich sehe, welche Seiten gelesen werden. Google Analytics und Microsoft Clarity laden erst, nachdem du im Banner zustimmst; sie zeigen, wie gescrollt und geklickt wird. Sagst du Nein, laden diese beiden nie, und die Website funktioniert genauso."
+        "title": "Was gemessen wird, und wann",
+        "body": "Immer, für alle: Vercel Analytics zählt Besuche ohne Cookies und ohne etwas in deinem Browser zu speichern. Es erhält die Seite, die Website, von der du kommst, dein ungefähres Land und deine ungefähre Stadt sowie Gerätetyp, System und Browser. Deine IP-Adresse wird nicht gespeichert, und womit Besuche unterschieden werden, wird nach 24 Stunden verworfen. Nur wenn du zustimmst: Google Analytics erfasst die Seiten, die du ansiehst, und ob du das Kontaktformular sendest oder ein Gespräch buchst, und Microsoft Clarity erfasst, wie du scrollst und wo du klickst. Beide nutzen Cookies. Sagst du Nein oder antwortest nicht, laden diese beiden nie, und die Website funktioniert genauso."
       },
       {
         "title": "Fehlerberichte",
-        "body": "Wenn etwas kaputtgeht, bekommt Sentry einen Bericht, damit ich es reparieren kann: den Fehler, die Seite und deinen Browser, dazu anonyme Ladezeiten. Kein Name, keine E-Mail, keine Cookies. Hast du der Analyse zugestimmt, kann Sentry zusätzlich eine kurze Aufzeichnung des Besuchs speichern, mit verborgenem Text und verborgenen Bildern."
+        "body": "Wenn etwas kaputtgeht, bekommt Sentry einen Bericht, damit ich es reparieren kann: den Fehler, die Seite und deinen Browser, dazu anonyme Ladezeiten. Kein Name, keine E-Mail, keine Cookies. Nur wenn du der Messung zugestimmt hast, kann Sentry zusätzlich eine kurze Aufzeichnung des Besuchs speichern, mit verborgenem Text und verborgenen Bildern."
       },
       {
         "title": "Kontaktformular und Termine",
@@ -597,9 +598,19 @@
       },
       {
         "title": "Deine Wahl",
-        "body": "Meinung geändert? Lösche die Daten dieser Website in deinem Browser, dann fragt das Banner erneut. Um etwas einzusehen oder zu löschen, das du mir geschickt hast, schreib an {{email}}, und ich kümmere mich darum."
+        "body": "Du kannst deine Zustimmung jederzeit mit den Schaltflächen unten geben oder zurückziehen, und die Website funktioniert in beiden Fällen gleich. Um etwas einzusehen oder zu löschen, das du mir geschickt hast, schreib an {{email}}, und ich kümmere mich darum."
       }
-    ]
+    ],
+    "choice": {
+      "title": "Deine Wahl zur Messung",
+      "granted": "Im Moment hast du Google Analytics, Microsoft Clarity und der Sentry-Aufzeichnung zugestimmt.",
+      "denied": "Im Moment hast du abgelehnt, also laden Google Analytics, Microsoft Clarity und die Sentry-Aufzeichnung nicht.",
+      "unset": "Du hast noch nicht geantwortet, also lädt keines der drei.",
+      "accept": "Zustimmen",
+      "decline": "Ablehnen",
+      "withdraw": "Zustimmung zurückziehen",
+      "note": "Wenn du deine Zustimmung zurückziehst, lädt die Seite neu und die Cookies, die Google Analytics und Clarity auf dieser Website gesetzt haben, werden gelöscht."
+    }
   },
   "caseStudyPage": {
     "back": "Zurück",

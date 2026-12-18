@@ -173,10 +173,11 @@
     "reportIt": "Dites-le moi"
   },
   "consent": {
-    "title": "Puis-je compter les visites ?",
-    "description": "Analytique anonyme uniquement — pas de pub, pas de revente, pas de reciblage inquiétant. Si vous refusez, le site fonctionne exactement pareil.",
+    "title": "Puis-je mesurer l'utilisation du site ?",
+    "description": "Les visites sont comptées sans cookies dans tous les cas. Si vous acceptez, Google Analytics et Microsoft Clarity utilisent des cookies pour voir quelles pages sont lues et où l'on clique. Pas de pub, pas de revente, et le site fonctionne pareil si vous refusez.",
     "accept": "Bien sûr",
-    "decline": "Non merci"
+    "decline": "Non merci",
+    "details": "Détails"
   },
   "languageLoadError": {
     "title": "Impossible de charger cette langue 📡",
@@ -580,12 +581,12 @@
         "body": "Moi, Andrés Suárez, consultant logiciel indépendant basé à Cali, en Colombie. Toute question sur vos données : {{email}}."
       },
       {
-        "title": "Comptage des visites et mesure d'audience",
-        "body": "Vercel Analytics compte les visites de tout le monde, sans cookies et sans rien qui vous identifie, pour voir quelles pages sont lues. Google Analytics et Microsoft Clarity ne se chargent qu'après votre accord dans le bandeau ; ils montrent comment on fait défiler et clique sur les pages. Si vous refusez, ces deux-là ne se chargent jamais et le site fonctionne exactement pareil."
+        "title": "Ce qui est mesuré, et quand",
+        "body": "Toujours, pour tout le monde : Vercel Analytics compte les visites sans cookies et sans rien enregistrer dans votre navigateur. Il reçoit la page, le site qui vous a envoyé, votre pays et votre ville approximatifs, et le type d'appareil, le système et le navigateur. Il ne garde pas votre adresse IP, et ce qui lui sert à distinguer les visites est effacé au bout de 24 heures. Seulement si vous acceptez : Google Analytics enregistre les pages consultées et si vous envoyez le formulaire de contact ou réservez un appel, et Microsoft Clarity enregistre comment vous faites défiler et où vous cliquez. Tous deux utilisent des cookies. Si vous refusez, ou ne répondez pas, ces deux-là ne se chargent jamais et le site fonctionne exactement pareil."
       },
       {
         "title": "Rapports d'erreurs",
-        "body": "Quand quelque chose casse, Sentry reçoit un rapport pour que je puisse corriger : l'erreur, la page et votre navigateur, plus des mesures de vitesse anonymes. Ni nom, ni e-mail, ni cookies. Si vous avez accepté la mesure d'audience, Sentry peut aussi garder une courte rediffusion de la visite, textes et images masqués."
+        "body": "Quand quelque chose casse, Sentry reçoit un rapport pour que je puisse corriger : l'erreur, la page et votre navigateur, plus des mesures de vitesse anonymes. Ni nom, ni e-mail, ni cookies. Seulement si vous avez accepté la mesure, Sentry peut aussi garder une courte rediffusion de la visite, textes et images masqués."
       },
       {
         "title": "Le formulaire et les rendez-vous",
@@ -597,9 +598,19 @@
       },
       {
         "title": "Vos choix",
-        "body": "Vous avez changé d'avis ? Effacez les données de ce site dans votre navigateur et le bandeau vous redemandera. Pour consulter ou supprimer ce que vous m'avez envoyé, écrivez à {{email}} et je m'en occupe."
+        "body": "Vous pouvez donner ou retirer votre accord à tout moment avec les boutons ci-dessous, et le site fonctionne pareil dans les deux cas. Pour consulter ou supprimer ce que vous m'avez envoyé, écrivez à {{email}} et je m'en occupe."
       }
-    ]
+    ],
+    "choice": {
+      "title": "Votre choix sur la mesure",
+      "granted": "Pour l'instant, vous acceptez Google Analytics, Microsoft Clarity et la rediffusion de Sentry.",
+      "denied": "Pour l'instant, vous avez refusé : Google Analytics, Microsoft Clarity et la rediffusion de Sentry ne se chargent pas.",
+      "unset": "Vous n'avez pas encore répondu, donc aucun des trois ne se charge.",
+      "accept": "Accepter",
+      "decline": "Refuser",
+      "withdraw": "Retirer mon accord",
+      "note": "Retirer votre accord recharge la page et supprime les cookies que Google Analytics et Clarity ont déposés sur ce site."
+    }
   },
   "caseStudyPage": {
     "back": "Retour",

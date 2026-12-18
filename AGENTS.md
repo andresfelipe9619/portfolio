@@ -121,7 +121,10 @@ You are here to help, not to replace. Here’s how you can be a good collaborato
   - Send analytics events through `logEvent` or `logKeyEvent` in
     `src/lib/ga.ts`, never `ReactGA` directly: that's where the consent gate
     lives.
-  - Declining must never degrade the experience.
+  - Declining must never degrade the experience, and taking a yes back is as
+    easy as giving it: the privacy page has the buttons, and
+    `withdrawConsent()` deletes the GA and Clarity cookies and reloads so
+    nothing already loaded keeps measuring.
   - Source maps are uploaded to Sentry and then deleted, never served.
 
 - **Error-reporting rules** (learned the hard way: months of errors, zero

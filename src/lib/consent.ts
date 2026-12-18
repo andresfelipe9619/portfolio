@@ -46,6 +46,43 @@ export function setConsent(state: Exclude<ConsentState, 'unset'>) {
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: state }));
 }
 
+/**
+ * First-party cookies that Google Analytics and Microsoft Clarity set once a
+ * visitor says yes. Withdrawing consent removes them, so a "no" leaves nothing
+ * of theirs behind on this site.
+ */
+const MEASUREMENT_COOKIE = /^(_ga|_gid|_gat|_clck|_clsk)/;
+
+export function forgetMeasurementCookies() {
+  if (typeof document === 'undefined') return;
+  const host = window.location.hostname;
+  // GA writes on the registrable domain (".example.com"), Clarity on the host.
+  const domains = ['', host, `.${host.replace(/^www\./, '')}`];
+  for (const pair of document.cookie.split(';')) {
+    const name = pair.split('=')[0].trim();
+    if (!MEASUREMENT_COOKIE.test(name)) continue;
+    for (const domain of domains) {
+      const scope = domain ? `; domain=${domain}` : '';
+      document.cookie = `${name}=; Max-Age=0; path=/${scope}`;
+    }
+  }
+}
+
+/**
+ * Takes a yes back. Saying no must be as easy as saying yes, and it has to
+ * actually stop things: scripts that already loaded keep running until the
+ * page goes away, so a visitor who had agreed gets a fresh page with nothing
+ * measuring them.
+ */
+export function withdrawConsent(
+  reload: () => void = () => window.location.reload(),
+) {
+  const wasGranted = getConsent() === 'granted';
+  setConsent('denied');
+  forgetMeasurementCookies();
+  if (wasGranted) reload();
+}
+
 export function hasConsent(): boolean {
   return getConsent() === 'granted';
 }

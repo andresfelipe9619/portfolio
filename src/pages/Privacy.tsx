@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Footer } from '@/sections/footer';
 import { Seo } from '@/components/seo';
+import { ConsentChoice } from '@/components/consent-choice';
 import { DATA } from '@/data/resume.tsx';
 
 type Section = { title: string; body: string };
@@ -51,6 +52,8 @@ export default function Privacy() {
                 </section>
               ))}
           </div>
+
+          <ConsentChoice />
         </article>
         <Footer />
       </main>
