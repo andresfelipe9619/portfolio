@@ -12,6 +12,12 @@ Site: https://www.andressuarez.dev (also in Spanish at https://www.andressuarez.
 - Embedded (Forward Deployed): part-time, from USD 4,000/month, minimum one month.
 - Keep Watch: monthly advisory retainer for past clients, from USD 800/month.
 
+## Services (one page each, also in Spanish, French and German)
+- https://www.andressuarez.dev/services/code-audit : Code & architecture audit. Fixed-price audit of code, architecture, cloud bill and security for products built fast by an agency, a freelancer or an AI. 1–2 weeks, from USD 1,500.
+- https://www.andressuarez.dev/services/cloud-cost : AWS cost review. Reads the AWS bills and logs first, then right-sizes, removes what nobody uses and leaves a plan the team can keep. Fixed price, from USD 2,500.
+- https://www.andressuarez.dev/services/forward-deployed : Forward Deployed Engineer. Part-time on the hard part, about 10–15 hours a week, weekly demos and handover docs. From USD 4,000 a month, one-month minimum.
+- https://www.andressuarez.dev/services/ai-in-production : AI in production. Takes an AI demo to production: predictable cost, failure handling, evaluation, and a team that can maintain it. From USD 1,500.
+
 Stack: TypeScript, Node.js, AWS, React/Next.js, PostgreSQL, LLMs (AWS Bedrock, OpenAI, Anthropic, LangChain), Make/n8n.
 
 ## Pages

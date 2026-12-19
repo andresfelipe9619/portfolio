@@ -24,6 +24,8 @@ test.describe('routes', () => {
     { path: '/contact', titleContains: 'fit call' },
     { path: '/checklist', titleContains: 'audit checklist' },
     { path: '/privacy', titleContains: 'Privacy' },
+    { path: '/services/code-audit', titleContains: 'architecture audit' },
+    { path: '/services/cloud-cost', titleContains: 'AWS cost review' },
     { path: '/blog', titleContains: 'Blog' },
   ];
 
@@ -312,6 +314,7 @@ test.describe('accessibility basics', () => {
       '/contact',
       '/checklist',
       '/privacy',
+      '/services/forward-deployed',
       '/blog',
       '/nope',
     ]) {

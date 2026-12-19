@@ -14,7 +14,7 @@ import { useEffect, useState, useMemo, Suspense, lazy } from 'react';
 import BlurFade from '@/components/magicui/blur-fade.tsx';
 import { RainbowButton } from '@/components/magicui/rainbow-button.tsx';
 import { logEvent, logKeyEvent } from '@/lib/ga';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { TESTIMONIALS, TIMELINE_DATA, type Testimonial } from '@/data/timeline';
 import { flattenTimeline, type FlattenedItem } from '@/lib/timeline';
 import { Marquee } from '@/components/magicui/marquee';
@@ -228,6 +228,16 @@ export default function Home() {
   const language = usePageLanguage();
 
   const decor = useDecorativeEffects();
+
+  // A link from another page, like "/#offers", changes the route without the
+  // browser's own jump to the anchor, so the page does it once it's there.
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+    const timer = setTimeout(() => scrollToSection(id));
+    return () => clearTimeout(timer);
+  }, [hash]);
 
   const [showVirusScan, setShowVirusScan] = useState(false);
   const [showProjectDialog, setShowProjectDialog] = useState(false);

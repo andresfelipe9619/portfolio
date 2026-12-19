@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import {
   INDEXABLE_PATHS,
   NOINDEX_PATHS,
+  SERVICE_SLUGS,
   SITE_URL,
   basenameFor,
   languageFromPath,
@@ -58,6 +59,12 @@ describe('the route list', () => {
         '/case-studies/proaxdata',
       ]),
     );
+  });
+
+  it('lists every service page', () => {
+    for (const slug of SERVICE_SLUGS) {
+      expect(INDEXABLE_PATHS).toContain(`/services/${slug}`);
+    }
   });
 });
 
