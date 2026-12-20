@@ -2,9 +2,10 @@ import { render, screen, within } from '@/test/utils';
 import { vi } from 'vitest';
 import ColombiaPage from '../Colombia';
 import { BOOKING_URL } from '@/data/consulting';
-import { COLOMBIA_COPY, COLOMBIA_SEO, priceLabel } from '@/data/colombia';
+import { formatAmount } from '@/data/colombia';
 import { SERVICES } from '@/data/services';
 import { usePageLanguage } from '@/hooks/use-page-language';
+import es from '@/locales/es/translation.json';
 
 vi.mock('@/lib/ga', () => ({ logEvent: vi.fn(), logKeyEvent: vi.fn() }));
 vi.mock('@/hooks/use-page-language', () => ({
@@ -22,15 +23,15 @@ describe('Colombia page', () => {
 
     const headings = screen.getAllByRole('heading', { level: 1 });
     expect(headings).toHaveLength(1);
-    expect(headings[0]).toHaveTextContent(COLOMBIA_COPY.title);
-    const cta = screen.getByRole('link', { name: COLOMBIA_COPY.cta });
+    expect(headings[0]).toHaveTextContent('colombiaPage.title');
+    const cta = screen.getByRole('link', { name: 'colombiaPage.cta' });
     expect(cta).toHaveAttribute('href', BOOKING_URL);
   });
 
   it('links every service page with its price', () => {
     render(<ColombiaPage />);
     const heading = screen.getByRole('heading', {
-      name: 'En qué te puedo ayudar',
+      name: 'colombiaPage.servicesTitle',
     });
     const list = within(heading.parentElement as HTMLElement);
 
@@ -38,7 +39,7 @@ describe('Colombia page', () => {
       const name = `services.items.${service.key}.name`;
       const link = list.getByRole('link', { name });
       expect(link).toHaveAttribute('href', `/services/${service.slug}`);
-      expect(link.closest('li')).toHaveTextContent(priceLabel(service));
+      expect(link.closest('li')).toHaveTextContent(/colombiaPage\.priceFrom/);
     }
   });
 
@@ -49,16 +50,16 @@ describe('Colombia page', () => {
     expect(screen.getByText('404')).toBeInTheDocument();
   });
 
-  it('writes prices the way they read in Colombia', () => {
-    expect(priceLabel(SERVICES[0])).toBe('desde USD 1.500');
-    const embedded = SERVICES.find((s) => s.offer === 'embedded');
-    expect(embedded && priceLabel(embedded)).toBe('desde USD 4.000 al mes');
+  it('writes amounts the way they read in Colombia', () => {
+    expect(formatAmount(1500)).toBe('1.500');
+    expect(formatAmount(4000)).toBe('4.000');
+    expect(formatAmount(800)).toBe('800');
   });
 
   // Google cuts titles near 60 characters and descriptions near 160.
   it('keeps the title and description short enough to show whole', () => {
-    const title = `${COLOMBIA_SEO.title} | Andrés Suárez`;
+    const title = `${es.colombiaPage.seoTitle} | Andrés Suárez`;
     expect(title.length).toBeLessThanOrEqual(70);
-    expect(COLOMBIA_SEO.description.length).toBeLessThanOrEqual(160);
+    expect(es.colombiaPage.seoDescription.length).toBeLessThanOrEqual(160);
   });
 });

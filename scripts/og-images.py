@@ -87,9 +87,8 @@ def pages(language: str) -> list[tuple[str, str, str]]:
         out.append((f"case-studies-{case_id}", client, title))
     if language == "es":
         # The Colombia page exists in Spanish only.
-        copy = (ROOT / "src/data/colombia.ts").read_text()
-        title = re.search(r"COLOMBIA_COPY = \{\s*title: '([^']+)'", copy).group(1)
-        out.append(("consultor-software-colombia", "Cali, Colombia", title))
+        page = t["colombiaPage"]
+        out.append(("consultor-software-colombia", page["kicker"], page["title"]))
     return out
 
 

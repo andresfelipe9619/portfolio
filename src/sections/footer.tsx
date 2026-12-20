@@ -6,7 +6,6 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { SERVICES } from '@/data/services';
-import { COLOMBIA_COPY } from '@/data/colombia';
 import { usePageLanguage } from '@/hooks/use-page-language';
 import { COLOMBIA_PATH } from '@/lib/site';
 import {
@@ -86,7 +85,7 @@ export function Footer() {
                 to={COLOMBIA_PATH}
                 className="text-white/70 underline-offset-4 hover:text-white hover:underline"
               >
-                {COLOMBIA_COPY.footerLink}
+                {t('colombiaPage.footerLink')}
               </Link>
             )}
           </nav>

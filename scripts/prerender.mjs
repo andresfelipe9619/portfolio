@@ -88,7 +88,11 @@ const PAGE_SOURCES = {
   '/contact': ['src/pages/Contact.tsx'],
   '/checklist': ['src/pages/Checklist.tsx'],
   '/privacy': ['src/pages/Privacy.tsx'],
-  '/consultor-software-colombia': ['src/pages/Colombia.tsx'],
+  '/consultor-software-colombia': [
+    'src/pages/Colombia.tsx',
+    'src/data/colombia.ts',
+    'src/data/services.ts',
+  ],
 };
 const SERVICE_SOURCES = ['src/pages/Service.tsx', 'src/data/services.ts'];
 const CASE_STUDY_SOURCES = ['src/pages/CaseStudy.tsx', 'src/data/timeline.ts'];
