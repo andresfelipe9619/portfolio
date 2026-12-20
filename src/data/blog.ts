@@ -71,9 +71,16 @@ export function loadArticle(language: Language, slug: string) {
   let article = articles.get(file);
   if (!article) {
     const load = articleFiles[file];
-    article = load
+    const loading = load
       ? load().then((module) => module.default)
       : Promise.reject(new Error(`No article at ${file}`));
+    // Mark it the way React's use() reads a settled promise, so a text that
+    // has already arrived renders at once instead of suspending again.
+    loading.then(
+      (value) => Object.assign(loading, { status: 'fulfilled', value }),
+      () => {},
+    );
+    article = loading;
     articles.set(file, article);
   }
   return article;

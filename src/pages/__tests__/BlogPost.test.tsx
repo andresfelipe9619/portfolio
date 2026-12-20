@@ -31,13 +31,15 @@ describe('Blog post page', () => {
   it.each(POSTS.map((post) => [post.slug, post.service] as const))(
     'renders /blog/%s with its text, one h1 and the booking link',
     async (slug, service) => {
+      // Load the text first: the first dynamic import of a JSON file can
+      // take longer than findBy's one second on a busy CI runner.
+      const article = await loadArticle('en', slug);
       renderAt(`/blog/${slug}`);
 
       const h1 = await screen.findByRole('heading', { level: 1 });
       expect(h1).toHaveTextContent(`blog.posts.${slug}.title`);
       expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
 
-      const article = await loadArticle('en', slug);
       const [firstHeading] = article.body.flatMap((block) =>
         block.type === 'h2' ? [block.text] : [],
       );
