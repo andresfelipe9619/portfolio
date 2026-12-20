@@ -5,7 +5,8 @@ Draw the social card (og:image) of every indexable page, one per language.
     python3 scripts/og-images.py
 
 Writes public/og/<page>.<language>.jpg, 1200x630, e.g. public/og/oss.es.jpg
-and public/og/services-cloud-cost.de.jpg. The home page keeps the portrait
+and public/og/services-cloud-cost.de.jpg; the Colombia page gets a Spanish
+card only. The home page keeps the portrait
 card, /og-card.jpg. src/lib/site.ts (ogImagePath) points each page at its
 file, and a unit test fails if one is missing.
 
@@ -84,6 +85,11 @@ def pages(language: str) -> list[tuple[str, str, str]]:
         service_name = copy.get("service") or (" - ".join(service) or original["kind"])
         title = seo["caseStudy"]["title"].replace("{{service}}", service_name).replace("{{client}}", client)
         out.append((f"case-studies-{case_id}", client, title))
+    if language == "es":
+        # The Colombia page exists in Spanish only.
+        copy = (ROOT / "src/data/colombia.ts").read_text()
+        title = re.search(r"COLOMBIA_COPY = \{\s*title: '([^']+)'", copy).group(1)
+        out.append(("consultor-software-colombia", "Cali, Colombia", title))
     return out
 
 

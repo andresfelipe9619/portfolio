@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
+  COLOMBIA_PATH,
   INDEXABLE_PATHS,
   LANGUAGES,
   NOINDEX_PATHS,
@@ -10,6 +11,7 @@ import {
   languageFromPath,
   localizedPath,
   ogImagePath,
+  pageLanguages,
   stripLanguage,
 } from '../site';
 
@@ -68,6 +70,12 @@ describe('the route list', () => {
       expect(INDEXABLE_PATHS).toContain(`/services/${slug}`);
     }
   });
+
+  it('keeps the Colombia page in Spanish only, and every other page in all four', () => {
+    expect(INDEXABLE_PATHS).toContain(COLOMBIA_PATH);
+    expect(pageLanguages(COLOMBIA_PATH)).toEqual(['es']);
+    expect(pageLanguages('/projects')).toEqual(LANGUAGES);
+  });
 });
 
 describe('social cards', () => {
@@ -84,7 +92,7 @@ describe('social cards', () => {
   // A card that points at a missing file shows no picture at all.
   it('has a file for every card (run scripts/og-images.py)', () => {
     const files = INDEXABLE_PATHS.flatMap((path) =>
-      LANGUAGES.map((language) => ogImagePath(path, language)),
+      pageLanguages(path).map((language) => ogImagePath(path, language)),
     );
     const missing = files.filter((file) => !existsSync(join(publicDir, file)));
     expect(missing).toEqual([]);

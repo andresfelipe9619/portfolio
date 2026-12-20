@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { render, waitFor } from '@/test/utils';
 import { Seo } from '../seo';
 import { SeoCollectorContext, type SeoCollector } from '@/lib/seo-collector';
+import { COLOMBIA_PATH } from '@/lib/site';
 
 const all = (selector: string, attribute: string) =>
   [...document.head.querySelectorAll(selector)].map((node) =>
@@ -50,6 +51,21 @@ describe('Seo', () => {
         'fr https://www.andressuarez.dev/fr/',
         'de https://www.andressuarez.dev/de/',
         'x-default https://www.andressuarez.dev/',
+      ]);
+    });
+  });
+
+  it('points a Spanish-only page at itself alone', async () => {
+    render(<Seo title="Colombia" path={COLOMBIA_PATH} />);
+
+    await waitFor(() => {
+      expect(
+        [...document.head.querySelectorAll('link[rel="alternate"]')].map(
+          (l) => `${l.getAttribute('hreflang')} ${l.getAttribute('href')}`,
+        ),
+      ).toEqual([
+        'es https://www.andressuarez.dev/es/consultor-software-colombia',
+        'x-default https://www.andressuarez.dev/es/consultor-software-colombia',
       ]);
     });
   });
