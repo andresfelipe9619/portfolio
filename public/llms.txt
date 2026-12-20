@@ -28,6 +28,11 @@ Stack: TypeScript, Node.js, AWS, React/Next.js, PostgreSQL, LLMs (AWS Bedrock, O
 - https://www.andressuarez.dev/contact : The free 30-minute fit call: calendar link, or a 5-question intake form.
 - https://www.andressuarez.dev/checklist : Free checklist, 10 things to check in any codebase, cloud bill or AI pilot.
 
+## Blog (articles in English, and in Spanish under /es/blog/)
+- https://www.andressuarez.dev/blog : All articles, practical notes for founders and small teams.
+- https://www.andressuarez.dev/blog/before-you-inherit-code : What to check before you inherit code built by an agency or an AI. Eight checks for the first week: deploying without the person who left, owning the accounts, secrets, restoring a backup, reading the cloud invoices, alerts, following the main feature end to end, and a "don't do" list.
+- https://www.andressuarez.dev/blog/cut-aws-bill-without-rewrite : How to cut a startup's AWS bill without rewriting anything. Group the bill by service, match capacity to real traffic, remove what nobody owns, set backup retention, check NAT and data transfer, commit to Savings Plans only after right-sizing, and set a budget alert.
+
 ## Case studies
 - https://www.andressuarez.dev/case-studies/sentir-creativo : Sentir Creativo (Chile), web app and Strapi CMS for selling artistic services. Result: launched with portfolios, sales and workshops managed from the CMS, and an initial active community of artists and buyers.
 - https://www.andressuarez.dev/case-studies/proaxdata : Proax Data (Mexico), GIS platform for real estate, mining, housing and land development: configurable maps, 3D models and 360° views managed from Google Sheets. Result: the client got the SaaS application it had been planning for over a year.

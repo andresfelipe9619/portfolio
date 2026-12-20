@@ -1,0 +1,100 @@
+{
+  "body": [
+    {
+      "type": "p",
+      "text": "You've just been handed a product. Maybe the agency finished its contract, maybe the freelancer took a full-time job, maybe half of it was written by an AI the night before a demo. It works, mostly. Now it's yours, and so is every decision buried in it."
+    },
+    {
+      "type": "p",
+      "text": "Before you add features, hire a team or promise an investor a date, spend one week finding out what you actually have. These are the eight things I check first, in the order I check them."
+    },
+    {
+      "type": "h2",
+      "text": "1. Can you deploy it without the person who left?"
+    },
+    {
+      "type": "p",
+      "text": "Ask someone on your side to ship a one-line change to production, start to finish. If they can't, nothing else on this list matters yet. Write down every step, every account and every password it took. That document is the first part of the product you truly own."
+    },
+    {
+      "type": "h2",
+      "text": "2. Are the accounts in your name?"
+    },
+    {
+      "type": "p",
+      "text": "The domain, the cloud account, the repository, the app store listings, the email sender, the analytics. Agencies often open them under their own name to move fast, and then everyone forgets. Move each one to an account your company controls, and make sure at least two people on your side can get in."
+    },
+    {
+      "type": "h2",
+      "text": "3. Where are the secrets?"
+    },
+    {
+      "type": "p",
+      "text": "Search the repository and the frontend bundle for API keys, database passwords and tokens. Check the shared docs and old chat threads too. Rotate anything you find, even if it looks old, then keep it in a secrets manager with access control. A key that has lived in a repository is a key someone else may already have."
+    },
+    {
+      "type": "h2",
+      "text": "4. Restore a backup"
+    },
+    {
+      "type": "p",
+      "text": "Not \"check that backups exist\". Restore one into a separate database and point a copy of the app at it. You'll learn whether the backups work, how long a restore takes and how much data you would lose. A backup nobody has restored is a hope with a monthly fee."
+    },
+    {
+      "type": "h2",
+      "text": "5. Read the last three cloud invoices"
+    },
+    {
+      "type": "p",
+      "text": "Sort the lines by cost and, for every line above 5% of the total, ask who uses it and when. Bills show how a system is really used; the code shows how someone imagined it. Servers sized for a launch that never came are common, and so are test environments that have been running, unloved, since the kickoff."
+    },
+    {
+      "type": "h2",
+      "text": "6. Find out what happens when it fails"
+    },
+    {
+      "type": "p",
+      "text": "Break something small on purpose, in a test environment, and see who hears about it. If the answer is nobody, add error reporting and one alert that reaches a person before you do anything else. The errors you don't hear about are the expensive ones."
+    },
+    {
+      "type": "h2",
+      "text": "7. Read it the way the next developer will"
+    },
+    {
+      "type": "p",
+      "text": "You don't need to review every file. Pick the feature that makes you money and follow one request from the button to the database and back. Count how many places you touch, check whether there are tests for it, and ask yourself whether you could explain it to someone afterwards. If the most important feature is hard to follow, the rest usually is too."
+    },
+    {
+      "type": "p",
+      "text": "Code written with an AI deserves one extra question: does anyone on your side understand why it works? It's often tidy on the surface and inconsistent underneath, with three ways of doing the same thing because each one was generated on a different day. That's fixable, but only once someone has noticed."
+    },
+    {
+      "type": "h2",
+      "text": "8. Write the \"don't do\" list"
+    },
+    {
+      "type": "p",
+      "text": "The usual reaction to inherited code is to rewrite it. Sometimes that's right. More often it's a year of work to arrive back where you started, with brand new bugs. Before planning what to build, write down what you won't do: the rewrite, the extra service, the trendy tool. That list is where most of the savings hide."
+    },
+    {
+      "type": "h2",
+      "text": "What you should have by Friday"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "A deploy anyone on your team can run, written down",
+        "Every account in your company's name, with two people who can get in",
+        "Secrets rotated and stored somewhere with access control",
+        "A backup you have actually restored",
+        "A short list of what costs money, and why",
+        "One alert that reaches a human",
+        "A list of what you won't do, yet"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "None of this needs a big team or a big budget. It needs a week, and the discipline to look before you build."
+    }
+  ]
+}

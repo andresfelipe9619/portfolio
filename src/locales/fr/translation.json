@@ -211,6 +211,10 @@
     "privacy": {
       "title": "Politique de confidentialité : ce que ce site collecte et pourquoi",
       "description": "Ce que collecte andressuarez.dev, pourquoi, et comment refuser : comptage des visites sans cookies, Google Analytics et Clarity seulement avec votre accord, rapports d'erreurs anonymes et un formulaire qui arrive directement dans ma boîte mail."
+    },
+    "blog": {
+      "title": "Blog : audit de code et coûts AWS",
+      "description": "Notes pratiques pour fondateurs et petites équipes : quoi vérifier dans un code hérité, et comment réduire une facture AWS sans rien réécrire."
     }
   },
   "marquee": {
@@ -848,6 +852,30 @@
         "SEO, campagnes sur les réseaux, newsletters et événements en ligne."
       ],
       "description": "Plateforme complète pour gérer portfolios, services, ventes et communication avec les clients."
+    }
+  },
+  "blog": {
+    "kicker": "/blog",
+    "title": "Notes d'audit",
+    "intro": "Ce que je vérifie, ce que je trouve souvent et ce que j'en ferais. Écrit pour les fondateurs et les petites équipes. Les articles sont en anglais et en espagnol pour l'instant.",
+    "inEnglish": "En anglais",
+    "minutes": "{{count}} min de lecture",
+    "back": "Tous les articles",
+    "related": "Service associé :",
+    "ctaTitle": "Vous voulez un regard extérieur sur le vôtre ?",
+    "ctaBody": "Commencez par un appel gratuit de 30 minutes : votre situation, reformulée en mots simples, et 3 recommandations honnêtes, même si nous ne travaillons jamais ensemble.",
+    "cta": "Réserver l'appel gratuit de 30 min",
+    "posts": {
+      "before-you-inherit-code": {
+        "title": "Ce qu'il faut vérifier avant d'hériter d'un code écrit par une agence ou une IA",
+        "seoTitle": "Hériter du code d'une agence ou IA : 8 vérifications",
+        "description": "L'agence est partie, ou une IA en a écrit la moitié, et ça marche à peu près. Huit choses à vérifier la première semaine, avant de dépenser un euro de plus."
+      },
+      "cut-aws-bill-without-rewrite": {
+        "title": "Réduire la facture AWS d'une startup sans rien réécrire",
+        "seoTitle": "Réduire sa facture AWS sans réécrire : 7 étapes",
+        "description": "La plupart des factures AWS grossissent pour des choses que personne n'a décidées : serveurs allumés la nuit, sauvegardes éternelles, ressources orphelines."
+      }
     }
   }
 }

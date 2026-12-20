@@ -1,0 +1,100 @@
+{
+  "body": [
+    {
+      "type": "p",
+      "text": "Te acaban de entregar un producto. Tal vez la agencia terminó su contrato, tal vez el freelancer consiguió un trabajo de tiempo completo, tal vez la mitad la escribió una IA la noche antes de una demo. Funciona, casi siempre. Ahora es tuyo, y también cada decisión que tiene enterrada."
+    },
+    {
+      "type": "p",
+      "text": "Antes de agregar funciones, contratar un equipo o prometerle una fecha a un inversionista, dedica una semana a entender qué tienes de verdad. Estas son las ocho cosas que reviso primero, en el orden en que las reviso."
+    },
+    {
+      "type": "h2",
+      "text": "1. ¿Puedes desplegar sin la persona que se fue?"
+    },
+    {
+      "type": "p",
+      "text": "Pídele a alguien de tu lado que suba a producción un cambio de una línea, de principio a fin. Si no puede, nada más de esta lista importa todavía. Anota cada paso, cada cuenta y cada contraseña que hizo falta. Ese documento es la primera parte del producto que de verdad es tuya."
+    },
+    {
+      "type": "h2",
+      "text": "2. ¿Las cuentas están a tu nombre?"
+    },
+    {
+      "type": "p",
+      "text": "El dominio, la cuenta de la nube, el repositorio, las fichas en las tiendas de apps, el servicio de correo, la analítica. Las agencias suelen abrirlas a su nombre para ir rápido, y después todos se olvidan. Pasa cada una a una cuenta que controle tu empresa, y asegúrate de que al menos dos personas de tu lado puedan entrar."
+    },
+    {
+      "type": "h2",
+      "text": "3. ¿Dónde están los secretos?"
+    },
+    {
+      "type": "p",
+      "text": "Busca en el repositorio y en el código del frontend llaves de API, contraseñas de base de datos y tokens. Revisa también los documentos compartidos y los chats viejos. Cambia todo lo que encuentres, aunque parezca viejo, y guárdalo en un gestor de secretos con control de acceso. Una llave que vivió en un repositorio es una llave que otra persona puede tener ya."
+    },
+    {
+      "type": "h2",
+      "text": "4. Restaura una copia de seguridad"
+    },
+    {
+      "type": "p",
+      "text": "No basta con \"revisar que existan\". Restaura una en una base de datos aparte y conecta una copia de la app a ella. Así sabrás si las copias sirven, cuánto tarda una restauración y cuántos datos perderías. Una copia que nadie ha restaurado es una esperanza con cobro mensual."
+    },
+    {
+      "type": "h2",
+      "text": "5. Lee las últimas tres facturas de la nube"
+    },
+    {
+      "type": "p",
+      "text": "Ordena las líneas por costo y, por cada línea que pase del 5% del total, pregunta quién la usa y cuándo. Las facturas muestran cómo se usa el sistema de verdad; el código muestra cómo alguien lo imaginó. Son comunes los servidores dimensionados para un lanzamiento que nunca llegó, y los ambientes de pruebas que siguen prendidos, sin que nadie los quiera, desde el día del arranque."
+    },
+    {
+      "type": "h2",
+      "text": "6. Averigua qué pasa cuando falla"
+    },
+    {
+      "type": "p",
+      "text": "Rompe algo pequeño a propósito, en un ambiente de pruebas, y mira quién se entera. Si nadie se entera, agrega reporte de errores y una alerta que le llegue a una persona antes de hacer cualquier otra cosa. Los errores de los que nadie se entera son los caros."
+    },
+    {
+      "type": "h2",
+      "text": "7. Léelo como lo leerá el próximo desarrollador"
+    },
+    {
+      "type": "p",
+      "text": "No necesitas revisar cada archivo. Escoge la función que te da plata y sigue una solicitud desde el botón hasta la base de datos y de vuelta. Cuenta por cuántos lugares pasa, revisa si tiene pruebas y pregúntate si podrías explicársela a alguien después. Si la función más importante es difícil de seguir, el resto casi siempre también."
+    },
+    {
+      "type": "p",
+      "text": "El código escrito con IA merece una pregunta más: ¿alguien de tu lado entiende por qué funciona? Suele verse ordenado por fuera e inconsistente por dentro, con tres formas de hacer lo mismo porque cada una se generó un día distinto. Tiene arreglo, pero solo cuando alguien lo nota."
+    },
+    {
+      "type": "h2",
+      "text": "8. Escribe la lista de lo que no vas a hacer"
+    },
+    {
+      "type": "p",
+      "text": "La reacción normal ante código heredado es reescribirlo. A veces es lo correcto. Más seguido es un año de trabajo para volver al mismo punto, con errores nuevos. Antes de planear qué construir, escribe lo que no vas a hacer: la reescritura, el servicio extra, la herramienta de moda. En esa lista se esconde casi todo el ahorro."
+    },
+    {
+      "type": "h2",
+      "text": "Lo que deberías tener el viernes"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Un despliegue que cualquiera de tu equipo puede hacer, por escrito",
+        "Todas las cuentas a nombre de tu empresa, con dos personas que pueden entrar",
+        "Los secretos cambiados y guardados con control de acceso",
+        "Una copia de seguridad que ya restauraste",
+        "Una lista corta de lo que cuesta plata, y por qué",
+        "Una alerta que le llega a una persona",
+        "Una lista de lo que no vas a hacer, por ahora"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Nada de esto necesita un equipo grande ni mucho presupuesto. Necesita una semana, y la disciplina de mirar antes de construir."
+    }
+  ]
+}

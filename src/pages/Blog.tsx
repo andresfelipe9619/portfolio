@@ -1,49 +1,97 @@
-import { AuroraText } from '@/components/magicui/aurora-text';
-import { ShimmerButton } from '@/components/magicui/shimmer-button';
-import { MoveLeft } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import BlurFade from '@/components/magicui/blur-fade';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { Badge } from '@/components/ui/badge';
 import { Seo } from '@/components/seo';
+import { Footer } from '@/sections/footer';
+import { usePageLanguage } from '@/hooks/use-page-language';
+import { allPosts, formatPublished, type Post } from '@/data/blog';
+import { blogJsonLd } from '@/lib/structured-data';
+import { BLOG_PATH, blogPostPath, localizedPath } from '@/lib/site';
 
+/**
+ * Every article, newest first. The articles are written in English and
+ * Spanish; on the French and German pages the list is translated and each
+ * link goes to the English text, marked as such.
+ */
 export default function Blog() {
-  const navigate = useNavigate();
+  const { t } = useTranslation();
+  const language = usePageLanguage();
+  const posts = allPosts();
 
   return (
     <>
-      <Seo title="Blog" path="/blog" noIndex />
-      <div className="min-h-[80vh] flex flex-col items-center justify-center px-6 py-24 text-center">
-        <BlurFade delay={0.1}>
-          <div className="inline-block rounded-full border border-yellow-500/20 bg-yellow-500/10 px-4 py-1.5 text-sm font-medium text-yellow-500 mb-6">
-            Coming Soon
-          </div>
-        </BlurFade>
-
-        <BlurFade delay={0.2}>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-6">
-            My <AuroraText>Thoughts & Writings</AuroraText>
+      <Seo
+        title={t('seo.blog.title')}
+        description={t('seo.blog.description')}
+        path={BLOG_PATH}
+        jsonLd={[blogJsonLd(t, language, posts)]}
+      />
+      <main className="relative flex min-h-[100dvh] flex-col bg-gray-950 text-white">
+        <div className="mx-auto w-full max-w-3xl px-6 py-20">
+          <Badge variant="secondary" className="mb-4 font-mono text-sm">
+            {t('blog.kicker')}
+          </Badge>
+          <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+            {t('blog.title')}
           </h1>
-        </BlurFade>
-
-        <BlurFade delay={0.3}>
-          <p className="max-w-2xl text-lg text-white/60 mb-10 leading-relaxed">
-            I'm currently setting up my technical blog. Soon, I'll be sharing
-            deep dives into Software Architecture, Node.js performance, Web
-            Scraping strategies, and Cloud Infrastructure. Stay tuned!
+          <p className="mt-6 text-pretty text-white/70 md:text-lg">
+            {t('blog.intro')}
           </p>
-        </BlurFade>
 
-        <BlurFade delay={0.4}>
-          <ShimmerButton
-            className="rounded-full px-6 py-3"
-            onClick={() => navigate('/')}
-          >
-            <span className="flex items-center gap-2">
-              <MoveLeft className="h-4 w-4" />
-              Back to Home
-            </span>
-          </ShimmerButton>
-        </BlurFade>
-      </div>
+          <ul className="mt-14 space-y-10">
+            {posts.map((post) => (
+              <li key={post.slug}>
+                <PostSummary post={post} />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Footer />
+      </main>
     </>
+  );
+}
+
+function PostSummary({ post }: { post: Post }) {
+  const { t } = useTranslation();
+  const language = usePageLanguage();
+  const written = post.languages.includes(language);
+  const title = t(`blog.posts.${post.slug}.title`);
+  const linkClass =
+    'underline-offset-4 decoration-blue-300/60 hover:underline focus-visible:underline';
+
+  return (
+    <article className="border-t border-white/10 pt-8">
+      <p className="flex flex-wrap items-center gap-3 text-sm text-white/50">
+        <time dateTime={post.published}>
+          {formatPublished(post.published, language)}
+        </time>
+        {!written && (
+          <span className="rounded-full border border-white/15 px-2 py-0.5 text-xs">
+            {t('blog.inEnglish')}
+          </span>
+        )}
+      </p>
+      <h2 className="mt-3 text-2xl font-semibold text-balance">
+        {written ? (
+          <Link to={blogPostPath(post.slug)} className={linkClass}>
+            {title}
+          </Link>
+        ) : (
+          // The text isn't in this language: leave the router (and its
+          // language prefix) and open the English page.
+          <a
+            href={localizedPath(blogPostPath(post.slug), 'en')}
+            hrefLang="en"
+            className={linkClass}
+          >
+            {title}
+          </a>
+        )}
+      </h2>
+      <p className="mt-3 leading-relaxed text-white/70">
+        {t(`blog.posts.${post.slug}.description`)}
+      </p>
+    </article>
   );
 }

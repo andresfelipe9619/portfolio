@@ -82,20 +82,44 @@ export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
  */
 export const COLOMBIA_PATH = '/consultor-software-colombia';
 
-/** Pages that exist in one language only. Every other page is in all four. */
-export const SINGLE_LANGUAGE_PATHS: Readonly<Record<string, Language>> = {
-  [COLOMBIA_PATH]: 'es',
+/**
+ * The blog: /blog lists the articles, /blog/<slug> is one of them. The
+ * articles are written in English and Spanish, the two languages Andrés reads
+ * them in before they go out; the list itself is in all four and sends French
+ * and German readers to the English text.
+ */
+export const BLOG_PATH = '/blog';
+export const BLOG_POSTS = [
+  { slug: 'before-you-inherit-code', languages: ['en', 'es'] },
+  { slug: 'cut-aws-bill-without-rewrite', languages: ['en', 'es'] },
+] as const satisfies ReadonlyArray<{
+  slug: string;
+  languages: readonly Language[];
+}>;
+export type BlogSlug = (typeof BLOG_POSTS)[number]['slug'];
+
+export function blogPostPath(slug: string): string {
+  return `${BLOG_PATH}/${slug}`;
+}
+
+/** Pages that exist in some languages only. Every other page is in all four. */
+export const LIMITED_LANGUAGE_PATHS: Readonly<
+  Record<string, readonly Language[]>
+> = {
+  [COLOMBIA_PATH]: ['es'],
+  ...Object.fromEntries(
+    BLOG_POSTS.map(({ slug, languages }) => [blogPostPath(slug), languages]),
+  ),
 };
 
 /** The languages a page exists in. */
 export function pageLanguages(path: string): readonly Language[] {
-  const only = SINGLE_LANGUAGE_PATHS[path];
-  return only ? [only] : LANGUAGES;
+  return LIMITED_LANGUAGE_PATHS[path] ?? LANGUAGES;
 }
 
 /**
  * Every page worth indexing, in every language it exists in (pageLanguages).
- * Leave out anything that renders noindex (/blog, /test-error, the 404): a
+ * Leave out anything that renders noindex (/test-error, the 404): a
  * sitemap that submits a noindex URL only earns a warning in Search Console.
  */
 export const INDEXABLE_PATHS: readonly string[] = [
@@ -108,6 +132,8 @@ export const INDEXABLE_PATHS: readonly string[] = [
   ...SERVICE_SLUGS.map((slug) => `/services/${slug}`),
   ...CASE_STUDY_IDS.map((id) => `/case-studies/${id}`),
   COLOMBIA_PATH,
+  BLOG_PATH,
+  ...BLOG_POSTS.map(({ slug }) => blogPostPath(slug)),
 ];
 
 /**
@@ -120,5 +146,9 @@ export function ogImagePath(path: string, language: Language): string {
   return `/og/${path.slice(1).replace(/\//g, '-')}.${language}.jpg`;
 }
 
-/** Pages that are prerendered but kept out of the index. */
-export const NOINDEX_PATHS: readonly string[] = ['/blog'];
+/**
+ * Pages that are prerendered but kept out of the index. Empty since the blog
+ * opened (it was a "coming soon" page until Dec 2026); /test-error and the
+ * 404 are rendered on their own.
+ */
+export const NOINDEX_PATHS: readonly string[] = [];

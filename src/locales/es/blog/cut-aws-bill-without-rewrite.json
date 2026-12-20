@@ -1,0 +1,84 @@
+{
+  "body": [
+    {
+      "type": "p",
+      "text": "Cuando un fundador me dice que su factura de AWS está muy alta, casi siempre ya le ofrecieron una reescritura: pasarse a serverless, pasarse a Kubernetes, pasarse a algo con un logo más bonito. A veces esa es la respuesta. La mayoría de las veces la plata se está yendo a algo mucho más aburrido, y puedes recuperarla en pocas semanas sin tocar la arquitectura."
+    },
+    {
+      "type": "p",
+      "text": "Empiezo por la factura, no por el código. Este es el orden en que voy."
+    },
+    {
+      "type": "h2",
+      "text": "1. Agrupa la factura por servicio"
+    },
+    {
+      "type": "p",
+      "text": "Abre Cost Explorer, mira los últimos tres meses y agrupa por servicio, y luego por tipo de uso. Dos o tres líneas suelen ser casi toda la factura. Esas son las únicas que valen tu tiempo este mes. Ahorrar el 40% de una línea que cuesta 12 dólares se siente bien, pero no es una estrategia."
+    },
+    {
+      "type": "h2",
+      "text": "2. Pon la capacidad al lado del tráfico real"
+    },
+    {
+      "type": "p",
+      "text": "Compara el tráfico por hora con el tamaño de los servidores. Si la app tiene movimiento unas pocas horas al día y los servidores corren toda la noche al tamaño de su minuto más ocupado, estás pagando las horas tranquilas. La solución puede ser una instancia más pequeña, un horario que apague el ambiente de pruebas de noche y los fines de semana, o autoescalado con un mínimo más bajo. Nada de eso requiere cambiar código."
+    },
+    {
+      "type": "h2",
+      "text": "3. Encuentra lo que no tiene dueño"
+    },
+    {
+      "type": "p",
+      "text": "Balanceadores de carga frente a nada, instancias que quedaron de una demo, discos sin conectar, snapshots viejos, IPs elásticas que no apuntan a ningún lado (y desde 2024 AWS también cobra cada dirección IPv4 pública). Etiqueta con un dueño lo que te quedas. Lo que siga sin dueño después de una semana recibe un snapshot y luego se borra."
+    },
+    {
+      "type": "h2",
+      "text": "4. Decide hasta dónde necesitas volver"
+    },
+    {
+      "type": "p",
+      "text": "Copias diarias guardadas para siempre es una configuración que nadie escogió de verdad. Decide hasta dónde necesitarías volver, y guarda eso. En Klazia, en Colombia, pasar las copias de la base de datos de diarias a cada dos días, guardando las últimas siete, fue parte de un ajuste que también quitó instancias, balanceadores y almacenamiento que nadie usaba."
+    },
+    {
+      "type": "h2",
+      "text": "5. Revisa las líneas de red"
+    },
+    {
+      "type": "p",
+      "text": "Los NAT gateways y la transferencia de datos son las líneas que nadie espera. Una subred privada que descarga imágenes de contenedores o habla con S3 a través de un NAT gateway paga cada gigabyte que pasa por ahí. Un gateway endpoint de S3 no cuesta nada y saca ese tráfico del NAT. El tráfico entre regiones y zonas de disponibilidad se acumula igual."
+    },
+    {
+      "type": "h2",
+      "text": "6. Comprométete solo después de ajustar"
+    },
+    {
+      "type": "p",
+      "text": "Los Savings Plans y las instancias reservadas pueden bajar bastante el costo de cómputo, pero solo cuando el tamaño ya es el correcto. Comprometerte primero deja el desperdicio amarrado por uno o tres años. Ajusta, espera un mes y luego comprométete con la base que de verdad usas."
+    },
+    {
+      "type": "h2",
+      "text": "7. Evita que vuelva a subir"
+    },
+    {
+      "type": "p",
+      "text": "Las facturas vuelven a subir porque nadie las mira. Configura un AWS Budget con una alerta que le llegue a una persona, revisa las líneas más grandes una vez al mes y haz que \"¿de quién es esto?\" sea una pregunta normal cada vez que aparece algo nuevo."
+    },
+    {
+      "type": "h2",
+      "text": "Cuando el problema sí es la arquitectura"
+    },
+    {
+      "type": "p",
+      "text": "A veces lo es. Un proceso que corre unas pocas veces al día en un servidor prendido todo el mes es buen candidato para algo que solo cueste mientras corre. Por eso construí en AWS Lambda el sistema que monitorea unos 500 procesos judiciales para Factoring Abogados: cuesta mientras alguien lo usa, no mientras todos duermen. Pero esa decisión llegó después de leer las facturas, no en lugar de leerlas."
+    },
+    {
+      "type": "p",
+      "text": "En Brooklyn Vendor Assurance, donde dirigí ingeniería, bajamos cerca de un 30% la factura de infraestructura mientras los inversionistas hacían su due diligence técnica. Todo empezó por la factura."
+    },
+    {
+      "type": "p",
+      "text": "Así que empieza por ahí. Es el documento más honesto que tiene tu empresa sobre cómo se usa de verdad su software."
+    }
+  ]
+}
