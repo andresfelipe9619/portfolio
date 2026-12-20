@@ -1,13 +1,15 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
   INDEXABLE_PATHS,
+  LANGUAGES,
   NOINDEX_PATHS,
   SERVICE_SLUGS,
   SITE_URL,
   basenameFor,
   languageFromPath,
   localizedPath,
+  ogImagePath,
   stripLanguage,
 } from '../site';
 
@@ -65,6 +67,27 @@ describe('the route list', () => {
     for (const slug of SERVICE_SLUGS) {
       expect(INDEXABLE_PATHS).toContain(`/services/${slug}`);
     }
+  });
+});
+
+describe('social cards', () => {
+  const publicDir = resolve(__dirname, '../../../public');
+
+  it('gives every indexable page but the home its own card per language', () => {
+    expect(ogImagePath('/services/cloud-cost', 'es')).toBe(
+      '/og/services-cloud-cost.es.jpg',
+    );
+    expect(ogImagePath('/', 'fr')).toBe('/og-card.jpg');
+    expect(ogImagePath('/blog', 'en')).toBe('/og-card.jpg');
+  });
+
+  // A card that points at a missing file shows no picture at all.
+  it('has a file for every card (run scripts/og-images.py)', () => {
+    const files = INDEXABLE_PATHS.flatMap((path) =>
+      LANGUAGES.map((language) => ogImagePath(path, language)),
+    );
+    const missing = files.filter((file) => !existsSync(join(publicDir, file)));
+    expect(missing).toEqual([]);
   });
 });
 

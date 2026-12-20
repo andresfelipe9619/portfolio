@@ -91,5 +91,15 @@ export const INDEXABLE_PATHS: readonly string[] = [
   ...CASE_STUDY_IDS.map((id) => `/case-studies/${id}`),
 ];
 
+/**
+ * The social card a page shares with. Every indexable page but the home has
+ * its own, drawn by scripts/og-images.py into public/og/ in each language;
+ * the home and everything else share the portrait card.
+ */
+export function ogImagePath(path: string, language: Language): string {
+  if (path === '/' || !INDEXABLE_PATHS.includes(path)) return '/og-card.jpg';
+  return `/og/${path.slice(1).replace(/\//g, '-')}.${language}.jpg`;
+}
+
 /** Pages that are prerendered but kept out of the index. */
 export const NOINDEX_PATHS: readonly string[] = ['/blog'];

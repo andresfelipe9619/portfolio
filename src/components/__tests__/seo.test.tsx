@@ -68,11 +68,21 @@ describe('Seo', () => {
       'Checklist | Andrés Suárez',
     ]);
     expect(all('meta[property="og:image"]', 'content')).toEqual([
-      'https://www.andressuarez.dev/og-card.jpg',
+      'https://www.andressuarez.dev/og/checklist.en.jpg',
     ]);
     expect(all('meta[name="twitter:image"]', 'content')).toEqual([
-      'https://www.andressuarez.dev/og-card.jpg',
+      'https://www.andressuarez.dev/og/checklist.en.jpg',
     ]);
+  });
+
+  it('keeps the portrait card for the home page', async () => {
+    render(<Seo title="Home" path="/" />);
+
+    await waitFor(() => {
+      expect(all('meta[property="og:image"]', 'content')).toEqual([
+        'https://www.andressuarez.dev/og-card.jpg',
+      ]);
+    });
   });
 
   // The bug this component exists to prevent: two canonicals on one page.

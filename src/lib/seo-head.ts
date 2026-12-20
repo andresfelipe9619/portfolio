@@ -3,6 +3,7 @@ import {
   OG_LOCALES,
   absoluteUrl,
   localizedPath,
+  ogImagePath,
   type Language,
 } from './site';
 
@@ -29,7 +30,6 @@ export interface HeadTag {
 }
 
 const SITE_NAME = 'Andrés Suárez';
-const OG_IMAGE = absoluteUrl('/og-card.jpg');
 
 export function fullTitle(title: string): string {
   return `${title} | ${SITE_NAME}`;
@@ -43,6 +43,7 @@ export function fullTitle(title: string): string {
 export function buildHeadTags(meta: PageMeta): HeadTag[] {
   const title = fullTitle(meta.title);
   const url = absoluteUrl(localizedPath(meta.path, meta.language));
+  const image = absoluteUrl(ogImagePath(meta.path, meta.language));
   const tags: HeadTag[] = [{ tag: 'title', attrs: {}, text: title }];
   const add = (tag: HeadTag['tag'], attrs: Record<string, string>) =>
     tags.push({ tag, attrs });
@@ -77,7 +78,7 @@ export function buildHeadTags(meta: PageMeta): HeadTag[] {
   }
   add('meta', { property: 'og:url', content: url });
   add('meta', { property: 'og:locale', content: OG_LOCALES[meta.language] });
-  add('meta', { property: 'og:image', content: OG_IMAGE });
+  add('meta', { property: 'og:image', content: image });
   add('meta', { property: 'og:image:width', content: '1200' });
   add('meta', { property: 'og:image:height', content: '630' });
   add('meta', { property: 'og:image:alt', content: title });
@@ -86,7 +87,7 @@ export function buildHeadTags(meta: PageMeta): HeadTag[] {
   if (meta.description) {
     add('meta', { name: 'twitter:description', content: meta.description });
   }
-  add('meta', { name: 'twitter:image', content: OG_IMAGE });
+  add('meta', { name: 'twitter:image', content: image });
 
   for (const block of meta.jsonLd ?? []) {
     tags.push({
