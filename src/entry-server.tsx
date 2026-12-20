@@ -23,6 +23,7 @@ export {
   SITE_URL,
   absoluteUrl,
   localizedPath,
+  pageLanguages,
 } from './lib/site';
 
 export interface RenderResult {

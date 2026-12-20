@@ -6,6 +6,8 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { SERVICES } from '@/data/services';
+import { usePageLanguage } from '@/hooks/use-page-language';
+import { COLOMBIA_PATH } from '@/lib/site';
 import {
   Tooltip,
   TooltipContent,
@@ -16,6 +18,7 @@ const SOURCE_URL = 'https://github.com/andresfelipe9619/portfolio';
 
 export function Footer() {
   const { t } = useTranslation();
+  const language = usePageLanguage();
   return (
     // A real <footer>: crawlers and site checkers look here for the contact
     // and legal links, and screen readers jump here as the page's end.
@@ -76,6 +79,15 @@ export function Footer() {
                 {t(`services.items.${key}.name`)}
               </Link>
             ))}
+            {/* The Colombia page exists in Spanish only. */}
+            {language === 'es' && (
+              <Link
+                to={COLOMBIA_PATH}
+                className="text-white/70 underline-offset-4 hover:text-white hover:underline"
+              >
+                {t('colombiaPage.footerLink')}
+              </Link>
+            )}
           </nav>
         </div>
         <Dock className="border-white/10 bg-white/5">

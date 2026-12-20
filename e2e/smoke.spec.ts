@@ -26,6 +26,10 @@ test.describe('routes', () => {
     { path: '/privacy', titleContains: 'Privacy' },
     { path: '/services/code-audit', titleContains: 'architecture audit' },
     { path: '/services/cloud-cost', titleContains: 'AWS cost review' },
+    {
+      path: '/es/consultor-software-colombia',
+      titleContains: 'Consultor de software en Colombia',
+    },
     { path: '/blog', titleContains: 'Blog' },
   ];
 
@@ -315,6 +319,7 @@ test.describe('accessibility basics', () => {
       '/checklist',
       '/privacy',
       '/services/forward-deployed',
+      '/es/consultor-software-colombia',
       '/blog',
       '/nope',
     ]) {
@@ -534,6 +539,9 @@ test.describe('prerendered pages', () => {
       'hreflang="de" href="https://www.andressuarez.dev/de/projects"',
     );
     expect(sitemap).not.toContain('/blog');
+    // The Colombia page is in Spanish only.
+    expect(sitemap).toContain('/es/consultor-software-colombia</loc>');
+    expect(sitemap).not.toContain('/fr/consultor-software-colombia');
 
     const robots = await (await request.get('/robots.txt')).text();
     expect(robots).toContain(

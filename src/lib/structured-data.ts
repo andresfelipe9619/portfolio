@@ -2,7 +2,14 @@ import type { TFunction } from 'i18next';
 import { OFFERS, type OfferId } from '@/data/consulting';
 import type { Service } from '@/data/services';
 import type { TimelineItem } from '@/data/timeline';
-import { SITE_URL, absoluteUrl, localizedPath, type Language } from './site';
+import {
+  COLOMBIA_PATH,
+  SITE_URL,
+  absoluteUrl,
+  localizedPath,
+  ogImagePath,
+  type Language,
+} from './site';
 
 /**
  * JSON-LD for search engines and AI assistants. Everything here is read from
@@ -182,6 +189,32 @@ export function serviceJsonLd(
 interface FaqItem {
   question: string;
   answer: string;
+}
+
+/**
+ * The Colombia page: the same practice, described for one market, with the
+ * country it serves so a search for a consultant in Colombia can match it.
+ */
+export function colombiaJsonLd(description: string) {
+  const url = absoluteUrl(localizedPath(COLOMBIA_PATH, 'es'));
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: 'Andrés Suárez, consultor de software en Colombia',
+    description,
+    url,
+    inLanguage: 'es',
+    image: absoluteUrl(ogImagePath(COLOMBIA_PATH, 'es')),
+    email: CONTACT_EMAIL,
+    founder: { '@id': PERSON_ID },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Cali',
+      addressCountry: 'CO',
+    },
+    areaServed: { '@type': 'Country', name: 'Colombia' },
+    availableLanguage: ['es', 'en'],
+  };
 }
 
 /** Only for pages that show these questions and answers. */

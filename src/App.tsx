@@ -13,6 +13,7 @@ import { useHackAttemptEasterEgg } from '@/hooks/use-easter-egg';
 import { useWebMCP } from '@/hooks/use-web-mcp';
 import { useDocumentLanguage } from '@/hooks/use-document-language';
 import { logPageView } from './lib/ga';
+import { COLOMBIA_PATH } from './lib/site';
 import ErrorBoundary from '@/components/error-boundary';
 import { ConsentBanner } from '@/components/consent-banner';
 
@@ -26,6 +27,7 @@ const CaseStudy = lazy(() => import('./pages/CaseStudy'));
 const Checklist = lazy(() => import('./pages/Checklist'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Service = lazy(() => import('./pages/Service'));
+const Colombia = lazy(() => import('./pages/Colombia'));
 // The file explorer and its GitHub-backed tree are code nobody needs until
 // they press Cmd+E or the header button.
 const DraggableExplorer = lazy(() =>
@@ -88,6 +90,7 @@ export default function App() {
                   <Route path="/privacy" element={<Privacy />} />
                   <Route path="/services/:slug" element={<Service />} />
                   <Route path="/case-studies/:id" element={<CaseStudy />} />
+                  <Route path={COLOMBIA_PATH} element={<Colombia />} />
                   {/* Sentry's panic button. In dev, and on Vercel preview
                       deploys so the whole path (report, issue, alert email)
                       can be checked before a change ships. Never in

@@ -1,9 +1,9 @@
 import {
-  LANGUAGES,
   OG_LOCALES,
   absoluteUrl,
   localizedPath,
   ogImagePath,
+  pageLanguages,
   type Language,
 } from './site';
 
@@ -56,17 +56,20 @@ export function buildHeadTags(meta: PageMeta): HeadTag[] {
     add('meta', { name: 'robots', content: 'noindex, follow' });
   } else {
     add('link', { rel: 'canonical', href: url });
-    for (const language of LANGUAGES) {
+    const languages = pageLanguages(meta.path);
+    for (const language of languages) {
       add('link', {
         rel: 'alternate',
         hreflang: language,
         href: absoluteUrl(localizedPath(meta.path, language)),
       });
     }
+    // English when the page has it; a single-language page is its own default.
+    const fallback = languages.includes('en') ? 'en' : languages[0];
     add('link', {
       rel: 'alternate',
       hreflang: 'x-default',
-      href: absoluteUrl(localizedPath(meta.path, 'en')),
+      href: absoluteUrl(localizedPath(meta.path, fallback)),
     });
   }
 

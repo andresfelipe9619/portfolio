@@ -26,10 +26,10 @@ const {
   render,
   INDEXABLE_PATHS,
   NOINDEX_PATHS,
-  LANGUAGES,
   SITE_URL,
   absoluteUrl,
   localizedPath,
+  pageLanguages,
 } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
@@ -64,8 +64,9 @@ function writePage(url, file, { html, head, language }) {
 }
 
 let count = 0;
-for (const language of LANGUAGES) {
-  for (const path of [...INDEXABLE_PATHS, ...NOINDEX_PATHS]) {
+for (const path of [...INDEXABLE_PATHS, ...NOINDEX_PATHS]) {
+  // Most pages exist in every language; the Colombia page only in Spanish.
+  for (const language of pageLanguages(path)) {
     const url = localizedPath(path, language);
     writePage(url, fileFor(url), await render(url));
     count++;
@@ -87,6 +88,11 @@ const PAGE_SOURCES = {
   '/contact': ['src/pages/Contact.tsx'],
   '/checklist': ['src/pages/Checklist.tsx'],
   '/privacy': ['src/pages/Privacy.tsx'],
+  '/consultor-software-colombia': [
+    'src/pages/Colombia.tsx',
+    'src/data/colombia.ts',
+    'src/data/services.ts',
+  ],
 };
 const SERVICE_SOURCES = ['src/pages/Service.tsx', 'src/data/services.ts'];
 const CASE_STUDY_SOURCES = ['src/pages/CaseStudy.tsx', 'src/data/timeline.ts'];
@@ -107,18 +113,21 @@ const lastModified = (path) => {
   return new Date().toISOString().slice(0, 10);
 };
 
-const alternates = (path) =>
-  [
-    ...LANGUAGES.map(
+const alternates = (path) => {
+  const languages = pageLanguages(path);
+  const fallback = languages.includes('en') ? 'en' : languages[0];
+  return [
+    ...languages.map(
       (language) =>
         `    <xhtml:link rel="alternate" hreflang="${language}" href="${absoluteUrl(localizedPath(path, language))}"/>`,
     ),
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${absoluteUrl(localizedPath(path, 'en'))}"/>`,
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${absoluteUrl(localizedPath(path, fallback))}"/>`,
   ].join('\n');
+};
 
 const urls = INDEXABLE_PATHS.flatMap((path) => {
   const lastmod = lastModified(path);
-  return LANGUAGES.map(
+  return pageLanguages(path).map(
     (language) =>
       `  <url>\n    <loc>${absoluteUrl(localizedPath(path, language))}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates(path)}\n  </url>`,
   );

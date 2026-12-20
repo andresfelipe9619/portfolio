@@ -12,6 +12,7 @@ import {
   basenameFor,
   languageFromPath,
   localizedPath,
+  pageLanguages,
   stripLanguage,
   type Language,
 } from '@/lib/site';
@@ -40,7 +41,11 @@ export function LanguageRouter({ children }: { children: ReactNode }) {
 
   const moveTo = useCallback<MoveToLanguage>((next) => {
     const { pathname, search, hash } = window.location;
-    const target = localizedPath(stripLanguage(pathname), next) + search + hash;
+    const path = stripLanguage(pathname);
+    // A page that doesn't exist in that language sends you to its home.
+    const target = pageLanguages(path).includes(next)
+      ? localizedPath(path, next) + search + hash
+      : localizedPath('/', next);
     window.history.pushState(null, '', target);
     setLanguage(next);
   }, []);

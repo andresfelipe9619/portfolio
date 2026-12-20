@@ -21,6 +21,7 @@ Site: https://www.andressuarez.dev (also in Spanish at https://www.andressuarez.
 Stack: TypeScript, Node.js, AWS, React/Next.js, PostgreSQL, LLMs (AWS Bedrock, OpenAI, Anthropic, LangChain), Make/n8n.
 
 ## Pages
+- https://www.andressuarez.dev/es/consultor-software-colombia : For clients in Colombia, in Spanish: services and prices, work done for Colombian companies (Klazia, Factoring Abogados, Kuno Digital), and how he works.
 - https://www.andressuarez.dev/ : Situations, offers and prices, process, client stories, FAQ.
 - https://www.andressuarez.dev/projects : Projects and the full career timeline.
 - https://www.andressuarez.dev/oss : Open-source projects.

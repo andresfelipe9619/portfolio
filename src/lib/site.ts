@@ -76,9 +76,27 @@ export const SERVICE_SLUGS = [
 export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
 
 /**
- * Every page worth indexing, in every language. Leave out anything that
- * renders noindex (/blog, /test-error, the 404): a sitemap that submits a
- * noindex URL only earns a warning in Search Console.
+ * The page for clients in Colombia. It exists in Spanish only, at
+ * /es/consultor-software-colombia: a page written for one market reads
+ * wrong translated, and nobody searches for it in French.
+ */
+export const COLOMBIA_PATH = '/consultor-software-colombia';
+
+/** Pages that exist in one language only. Every other page is in all four. */
+export const SINGLE_LANGUAGE_PATHS: Readonly<Record<string, Language>> = {
+  [COLOMBIA_PATH]: 'es',
+};
+
+/** The languages a page exists in. */
+export function pageLanguages(path: string): readonly Language[] {
+  const only = SINGLE_LANGUAGE_PATHS[path];
+  return only ? [only] : LANGUAGES;
+}
+
+/**
+ * Every page worth indexing, in every language it exists in (pageLanguages).
+ * Leave out anything that renders noindex (/blog, /test-error, the 404): a
+ * sitemap that submits a noindex URL only earns a warning in Search Console.
  */
 export const INDEXABLE_PATHS: readonly string[] = [
   '/',
@@ -89,6 +107,7 @@ export const INDEXABLE_PATHS: readonly string[] = [
   '/privacy',
   ...SERVICE_SLUGS.map((slug) => `/services/${slug}`),
   ...CASE_STUDY_IDS.map((id) => `/case-studies/${id}`),
+  COLOMBIA_PATH,
 ];
 
 /**
