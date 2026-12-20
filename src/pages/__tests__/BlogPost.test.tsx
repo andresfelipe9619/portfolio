@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { render, screen } from '@/test/utils';
+import { render, screen, within } from '@/test/utils';
 import { Route, Routes } from 'react-router-dom';
 import { vi } from 'vitest';
 import BlogPost from '../BlogPost';
@@ -47,12 +47,14 @@ describe('Blog post page', () => {
         screen.getByRole('heading', { level: 2, name: firstHeading }),
       ).toBeInTheDocument();
 
-      expect(screen.getByRole('link', { name: 'blog.cta' })).toHaveAttribute(
+      // The footer links the services too: look inside the closing box.
+      const cta = within(screen.getByRole('region', { name: 'blog.ctaTitle' }));
+      expect(cta.getByRole('link', { name: 'blog.cta' })).toHaveAttribute(
         'href',
         BOOKING_URL,
       );
       expect(
-        screen.getByRole('link', { name: /services\.items\..*\.name/ }),
+        cta.getByRole('link', { name: /services\.items\..*\.name/ }),
       ).toHaveAttribute('href', `/services/${service}`);
       expect(screen.getByRole('link', { name: 'blog.back' })).toHaveAttribute(
         'href',
