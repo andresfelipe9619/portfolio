@@ -2,6 +2,8 @@
 
 > Welcome to the code behind a world‑class developer's digital playground. It's fast, minimal, and just cheeky enough to be memorable.
 
+**Live at [andressuarez.dev](https://www.andressuarez.dev)**, the site of Andrés Suárez, independent consultant and Forward Deployed Engineer: [services](https://www.andressuarez.dev/#offers) · [open source](https://www.andressuarez.dev/oss) · [book a call](https://www.andressuarez.dev/contact)
+
 [![React](https://img.shields.io/badge/React-19-blue.svg)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue.svg)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-7-purple.svg)](https://vitejs.dev/)
