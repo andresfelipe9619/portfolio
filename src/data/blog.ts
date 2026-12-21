@@ -14,12 +14,12 @@ import {
 export const POSTS = [
   {
     slug: 'before-you-inherit-code',
-    published: '2026-12-20',
+    published: '2026-12-21',
     service: 'code-audit',
   },
   {
     slug: 'cut-aws-bill-without-rewrite',
-    published: '2026-12-20',
+    published: '2026-12-21',
     service: 'cloud-cost',
   },
 ] as const satisfies ReadonlyArray<{
