@@ -2,8 +2,11 @@ import type { TFunction } from 'i18next';
 import { OFFERS, type OfferId } from '@/data/consulting';
 import type { Service } from '@/data/services';
 import type { TimelineItem } from '@/data/timeline';
+import type { Post } from '@/data/blog';
 import {
+  BLOG_PATH,
   COLOMBIA_PATH,
+  blogPostPath,
   SITE_URL,
   absoluteUrl,
   localizedPath,
@@ -252,5 +255,59 @@ export function caseStudyJsonLd(
     publisher: { '@id': PERSON_ID, '@type': 'Person', name: 'Andrés Suárez' },
     ...(project.stack?.length ? { keywords: project.stack.join(', ') } : {}),
     ...(project.area ? { articleSection: project.area } : {}),
+  };
+}
+
+/** The blog page: the articles it lists, each in the language it links to. */
+export function blogJsonLd(
+  t: TFunction,
+  language: Language,
+  posts: readonly Post[],
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: t('blog.title'),
+    description: t('seo.blog.description'),
+    url: absoluteUrl(localizedPath(BLOG_PATH, language)),
+    inLanguage: language,
+    author: { '@id': PERSON_ID, '@type': 'Person', name: 'Andrés Suárez' },
+    blogPost: posts.map((post) => {
+      const postLanguage = post.languages.includes(language) ? language : 'en';
+      return {
+        '@type': 'BlogPosting',
+        headline: t(`blog.posts.${post.slug}.title`),
+        url: absoluteUrl(localizedPath(blogPostPath(post.slug), postLanguage)),
+        datePublished: post.published,
+        inLanguage: postLanguage,
+      };
+    }),
+  };
+}
+
+/** One article, as the page shows it. */
+export function blogPostingJsonLd(
+  post: Post,
+  headline: string,
+  description: string,
+  language: Language,
+  wordCount: number,
+) {
+  const path = blogPostPath(post.slug);
+  const url = absoluteUrl(localizedPath(path, language));
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline,
+    description,
+    url,
+    mainEntityOfPage: url,
+    image: absoluteUrl(ogImagePath(path, language)),
+    datePublished: post.published,
+    dateModified: post.published,
+    inLanguage: language,
+    wordCount,
+    author: { '@id': PERSON_ID, '@type': 'Person', name: 'Andrés Suárez' },
+    publisher: { '@id': PERSON_ID, '@type': 'Person', name: 'Andrés Suárez' },
   };
 }

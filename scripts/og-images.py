@@ -6,7 +6,7 @@ Draw the social card (og:image) of every indexable page, one per language.
 
 Writes public/og/<page>.<language>.jpg, 1200x630, e.g. public/og/oss.es.jpg
 and public/og/services-cloud-cost.de.jpg; the Colombia page gets a Spanish
-card only. The home page keeps the portrait
+card only, and each article one per language it is written in. The home page keeps the portrait
 card, /og-card.jpg. src/lib/site.ts (ogImagePath) points each page at its
 file, and a unit test fails if one is missing.
 
@@ -72,6 +72,7 @@ def pages(language: str) -> list[tuple[str, str, str]]:
         ("contact", "", seo["contact"]["title"]),
         ("checklist", "", seo["checklist"]["title"]),
         ("privacy", "", seo["privacy"]["title"]),
+        ("blog", t["blog"]["kicker"], t["blog"]["title"]),
     ]
     items = t["services"]["items"]
     for slug, key in SERVICE_KEYS.items():
@@ -85,6 +86,11 @@ def pages(language: str) -> list[tuple[str, str, str]]:
         service_name = copy.get("service") or (" - ".join(service) or original["kind"])
         title = seo["caseStudy"]["title"].replace("{{service}}", service_name).replace("{{client}}", client)
         out.append((f"case-studies-{case_id}", client, title))
+    # An article gets a card in each language it is written in, which is
+    # each language that has its text in src/locales/<language>/blog/.
+    for article in sorted((ROOT / f"src/locales/{language}/blog").glob("*.json")):
+        slug = article.stem
+        out.append((f"blog-{slug}", "Blog", t["blog"]["posts"][slug]["title"]))
     if language == "es":
         # The Colombia page exists in Spanish only.
         page = t["colombiaPage"]

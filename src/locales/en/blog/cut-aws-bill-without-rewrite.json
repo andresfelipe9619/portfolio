@@ -1,0 +1,84 @@
+{
+  "body": [
+    {
+      "type": "p",
+      "text": "When a founder tells me their AWS bill is too high, they've usually already been offered a rewrite: move to serverless, move to Kubernetes, move to something with a nicer logo. Sometimes that's the answer. Most of the time the money is going somewhere much more boring, and you can get it back in a few weeks without touching the architecture."
+    },
+    {
+      "type": "p",
+      "text": "I start with the invoice, not the code. Here's the order I go in."
+    },
+    {
+      "type": "h2",
+      "text": "1. Group the bill by service"
+    },
+    {
+      "type": "p",
+      "text": "Open Cost Explorer, look at the last three months and group by service, then by usage type. Two or three lines usually make up most of the bill. Those are the only ones worth your time this month. Saving 40% on a line that costs $12 is a nice feeling, not a strategy."
+    },
+    {
+      "type": "h2",
+      "text": "2. Put capacity next to real traffic"
+    },
+    {
+      "type": "p",
+      "text": "Line up the hourly traffic with the size of the servers. If the app is busy a few hours a day and the servers run all night at the size of its busiest minute, you're paying for the quiet hours. The fix might be a smaller instance, a schedule that turns staging off at night and on weekends, or autoscaling with a lower minimum. None of those needs a code change."
+    },
+    {
+      "type": "h2",
+      "text": "3. Find what nobody owns"
+    },
+    {
+      "type": "p",
+      "text": "Load balancers in front of nothing, instances left over from a demo, unattached disks, old snapshots, Elastic IPs pointing nowhere (and since 2024, AWS charges for every public IPv4 address too). Tag what you keep with an owner. Whatever still has no owner after a week gets a snapshot, then gets deleted."
+    },
+    {
+      "type": "h2",
+      "text": "4. Decide how far back you really need"
+    },
+    {
+      "type": "p",
+      "text": "Daily backups kept forever is a default nobody actually chose. Decide how far back you'd ever need to go, and keep that. At Klazia, in Colombia, moving database backups from daily to every two days and keeping the last seven was part of a right-sizing that also removed unused instances, load balancers and storage."
+    },
+    {
+      "type": "h2",
+      "text": "5. Look at the network lines"
+    },
+    {
+      "type": "p",
+      "text": "NAT gateways and data transfer are the lines nobody expects. A private subnet that pulls container images or talks to S3 through a NAT gateway pays for every gigabyte that passes through it. An S3 gateway endpoint costs nothing and takes that traffic off the NAT. Traffic between regions and availability zones adds up the same way."
+    },
+    {
+      "type": "h2",
+      "text": "6. Commit only after you've right-sized"
+    },
+    {
+      "type": "p",
+      "text": "Savings Plans and Reserved Instances can take a real chunk off compute, but only once the size is right. Committing first locks in the waste for one or three years. Right-size, wait a month, then commit to the baseline you actually use."
+    },
+    {
+      "type": "h2",
+      "text": "7. Keep it from creeping back"
+    },
+    {
+      "type": "p",
+      "text": "Bills drift back up because nobody is watching. Set an AWS Budget with an alert that reaches a person, review the top lines once a month, and make \"who owns this?\" a normal question whenever something new appears."
+    },
+    {
+      "type": "h2",
+      "text": "When the architecture really is the problem"
+    },
+    {
+      "type": "p",
+      "text": "Sometimes it is. A job that runs a few times a day on a server that's on all month is a good candidate for something that only costs money while it runs. That's why I built the system that monitors about 500 judicial cases for Factoring Abogados on AWS Lambda: it costs money while someone uses it, not while everyone sleeps. But that decision came after reading the bills, not instead of it."
+    },
+    {
+      "type": "p",
+      "text": "At Brooklyn Vendor Assurance, where I led engineering, we took about 30% off the infrastructure bill while investors ran their technical due diligence. The invoice was where that started."
+    },
+    {
+      "type": "p",
+      "text": "So start there. It's the most honest document your company has about how its software is really used."
+    }
+  ]
+}

@@ -23,6 +23,7 @@ const OpenSourcePage = lazy(() => import('@/pages/OpenSource'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Projects = lazy(() => import('./pages/Projects'));
 const Blog = lazy(() => import('./pages/Blog'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
 const CaseStudy = lazy(() => import('./pages/CaseStudy'));
 const Checklist = lazy(() => import('./pages/Checklist'));
 const Privacy = lazy(() => import('./pages/Privacy'));
@@ -86,6 +87,7 @@ export default function App() {
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/projects" element={<Projects />} />
                   <Route path="/blog" element={<Blog />} />
+                  <Route path="/blog/:slug" element={<BlogPost />} />
                   <Route path="/checklist" element={<Checklist />} />
                   <Route path="/privacy" element={<Privacy />} />
                   <Route path="/services/:slug" element={<Service />} />

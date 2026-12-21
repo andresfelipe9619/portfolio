@@ -9,6 +9,7 @@ import {
 import { BrowserRouter } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
+  BLOG_PATH,
   basenameFor,
   languageFromPath,
   localizedPath,
@@ -42,10 +43,12 @@ export function LanguageRouter({ children }: { children: ReactNode }) {
   const moveTo = useCallback<MoveToLanguage>((next) => {
     const { pathname, search, hash } = window.location;
     const path = stripLanguage(pathname);
-    // A page that doesn't exist in that language sends you to its home.
+    // A page that doesn't exist in that language sends you to its home, or,
+    // for an article, to the blog list in that language.
+    const fallback = path.startsWith(`${BLOG_PATH}/`) ? BLOG_PATH : '/';
     const target = pageLanguages(path).includes(next)
       ? localizedPath(path, next) + search + hash
-      : localizedPath('/', next);
+      : localizedPath(fallback, next);
     window.history.pushState(null, '', target);
     setLanguage(next);
   }, []);

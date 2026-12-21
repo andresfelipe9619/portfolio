@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
+  BLOG_POSTS,
   COLOMBIA_PATH,
   INDEXABLE_PATHS,
   LANGUAGES,
@@ -8,6 +9,7 @@ import {
   SERVICE_SLUGS,
   SITE_URL,
   basenameFor,
+  blogPostPath,
   languageFromPath,
   localizedPath,
   ogImagePath,
@@ -51,9 +53,12 @@ describe('language URLs', () => {
 });
 
 describe('the route list', () => {
-  it('keeps /blog out of the index', () => {
-    expect(INDEXABLE_PATHS).not.toContain('/blog');
-    expect(NOINDEX_PATHS).toContain('/blog');
+  it('indexes the blog and every article', () => {
+    expect(INDEXABLE_PATHS).toContain('/blog');
+    for (const { slug } of BLOG_POSTS) {
+      expect(INDEXABLE_PATHS).toContain(blogPostPath(slug));
+    }
+    expect(NOINDEX_PATHS).not.toContain('/blog');
   });
 
   it('lists every case study page', () => {
@@ -76,6 +81,14 @@ describe('the route list', () => {
     expect(pageLanguages(COLOMBIA_PATH)).toEqual(['es']);
     expect(pageLanguages('/projects')).toEqual(LANGUAGES);
   });
+
+  it('keeps the articles in English and Spanish, and the blog list in all four', () => {
+    expect(pageLanguages('/blog')).toEqual(LANGUAGES);
+    expect(pageLanguages('/blog/before-you-inherit-code')).toEqual([
+      'en',
+      'es',
+    ]);
+  });
 });
 
 describe('social cards', () => {
@@ -86,7 +99,11 @@ describe('social cards', () => {
       '/og/services-cloud-cost.es.jpg',
     );
     expect(ogImagePath('/', 'fr')).toBe('/og-card.jpg');
-    expect(ogImagePath('/blog', 'en')).toBe('/og-card.jpg');
+    expect(ogImagePath('/blog', 'en')).toBe('/og/blog.en.jpg');
+    expect(ogImagePath('/blog/cut-aws-bill-without-rewrite', 'es')).toBe(
+      '/og/blog-cut-aws-bill-without-rewrite.es.jpg',
+    );
+    expect(ogImagePath('/test-error', 'en')).toBe('/og-card.jpg');
   });
 
   // A card that points at a missing file shows no picture at all.
@@ -129,13 +146,13 @@ describe('the site host', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('is what llms.txt links to, with full URLs and no /blog', () => {
+  it('is what llms.txt links to, with full URLs', () => {
     const llms = readFileSync(join(repo, 'public', 'llms.txt'), 'utf8');
     const urls = llms.match(/https?:\/\/[^\s)]+/g) ?? [];
     const onSite = urls.filter((url) => url.includes('andressuarez.dev'));
     expect(onSite.length).toBeGreaterThan(5);
     expect(onSite.every((url) => url.startsWith(SITE_URL))).toBe(true);
-    expect(llms).not.toMatch(/\/blog/);
+    expect(llms).toContain(`${SITE_URL}/blog/before-you-inherit-code`);
     expect(llms).not.toMatch(/^- `\//m);
   });
 

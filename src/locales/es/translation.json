@@ -214,6 +214,10 @@
     "privacy": {
       "title": "Política de privacidad: qué recoge este sitio y por qué",
       "description": "Qué recoge andressuarez.dev, por qué y cómo decir que no: conteo de visitas sin cookies, Google Analytics y Clarity solo con tu permiso, reportes de errores anónimos y un formulario que llega directo a mi correo."
+    },
+    "blog": {
+      "title": "Blog: auditoría de código y costos de AWS",
+      "description": "Notas prácticas para fundadores y equipos pequeños: qué revisar en el código que heredaste y cómo bajar la factura de AWS sin reescribir nada."
     }
   },
   "marquee": {
@@ -899,5 +903,29 @@
     "ctaBody": "Tu situación explicada en palabras simples y 3 recomendaciones honestas, aunque nunca trabajemos juntos.",
     "cta": "Agenda la llamada gratis",
     "footerLink": "Consultor de software en Colombia"
+  },
+  "blog": {
+    "kicker": "/blog",
+    "title": "Notas de las auditorías",
+    "intro": "Lo que reviso, lo que suelo encontrar y lo que haría al respecto. Escrito para fundadores y equipos pequeños, no para que los ingenieros discutan en los comentarios.",
+    "inEnglish": "En inglés",
+    "minutes": "{{count}} min de lectura",
+    "back": "Todos los artículos",
+    "related": "Servicio relacionado:",
+    "ctaTitle": "¿Quieres que alguien revise el tuyo?",
+    "ctaBody": "Empieza con una llamada gratis de 30 minutos: tu situación explicada en palabras simples y 3 recomendaciones honestas, aunque nunca trabajemos juntos.",
+    "cta": "Agenda la llamada gratis de 30 minutos",
+    "posts": {
+      "before-you-inherit-code": {
+        "title": "Qué revisar antes de heredar código hecho por una agencia o una IA",
+        "seoTitle": "Heredar código de una agencia o IA: 8 revisiones",
+        "description": "La agencia se fue, o una IA escribió la mitad, y casi siempre funciona. Ocho cosas para revisar en tu primera semana, antes de gastar un peso más."
+      },
+      "cut-aws-bill-without-rewrite": {
+        "title": "Cómo bajar la factura de AWS de una startup sin reescribir nada",
+        "seoTitle": "Baja tu factura de AWS sin reescribir: 7 pasos",
+        "description": "Casi todas las facturas de AWS crecen por cosas que nadie decidió: servidores prendidos toda la noche, copias eternas, recursos sin dueño. Por dónde empezar."
+      }
+    }
   }
 }

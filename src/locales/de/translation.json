@@ -211,6 +211,10 @@
     "privacy": {
       "title": "Datenschutz: was diese Website erfasst und warum",
       "description": "Was andressuarez.dev erfasst, warum und wie du ablehnst: Besuchszählung ohne Cookies, Google Analytics und Clarity nur mit deiner Zustimmung, anonyme Fehlerberichte und ein Formular, das direkt in meinem Postfach landet."
+    },
+    "blog": {
+      "title": "Blog: Code-Audits und AWS-Kosten",
+      "description": "Praktische Notizen für Gründer und kleine Teams: was Sie in übernommenem Code prüfen sollten und wie Sie die AWS-Rechnung ohne Rewrite senken."
     }
   },
   "marquee": {
@@ -848,6 +852,30 @@
         "SEO, Social-Media-Kampagnen, Newsletter und Online-Events."
       ],
       "description": "Komplette Plattform für Portfolios, Leistungen, Verkauf und Kundenkommunikation."
+    }
+  },
+  "blog": {
+    "kicker": "/blog",
+    "title": "Notizen aus den Audits",
+    "intro": "Was ich prüfe, was ich oft finde und was ich dagegen tun würde. Für Gründer und kleine Teams geschrieben. Die Artikel gibt es vorerst auf Englisch und Spanisch.",
+    "inEnglish": "Auf Englisch",
+    "minutes": "{{count}} Min. Lesezeit",
+    "back": "Alle Artikel",
+    "related": "Passender Service:",
+    "ctaTitle": "Soll jemand auf Ihr System schauen?",
+    "ctaBody": "Starten Sie mit einem kostenlosen 30-Minuten-Gespräch: Ihre Lage, in klaren Worten zusammengefasst, und 3 ehrliche Empfehlungen, auch wenn wir nie zusammenarbeiten.",
+    "cta": "Kostenloses 30-Min-Gespräch buchen",
+    "posts": {
+      "before-you-inherit-code": {
+        "title": "Was Sie prüfen sollten, bevor Sie Code einer Agentur oder einer KI übernehmen",
+        "seoTitle": "Code von Agentur oder KI übernehmen: 8 Checks",
+        "description": "Die Agentur ist weg, oder eine KI schrieb die Hälfte, und es läuft meistens. Acht Dinge für Ihre erste Woche, bevor Sie mehr Geld ausgeben."
+      },
+      "cut-aws-bill-without-rewrite": {
+        "title": "Die AWS-Rechnung eines Startups senken, ohne etwas neu zu schreiben",
+        "seoTitle": "AWS-Rechnung senken ohne Rewrite: 7 Schritte",
+        "description": "Die meisten AWS-Rechnungen wachsen durch Dinge, die niemand entschieden hat: nachts laufende Server, ewige Backups, Ressourcen ohne Besitzer."
+      }
     }
   }
 }

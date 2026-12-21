@@ -31,6 +31,14 @@ test.describe('routes', () => {
       titleContains: 'Consultor de software en Colombia',
     },
     { path: '/blog', titleContains: 'Blog' },
+    {
+      path: '/blog/before-you-inherit-code',
+      titleContains: 'Inheriting code',
+    },
+    {
+      path: '/es/blog/cut-aws-bill-without-rewrite',
+      titleContains: 'factura de AWS',
+    },
   ];
 
   for (const { path, titleContains } of routes) {
@@ -321,6 +329,7 @@ test.describe('accessibility basics', () => {
       '/services/forward-deployed',
       '/es/consultor-software-colombia',
       '/blog',
+      '/blog/cut-aws-bill-without-rewrite',
       '/nope',
     ]) {
       await page.goto(path);
@@ -538,7 +547,10 @@ test.describe('prerendered pages', () => {
     expect(sitemap).toContain(
       'hreflang="de" href="https://www.andressuarez.dev/de/projects"',
     );
-    expect(sitemap).not.toContain('/blog');
+    // The articles are in English and Spanish; the list in all four.
+    expect(sitemap).toContain('/de/blog</loc>');
+    expect(sitemap).toContain('/es/blog/before-you-inherit-code</loc>');
+    expect(sitemap).not.toContain('/fr/blog/before-you-inherit-code');
     // The Colombia page is in Spanish only.
     expect(sitemap).toContain('/es/consultor-software-colombia</loc>');
     expect(sitemap).not.toContain('/fr/consultor-software-colombia');

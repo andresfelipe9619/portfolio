@@ -214,6 +214,10 @@
     "privacy": {
       "title": "Privacy policy: what this site collects and why",
       "description": "What andressuarez.dev collects, why, and how to say no: cookieless visit counts, Google Analytics and Clarity only with your consent, anonymous error reports, and a contact form that goes straight to my inbox."
+    },
+    "blog": {
+      "title": "Blog: code audits & AWS costs for startups",
+      "description": "Practical notes for founders and small teams: what to check in code you inherited, and how to cut an AWS bill without rewriting anything."
     }
   },
   "marquee": {
@@ -815,5 +819,29 @@
     "notFoundTitle": "Case Study Not Found",
     "notFoundBody": "We couldn't find the deep dive data for \"{{id}}\".",
     "returnHome": "Return Home"
+  },
+  "blog": {
+    "kicker": "/blog",
+    "title": "Notes from the audits",
+    "intro": "What I check, what I usually find and what I'd do about it. Written for founders and small teams, not for engineers to argue about in the comments.",
+    "inEnglish": "In English",
+    "minutes": "{{count}} min read",
+    "back": "All articles",
+    "related": "Related service:",
+    "ctaTitle": "Want someone to look at yours?",
+    "ctaBody": "Start with a free 30-minute call: your situation, read back in plain words, and 3 honest recommendations, even if we never work together.",
+    "cta": "Book the free 30-min fit call",
+    "posts": {
+      "before-you-inherit-code": {
+        "title": "What to check before you inherit code built by an agency or an AI",
+        "seoTitle": "Inheriting code from an agency or AI: 8 checks",
+        "description": "The agency moved on, or an AI wrote half of it, and it mostly works. Eight things to check in your first week, before you spend another dollar on it."
+      },
+      "cut-aws-bill-without-rewrite": {
+        "title": "How to cut a startup's AWS bill without rewriting anything",
+        "seoTitle": "Cut your AWS bill without a rewrite: 7 steps",
+        "description": "Most AWS bills grow because of things nobody decided: servers on all night, backups kept forever, resources nobody owns. Where to look first, in order."
+      }
+    }
   }
 }

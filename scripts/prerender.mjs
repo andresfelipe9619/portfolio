@@ -65,7 +65,8 @@ function writePage(url, file, { html, head, language }) {
 
 let count = 0;
 for (const path of [...INDEXABLE_PATHS, ...NOINDEX_PATHS]) {
-  // Most pages exist in every language; the Colombia page only in Spanish.
+  // Most pages exist in every language; the Colombia page only in Spanish,
+  // the articles in English and Spanish.
   for (const language of pageLanguages(path)) {
     const url = localizedPath(path, language);
     writePage(url, fileFor(url), await render(url));
@@ -93,13 +94,19 @@ const PAGE_SOURCES = {
     'src/data/colombia.ts',
     'src/data/services.ts',
   ],
+  '/blog': ['src/pages/Blog.tsx', 'src/data/blog.ts'],
 };
 const SERVICE_SOURCES = ['src/pages/Service.tsx', 'src/data/services.ts'];
 const CASE_STUDY_SOURCES = ['src/pages/CaseStudy.tsx', 'src/data/timeline.ts'];
+const POST_SOURCES = ['src/pages/BlogPost.tsx', 'src/data/blog.ts'];
 const lastModified = (path) => {
   const sources =
     PAGE_SOURCES[path] ??
-    (path.startsWith('/services/') ? SERVICE_SOURCES : CASE_STUDY_SOURCES);
+    (path.startsWith('/services/')
+      ? SERVICE_SOURCES
+      : path.startsWith('/blog/')
+        ? POST_SOURCES
+        : CASE_STUDY_SOURCES);
   try {
     const date = execFileSync(
       'git',
