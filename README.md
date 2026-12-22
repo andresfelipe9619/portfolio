@@ -2,7 +2,7 @@
 
 > Welcome to the code behind a world‑class developer's digital playground. It's fast, minimal, and just cheeky enough to be memorable.
 
-**Live at [andressuarez.dev](https://www.andressuarez.dev)**, the site of Andrés Suárez, independent consultant and Forward Deployed Engineer: [services](https://www.andressuarez.dev/#offers) · [open source](https://www.andressuarez.dev/oss) · [book a call](https://www.andressuarez.dev/contact)
+**Live at [andressuarez.dev](https://www.andressuarez.dev)**, the portfolio of Andrés Suárez, Senior Software & Solutions Engineer: [projects](https://www.andressuarez.dev/projects) · [open source](https://www.andressuarez.dev/oss) · [say hi](https://www.andressuarez.dev/contact)
 
 [![React](https://img.shields.io/badge/React-19-blue.svg)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue.svg)](https://www.typescriptlang.org/)
@@ -64,12 +64,11 @@ A modern, performant, and highly interactive web application built with a curate
   (`/`, `/es/`, `/fr/`, `/de/`) to static HTML (`scripts/prerender.mjs`), which
   the browser hydrates. Crawlers, link previews and AI search read real
   content instead of an empty `<div id="root">`.
-- **Per-page metadata** via a shared `<Seo>` component: localized title (leading
-  with the service), description, canonical, hreflang for every language plus
+- **Per-page metadata** via a shared `<Seo>` component: localized title,
+  description, canonical, hreflang for every language plus
   `x-default`, Open Graph and Twitter cards (`public/og-card.jpg`), or `noindex`.
-- **Structured data (JSON-LD)**: `Person`, `ProfessionalService` with the four
-  offers and their prices, and `FAQPage` on the home page; an `Article` per case
-  study.
+- **Structured data (JSON-LD)**: `Person` and `WebSite` on the home page, an
+  `Article` per case study, and `Blog` / `BlogPosting` for the articles.
 - **Generated sitemap and robots.txt**, written at build time from the same route
   list (`src/lib/site.ts`), with hreflang alternates and git-based `lastmod`.
   `noindex` pages like `/blog` are left out on purpose.

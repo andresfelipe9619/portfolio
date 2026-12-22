@@ -70,10 +70,10 @@ You are here to help, not to replace. Here’s how you can be a good collaborato
   - **`ui/`**: Your standard UI components (Button, Card, etc.), mostly from `shadcn/ui`.
   - **`magicui/`**: The fun stuff. This is where the portfolio's personality shines. Look at `Terminal.tsx`, `Globe.tsx`, and `Particles.tsx` for inspiration.
   - **`virus-scan-dialog.tsx`** & the easter-egg toasts in `hooks/use-easter-egg.ts`: Prime examples of the portfolio's humor.
-- **Where the jokes go**: humor lives in the places that cost nothing — toasts, tooltips, the 404, the loading terminal, F12. Never on the path to something a visitor came for: a button that promises something does it, and the joke rides along (the hero's "Explore" button scrolls _and_ jokes; the résumé scan has a one-click skip).
+- **Where the jokes go**: humor lives in the places that cost nothing — toasts, tooltips, the 404, the loading terminal, F12. Never on the path to something a visitor came for: a button that promises something does it (the résumé scan has a one-click skip).
 - **`/src/data/`**: The single source of truth for content.
   - **`resume.tsx`**: Defines the developer's professional experience and configuration details.
-  - **The numbers**: 9+ years, 30+ projects, 12 countries, 15 industries; the title is **Independent consultant & Forward Deployed Engineer**. Positioning, offers and prices come from `.agents/personal-brand.md` (kept local and gitignored: it holds rates and client notes); read it before writing copy. They appear in the locales, `common.ts`, `timeline.ts`, `llms.txt`, the résumé and `og-card.jpg`. Change one, change them all.
+  - **The numbers**: 9+ years, 30+ projects, 12 countries, 15 industries; the title is **Senior Software & Solutions Engineer**. This is a personal portfolio: it shows the work and sells nothing (no offers, prices, booking links or availability). The numbers appear in the locales, `common.ts`, `timeline.ts`, `llms.txt`, the résumé and `og-card.jpg`. Change one, change them all.
   - **The site URL**: `https://www.andressuarez.dev`, defined once as `SITE_URL` in `src/lib/site.ts`. The canonicals, social cards, JSON-LD, sitemap, robots.txt, `common.ts` and Sentry all read it from there; `public/llms.txt` spells it out and a test keeps the two in step. `vercel.json` sends the old `portfolio-lake-nine-unco625inq.vercel.app` host to it with a 308.
   - **`timeline.ts`**: Contains elaborate CV history blocks. Keep big lists here.
 - **`/src/locales/`**: The single source of truth for UI copy (`en`, `es`, `fr`, `de`). When editing text on pages, update the JSON files here.
@@ -160,8 +160,7 @@ You are here to help, not to replace. Here’s how you can be a good collaborato
     `localStorage`, `window` or the clock during render) breaks hydration:
     read those in an effect, or through `useSyncExternalStore` with a server
     snapshot.
-  - Every route renders `<Seo>` with localized copy, and titles lead with the
-    service. `<Seo>` renders no tags itself: the prerender writes them, and it
+  - Every route renders `<Seo>` with localized copy. `<Seo>` renders no tags itself: the prerender writes them, and it
     replaces them on navigation. `index.html` is the template and ships no
     page tags (a test enforces this).
   - The language lives in the URL. Links stay plain (`/contact`): the router's
@@ -169,8 +168,8 @@ You are here to help, not to replace. Here’s how you can be a good collaborato
   - New pages go in `INDEXABLE_PATHS` (or `NOINDEX_PATHS`) in `src/lib/site.ts`,
     which feeds both the prerender and the sitemap. `noindex` pages stay out
     of the sitemap.
-  - JSON-LD only says what the page shows: offers and prices come from the
-    same locale strings as the offer cards.
+  - JSON-LD only says what the page shows: `Person`, `WebSite`, articles and
+    case studies. No `Offer`, `Service` or `ProfessionalService`.
 - **Commits & Version Control**: We _strictly_ use **Gitmoji**.
   - Always prefix your commits with the appropriate emoji (e.g., `✨ feat:`, `🐛 fix:`, `📝 docs:`). This is Andrés's signature style. If you don't use Gitmoji, you're not doing it right.
 - **Animations**: Animations are a core part of the experience.

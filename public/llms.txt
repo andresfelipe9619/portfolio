@@ -1,47 +1,31 @@
-# Andrés Suárez - Independent consultant & Forward Deployed Engineer
+# Andrés Suárez - Senior Software & Solutions Engineer
 
-> Andrés Suárez is an independent consultant and Forward Deployed Engineer based in Cali, Colombia, working remotely with teams in the US, Europe and Latin America. He helps founders and small teams whose product was built fast (by an agency, a freelancer or an AI) turn it into something they can trust, run and afford.
-
-His process, "Receipts First", starts by reading how a system is really used (cloud bills, logs, traffic) before recommending anything.
+> Andrés Suárez is a senior software engineer based in Cali, Colombia, working remotely with teams in the US, Europe and Latin America. Over 9+ years he has built SaaS, cloud, AI and GIS systems: 30+ projects in 12 countries, mostly in TypeScript and Node.js on AWS. This is his personal portfolio.
 
 Site: https://www.andressuarez.dev (also in Spanish at https://www.andressuarez.dev/es/, French at https://www.andressuarez.dev/fr/ and German at https://www.andressuarez.dev/de/).
-
-## Offers
-- Fit call: free, 30 minutes, 3 honest recommendations. Book a time at https://calendar.app.google/gavQWV5mbGRAaGk3A
-- The Reality Check: fixed-price audit of an idea (from USD 1,500) or a running system (from USD 2,500), 1–2 weeks.
-- Embedded (Forward Deployed): part-time, from USD 4,000/month, minimum one month.
-- Keep Watch: monthly advisory retainer for past clients, from USD 800/month.
-
-## Services (one page each, also in Spanish, French and German)
-- https://www.andressuarez.dev/services/code-audit : Code & architecture audit. Fixed-price audit of code, architecture, cloud bill and security for products built fast by an agency, a freelancer or an AI. 1–2 weeks, from USD 1,500.
-- https://www.andressuarez.dev/services/cloud-cost : AWS cost review. Reads the AWS bills and logs first, then right-sizes, removes what nobody uses and leaves a plan the team can keep. Fixed price, from USD 2,500.
-- https://www.andressuarez.dev/services/forward-deployed : Forward Deployed Engineer. Part-time on the hard part, about 10–15 hours a week, weekly demos and handover docs. From USD 4,000 a month, one-month minimum.
-- https://www.andressuarez.dev/services/ai-in-production : AI in production. Takes an AI demo to production: predictable cost, failure handling, evaluation, and a team that can maintain it. From USD 1,500.
 
 Stack: TypeScript, Node.js, AWS, React/Next.js, PostgreSQL, LLMs (AWS Bedrock, OpenAI, Anthropic, LangChain), Make/n8n.
 
 ## Pages
-- https://www.andressuarez.dev/es/consultor-software-colombia : For clients in Colombia, in Spanish: services and prices, work done for Colombian companies (Klazia, Factoring Abogados, Kuno Digital), and how he works.
-- https://www.andressuarez.dev/ : Situations, offers and prices, process, client stories, FAQ.
-- https://www.andressuarez.dev/projects : Projects and the full career timeline.
+- https://www.andressuarez.dev/ : Who he is, four featured projects, how he thinks about software, every project on a map, and an About section with his résumé.
+- https://www.andressuarez.dev/projects : All projects and the full career timeline.
 - https://www.andressuarez.dev/oss : Open-source projects.
-- https://www.andressuarez.dev/contact : The free 30-minute fit call: calendar link, or a 5-question intake form.
-- https://www.andressuarez.dev/checklist : Free checklist, 10 things to check in any codebase, cloud bill or AI pilot.
+- https://www.andressuarez.dev/blog : Articles (in English, and in Spanish under /es/blog/).
+- https://www.andressuarez.dev/contact : Email, GitHub and LinkedIn, and a short message form.
 
-## Blog (articles in English, and in Spanish under /es/blog/)
-- https://www.andressuarez.dev/blog : All articles, practical notes for founders and small teams.
-- https://www.andressuarez.dev/blog/before-you-inherit-code : What to check before you inherit code built by an agency or an AI. Eight checks for the first week: deploying without the person who left, owning the accounts, secrets, restoring a backup, reading the cloud invoices, alerts, following the main feature end to end, and a "don't do" list.
-- https://www.andressuarez.dev/blog/cut-aws-bill-without-rewrite : How to cut a startup's AWS bill without rewriting anything. Group the bill by service, match capacity to real traffic, remove what nobody owns, set backup retention, check NAT and data transfer, commit to Savings Plans only after right-sizing, and set a budget alert.
+## Featured projects (on the home page)
+- Brooklyn Vendor Assurance, regtech SaaS for vendor risk and compliance used by regulated companies such as banks; he led its engineering 2019–2025. Result: ~30% off the infrastructure bill and ~80% of security vulnerabilities closed, through investor technical due diligence.
+- Factoring Abogados (Colombia), multi-tenant SaaS that monitors about 500 judicial cases. Result: nobody checks them by hand anymore; the platform tells the team when one changes, and it was delivered on time.
+- Klazia (Colombia), Strapi and database migration on AWS. Result: a migration that shipped, on infrastructure sized for the platform Klazia actually had.
+- Kuno Digital (Panama), a digital-transformation consultancy: automations for its clients in Panama, Ecuador and Colombia. Result: client setups built from proven pieces, every lead traceable, and a team that runs the flows without him.
 
 ## Case studies
 - https://www.andressuarez.dev/case-studies/sentir-creativo : Sentir Creativo (Chile), web app and Strapi CMS for selling artistic services. Result: launched with portfolios, sales and workshops managed from the CMS, and an initial active community of artists and buyers.
 - https://www.andressuarez.dev/case-studies/proaxdata : Proax Data (Mexico), GIS platform for real estate, mining, housing and land development: configurable maps, 3D models and 360° views managed from Google Sheets. Result: the client got the SaaS application it had been planning for over a year.
 
-## Client stories (on the home page)
-- Klazia (Colombia), Strapi and database migration on AWS. Result: a migration that shipped, on infrastructure sized for the platform Klazia actually had.
-- Factoring Abogados (Colombia), multi-tenant SaaS that monitors about 500 judicial cases. Result: nobody checks them by hand anymore; the platform tells the team when one changes, and it was delivered on time.
-- Kuno Digital (Panama), a digital-transformation consultancy: automations for its clients in Panama, Ecuador and Colombia. Result: client setups built from proven pieces, every lead traceable, and a team that runs the flows without him.
-- Brooklyn Vendor Assurance, regtech SaaS for vendor risk and compliance used by regulated companies such as banks; he led its engineering 2019–2025. Result: ~30% off the infrastructure bill and ~80% of security vulnerabilities closed, through investor technical due diligence.
+## Blog
+- https://www.andressuarez.dev/blog/before-you-inherit-code : What to check before you inherit code built by an agency or an AI. Eight checks for the first week: deploying without the person who left, owning the accounts, secrets, restoring a backup, reading the cloud invoices, alerts, following the main feature end to end, and a "don't do" list.
+- https://www.andressuarez.dev/blog/cut-aws-bill-without-rewrite : How to cut a startup's AWS bill without rewriting anything. Group the bill by service, match capacity to real traffic, remove what nobody owns, set backup retention, check NAT and data transfer, commit to Savings Plans only after right-sizing, and set a budget alert.
 
 ## AI Agent Integration (WebMCP)
 This site implements the **Web Model Context Protocol (WebMCP)**.
