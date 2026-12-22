@@ -66,22 +66,6 @@ export function absoluteUrl(path: string): string {
 /** The two case studies with their own page. */
 export const CASE_STUDY_IDS = ['sentir-creativo', 'proaxdata'] as const;
 
-/** The service pages, one per problem: /services/<slug>. */
-export const SERVICE_SLUGS = [
-  'code-audit',
-  'cloud-cost',
-  'forward-deployed',
-  'ai-in-production',
-] as const;
-export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
-
-/**
- * The page for clients in Colombia. It exists in Spanish only, at
- * /es/consultor-software-colombia: a page written for one market reads
- * wrong translated, and nobody searches for it in French.
- */
-export const COLOMBIA_PATH = '/consultor-software-colombia';
-
 /**
  * The blog: /blog lists the articles, /blog/<slug> is one of them. The
  * articles are written in English and Spanish, the two languages Andrés reads
@@ -106,7 +90,6 @@ export function blogPostPath(slug: string): string {
 export const LIMITED_LANGUAGE_PATHS: Readonly<
   Record<string, readonly Language[]>
 > = {
-  [COLOMBIA_PATH]: ['es'],
   ...Object.fromEntries(
     BLOG_POSTS.map(({ slug, languages }) => [blogPostPath(slug), languages]),
   ),
@@ -127,11 +110,8 @@ export const INDEXABLE_PATHS: readonly string[] = [
   '/projects',
   '/oss',
   '/contact',
-  '/checklist',
   '/privacy',
-  ...SERVICE_SLUGS.map((slug) => `/services/${slug}`),
   ...CASE_STUDY_IDS.map((id) => `/case-studies/${id}`),
-  COLOMBIA_PATH,
   BLOG_PATH,
   ...BLOG_POSTS.map(({ slug }) => blogPostPath(slug)),
 ];

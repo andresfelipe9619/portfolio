@@ -5,9 +5,8 @@ Draw the social card (og:image) of every indexable page, one per language.
     python3 scripts/og-images.py
 
 Writes public/og/<page>.<language>.jpg, 1200x630, e.g. public/og/oss.es.jpg
-and public/og/services-cloud-cost.de.jpg; the Colombia page gets a Spanish
-card only, and each article one per language it is written in. The home page keeps the portrait
-card, /og-card.jpg. src/lib/site.ts (ogImagePath) points each page at its
+and public/og/blog.de.jpg; each article gets one per language it is
+written in. The home page keeps the portrait card, /og-card.jpg. src/lib/site.ts (ogImagePath) points each page at its
 file, and a unit test fails if one is missing.
 
 The words come from the same places the pages take them: the SEO titles in
@@ -70,14 +69,9 @@ def pages(language: str) -> list[tuple[str, str, str]]:
         ("projects", "", seo["projects"]["title"]),
         ("oss", "", seo["oss"]["title"]),
         ("contact", "", seo["contact"]["title"]),
-        ("checklist", "", seo["checklist"]["title"]),
         ("privacy", "", seo["privacy"]["title"]),
         ("blog", t["blog"]["kicker"], t["blog"]["title"]),
     ]
-    items = t["services"]["items"]
-    for slug, key in SERVICE_KEYS.items():
-        item = items[key]
-        out.append((f"services-{slug}", item["kicker"], item["title"]))
     for case_id in read_ts_list("CASE_STUDY_IDS"):
         original = case_study_source(case_id)
         copy = t.get("caseStudies", {}).get(case_id, {})
@@ -91,16 +85,7 @@ def pages(language: str) -> list[tuple[str, str, str]]:
     for article in sorted((ROOT / f"src/locales/{language}/blog").glob("*.json")):
         slug = article.stem
         out.append((f"blog-{slug}", "Blog", t["blog"]["posts"][slug]["title"]))
-    if language == "es":
-        # The Colombia page exists in Spanish only.
-        page = t["colombiaPage"]
-        out.append(("consultor-software-colombia", page["kicker"], page["title"]))
     return out
-
-
-def service_keys() -> dict[str, str]:
-    source = (ROOT / "src/data/services.ts").read_text()
-    return dict(re.findall(r"slug: '([^']+)',\s*key: '([^']+)'", source))
 
 
 def wrap(draw: ImageDraw.ImageDraw, text: str, face, width: int) -> list[str]:
@@ -166,9 +151,6 @@ def draw_card(kicker: str, title: str) -> Image.Image:
     draw.text((name_x, bottom + 6), "Andrés Suárez", font=font("semibold", 30), fill=(255, 255, 255))
     draw.text((name_x, bottom + 44), "andressuarez.dev", font=font("regular", 22), fill=(160, 166, 185))
     return card
-
-
-SERVICE_KEYS = service_keys()
 
 
 def main() -> None:

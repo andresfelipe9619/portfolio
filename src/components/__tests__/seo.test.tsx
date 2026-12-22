@@ -3,7 +3,6 @@ import { resolve } from 'node:path';
 import { render, waitFor } from '@/test/utils';
 import { Seo } from '../seo';
 import { SeoCollectorContext, type SeoCollector } from '@/lib/seo-collector';
-import { COLOMBIA_PATH } from '@/lib/site';
 
 const all = (selector: string, attribute: string) =>
   [...document.head.querySelectorAll(selector)].map((node) =>
@@ -55,8 +54,8 @@ describe('Seo', () => {
     });
   });
 
-  it('points a Spanish-only page at itself alone', async () => {
-    render(<Seo title="Colombia" path={COLOMBIA_PATH} />);
+  it('points a two-language page at those two alone', async () => {
+    render(<Seo title="Article" path="/blog/before-you-inherit-code" />);
 
     await waitFor(() => {
       expect(
@@ -64,30 +63,29 @@ describe('Seo', () => {
           (l) => `${l.getAttribute('hreflang')} ${l.getAttribute('href')}`,
         ),
       ).toEqual([
-        'es https://www.andressuarez.dev/es/consultor-software-colombia',
-        'x-default https://www.andressuarez.dev/es/consultor-software-colombia',
+        'en https://www.andressuarez.dev/blog/before-you-inherit-code',
+        'es https://www.andressuarez.dev/es/blog/before-you-inherit-code',
+        'x-default https://www.andressuarez.dev/blog/before-you-inherit-code',
       ]);
     });
   });
 
   it('gives every page its own social card', async () => {
-    render(
-      <Seo title="Checklist" description="Ten checks." path="/checklist" />,
-    );
+    render(<Seo title="Open source" description="Tools." path="/oss" />);
 
     await waitFor(() => {
       expect(all('meta[property="og:url"]', 'content')).toEqual([
-        'https://www.andressuarez.dev/checklist',
+        'https://www.andressuarez.dev/oss',
       ]);
     });
     expect(all('meta[property="og:title"]', 'content')).toEqual([
-      'Checklist | Andrés Suárez',
+      'Open source | Andrés Suárez',
     ]);
     expect(all('meta[property="og:image"]', 'content')).toEqual([
-      'https://www.andressuarez.dev/og/checklist.en.jpg',
+      'https://www.andressuarez.dev/og/oss.en.jpg',
     ]);
     expect(all('meta[name="twitter:image"]', 'content')).toEqual([
-      'https://www.andressuarez.dev/og/checklist.en.jpg',
+      'https://www.andressuarez.dev/og/oss.en.jpg',
     ]);
   });
 

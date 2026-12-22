@@ -2,11 +2,9 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
   BLOG_POSTS,
-  COLOMBIA_PATH,
   INDEXABLE_PATHS,
   LANGUAGES,
   NOINDEX_PATHS,
-  SERVICE_SLUGS,
   SITE_URL,
   basenameFor,
   blogPostPath,
@@ -70,15 +68,14 @@ describe('the route list', () => {
     );
   });
 
-  it('lists every service page', () => {
-    for (const slug of SERVICE_SLUGS) {
-      expect(INDEXABLE_PATHS).toContain(`/services/${slug}`);
+  it('lists only the pages that still exist', () => {
+    for (const gone of [
+      '/checklist',
+      '/consultor-software-colombia',
+      '/services/code-audit',
+    ]) {
+      expect(INDEXABLE_PATHS).not.toContain(gone);
     }
-  });
-
-  it('keeps the Colombia page in Spanish only, and every other page in all four', () => {
-    expect(INDEXABLE_PATHS).toContain(COLOMBIA_PATH);
-    expect(pageLanguages(COLOMBIA_PATH)).toEqual(['es']);
     expect(pageLanguages('/projects')).toEqual(LANGUAGES);
   });
 
@@ -95,9 +92,7 @@ describe('social cards', () => {
   const publicDir = resolve(__dirname, '../../../public');
 
   it('gives every indexable page but the home its own card per language', () => {
-    expect(ogImagePath('/services/cloud-cost', 'es')).toBe(
-      '/og/services-cloud-cost.es.jpg',
-    );
+    expect(ogImagePath('/oss', 'es')).toBe('/og/oss.es.jpg');
     expect(ogImagePath('/', 'fr')).toBe('/og-card.jpg');
     expect(ogImagePath('/blog', 'en')).toBe('/og/blog.en.jpg');
     expect(ogImagePath('/blog/cut-aws-bill-without-rewrite', 'es')).toBe(
@@ -171,6 +166,32 @@ describe('the site host', () => {
     );
     expect(redirect).toMatchObject({
       destination: `${SITE_URL}/:path*`,
+      permanent: true,
+    });
+  });
+
+  // Old links (search results, shared posts) land on the work, not a 404.
+  it('sends every removed page to the projects, permanently', () => {
+    const vercel = JSON.parse(
+      readFileSync(join(repo, 'vercel.json'), 'utf8'),
+    ) as {
+      redirects: Array<{
+        source: string;
+        destination: string;
+        permanent: boolean;
+      }>;
+    };
+    const to = (source: string) =>
+      vercel.redirects.find((r) => r.source === source);
+    for (const [source, destination] of [
+      ['/services/:slug*', '/projects'],
+      ['/checklist', '/projects'],
+      ['/consultor-software-colombia', '/es/projects'],
+    ]) {
+      expect(to(source)).toMatchObject({ destination, permanent: true });
+    }
+    expect(to('/:lang(es|fr|de)/services/:slug*')).toMatchObject({
+      destination: '/:lang/projects',
       permanent: true,
     });
   });

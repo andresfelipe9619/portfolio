@@ -10,6 +10,46 @@
       ],
       "destination": "https://www.andressuarez.dev/:path*",
       "permanent": true
+    },
+    {
+      "source": "/services/:slug*",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(es|fr|de)/services/:slug*",
+      "destination": "/:lang/projects",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(es|fr|de)/services",
+      "destination": "/:lang/projects",
+      "permanent": true
+    },
+    {
+      "source": "/checklist",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(es|fr|de)/checklist",
+      "destination": "/:lang/projects",
+      "permanent": true
+    },
+    {
+      "source": "/consultor-software-colombia",
+      "destination": "/es/projects",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(es|fr|de)/consultor-software-colombia",
+      "destination": "/es/projects",
+      "permanent": true
     }
   ],
   "headers": [
