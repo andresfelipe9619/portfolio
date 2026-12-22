@@ -69,6 +69,7 @@
     "stor": "🗄️ [STOR] IndexedDB: abierto en {{idb}}ms → settings, cache, secrets [no le digas a la NSA]",
     "worker": "🥷 [WORKER] ServiceWorker registrado en {{sw}}ms [ninja silencioso activado]",
     "wss": "🔌 [WSS] WebSocket vivo ({{ws}}ms) [latido constante, no un Tamagotchi]",
+    "ready": "✅ [LISTO] {{site}} está arriba. Disfruta el recorrido.",
     "fact1": "👾 Dato curioso: Este portafolio carga más rápido que las palomitas de microondas.",
     "fact2": "💼 Consejo pro: La hoja de vida viene con escaneo de virus gratis. De nada."
   },

@@ -69,6 +69,7 @@
     "stor": "🗄️ [STOR] IndexedDB: opened in {{idb}}ms → settings, cache, secrets [don’t tell the NSA]",
     "worker": "🥷 [WORKER] ServiceWorker registered in {{sw}}ms [silent ninja engaged]",
     "wss": "🔌 [WSS] WebSocket alive ({{ws}}ms) [heartbeat steady, not a Tamagotchi]",
+    "ready": "✅ [READY] {{site}} is up. Enjoy the tour.",
     "fact1": "👾 Fun fact: This portfolio loads faster than microwave popcorn.",
     "fact2": "💼 Pro tip: The résumé comes with a free virus scan. You're welcome."
   },

@@ -69,6 +69,7 @@
     "stor": "🗄️ [STOR] IndexedDB: geöffnet in {{idb}}ms → Einstellungen, Cache, Geheimnisse [sag es nicht der NSA]",
     "worker": "🥷 [WORKER] ServiceWorker registriert in {{sw}}ms [stiller Ninja ist aktiviert]",
     "wss": "🔌 [WSS] WebSocket lebt ({{ws}}ms) [Herzschlag stetig, kein Tamagotchi]",
+    "ready": "✅ [BEREIT] {{site}} ist online. Viel Spaß beim Umsehen.",
     "fact1": "👾 Fun Fact: Dieses Portfolio lädt schneller als Mikrowellen-Popcorn.",
     "fact2": "💼 Pro-Tipp: Der Lebenslauf kommt mit kostenlosem Virenscan. Gern geschehen."
   },

@@ -69,6 +69,7 @@
     "stor": "🗄️ [STOR] IndexedDB: ouvert en {{idb}}ms → settings, cache, secrets [ne le dis pas à la NSA]",
     "worker": "🥷 [WORKER] ServiceWorker enregistré en {{sw}}ms [ninja silencieux activé]",
     "wss": "🔌 [WSS] WebSocket en vie ({{ws}}ms) [rythme cardiaque stable, pas un Tamagotchi]",
+    "ready": "✅ [PRÊT] {{site}} est en ligne. Bonne visite.",
     "fact1": "👾 Fait amusant: Ce portfolio charge plus vite que du pop-corn au micro-ondes.",
     "fact2": "💼 Conseil de pro : Le CV est livré avec un scan antivirus gratuit. De rien."
   },
