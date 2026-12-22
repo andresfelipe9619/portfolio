@@ -2,17 +2,6 @@ import { SKILLS_DICT } from './skills-dict';
 
 const work = [
   {
-    company: 'GP Strategies',
-    badges: [SKILLS_DICT.TYPESCRIPT],
-    location: 'Remote',
-    title: 'Full-Stack TypeScript Engineer, AI Applications',
-    logoUrl: '',
-    start: 'May 2026',
-    end: 'Present',
-    description:
-      'AI Applications: Building and scaling full-stack TypeScript applications across several AI-enabled products, owning large features from technical design to delivery, and raising engineering standards through code reviews.',
-  },
-  {
     company: 'HireWorks — Client: Turnstile',
     href: 'https://turnstile.ai',
     badges: [

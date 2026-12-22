@@ -1,50 +1,6 @@
 {
   "underConstruction": "This site is still under construction—thanks for the patience!",
   "downloadResume": "Download Resume",
-  "testimonialTitle": "What people I've built for say",
-  "faqTitle": "The questions people ask before booking",
-  "faq": [
-    {
-      "id": "price",
-      "question": "Why pay for an audit instead of just starting?",
-      "answer": "Because the most expensive line of code is the one that solves the wrong problem. The Reality Check costs less than one month of the mistake it usually prevents, and the fee is credited if we keep working together within 30 days."
-    },
-    {
-      "id": "availability",
-      "question": "Are you available full-time?",
-      "answer": "No, and that's on purpose. Embedded work is part-time (~10–15 h/week) and booked ahead. Audits have fixed scopes and dates. If you need someone 40 hours a week tomorrow, I'll tell you on the fit call and point you somewhere better."
-    },
-    {
-      "id": "team",
-      "question": "Do you work alone?",
-      "answer": "I lead every engagement and I'm the one you talk to. When a job needs more hands, trusted specialists join, and I stay accountable for their work."
-    },
-    {
-      "id": "existing-team",
-      "question": "We already have developers. Why would we need you?",
-      "answer": "Good: they know things I don't. I make the hard decisions easier and the hard part shippable, then get out of the way. Most of my work ends with your team owning everything."
-    },
-    {
-      "id": "confidentiality",
-      "question": "What about confidentiality?",
-      "answer": "NDA by default. Nothing about your project appears on this site, or anywhere, without your written permission."
-    },
-    {
-      "id": "stack",
-      "question": "What do you work with?",
-      "answer": "Mostly TypeScript and Node.js on AWS, React and Next.js up front, PostgreSQL underneath, and LLMs (Bedrock, OpenAI, Anthropic, LangChain) where they earn their keep. Make, n8n or Apps Script when code would be overkill."
-    },
-    {
-      "id": "where",
-      "question": "Where are you, and which time zones do you cover?",
-      "answer": "Cali, Colombia (UTC−5). That overlaps the full US working day and the European afternoon. Calls in English or Spanish."
-    },
-    {
-      "id": "after",
-      "question": "What happens after the fit call?",
-      "answer": "Within 24 hours you get a short written summary of what we discussed. If a Reality Check makes sense, it comes with a fixed price and dates. If it doesn't, I'll say so, and you keep the recommendations."
-    }
-  ],
   "timelineTitle": "Every project, on the map",
   "timelineSubtitle": "Scroll or swipe and the globe follows. Tap a project for its story.",
   "viewAllProjects": "View All Projects",
@@ -52,61 +8,24 @@
   "projectsTitle": "Projects",
   "projectsSubtitle": "Here are some of the projects I've worked on.",
   "contact": {
-    "title0": "Let's see if this",
-    "title1": "makes sense",
-    "subtitle": "A 30-minute video call to understand your situation and tell you honestly what I'd do. For both of us, it's a way to find out whether we should work together.",
-    "cardTitle": "Five questions before we talk",
-    "nameLabel": "What should I call you?",
+    "title0": "Say",
+    "title1": "hi",
+    "subtitle": "A question about a project, an open-source repo or something I wrote? Send me a message.",
+    "nameLabel": "Your name",
     "namePlaceholder": "Your name",
-    "emailLabel": "Your email address",
-    "messageLabel": "What are you trying to achieve?",
-    "messagePlaceholder": "The outcome, not the tech. e.g. \"Get our AI assistant into production before the March launch.\"",
-    "sendBtn": "Request my fit call",
+    "emailLabel": "Your email",
+    "messageLabel": "Your message",
+    "messagePlaceholder": "What's on your mind?",
+    "sendBtn": "Send message",
     "sendingBtn": "Sending…",
-    "footerNote": "Your answers go straight to my inbox and nowhere else. Usual reply: within 24 hours.",
-    "successTitle": "Got it. Talk soon.",
-    "successDesc": "I'll read your answers and reply within 24 hours with a few times that work.",
+    "footerNote": "Your message goes straight to my inbox.",
+    "successTitle": "Got it, thanks.",
+    "successDesc": "Your message is in my inbox.",
     "errorTitle": "That didn't go through 😅",
-    "errorDesc": "Your answers are still right here, exactly as you wrote them. Give it another go.",
-    "kicker": "/book",
-    "whatTitle": "What to expect",
-    "what": [
-      {
-        "label": "Length",
-        "value": "30 minutes, video"
-      },
-      {
-        "label": "Cost",
-        "value": "Free. No obligation, no pitch deck"
-      },
-      {
-        "label": "Agenda",
-        "value": "Your situation, what's worrying you, and 3 honest recommendations"
-      },
-      {
-        "label": "After",
-        "value": "A written summary within 24 h and, if it fits, a fixed-price Reality Check proposal"
-      }
-    ],
-    "bookingTitle": "Pick a time",
-    "bookingDesc": "Choose a slot in my calendar. The questions below help me prepare, so we skip the small talk.",
-    "bookingBtn": "Open my calendar",
-    "cardDesc": "Short answers are fine. I read every one before the call, and I reply within 24 hours with times.",
-    "companyLabel": "Company and your role",
-    "companyPlaceholder": "e.g. Acme, founder",
-    "situationLabel": "Which one sounds like you?",
-    "situations": {
-      "idea": "I have an idea or an AI plan",
-      "running": "Something's running and it worries me",
-      "ship": "We need this shipped",
-      "unsure": "Not sure yet"
-    },
-    "frustrationLabel": "What's frustrating you about it right now?",
-    "worriesLabel": "What worries you about bringing someone in?",
-    "successLabel": "What would a great outcome look like?",
-    "decisionLabel": "Who else is involved in the decision?",
-    "optional": "optional",
-    "emailSubject": "Fit call request"
+    "errorDesc": "Your message is still right here, exactly as you wrote it. Give it another go.",
+    "kicker": "/contact",
+    "emailSubject": "Message from andressuarez.dev",
+    "linksLabel": "Where to find me"
   },
   "ossPage": {
     "title": "Open Source as My Supernova.",
@@ -127,7 +46,11 @@
     "sourceLink": "Built in the open — peek under the hood",
     "navLabel": "Contact and legal",
     "contact": "Contact",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "workNavLabel": "Work",
+    "projects": "Projects",
+    "oss": "Open source",
+    "blog": "Blog"
   },
   "loading": {
     "skipBtn": "🤖 I'm not here for logs, show me the code →",
@@ -146,8 +69,9 @@
     "stor": "🗄️ [STOR] IndexedDB: opened in {{idb}}ms → settings, cache, secrets [don’t tell the NSA]",
     "worker": "🥷 [WORKER] ServiceWorker registered in {{sw}}ms [silent ninja engaged]",
     "wss": "🔌 [WSS] WebSocket alive ({{ws}}ms) [heartbeat steady, not a Tamagotchi]",
+    "ready": "✅ [READY] {{site}} is up. Enjoy the tour.",
     "fact1": "👾 Fun fact: This portfolio loads faster than microwave popcorn.",
-    "fact2": "💼 Pro tip: Hire this dev before Netflix makes a docuseries."
+    "fact2": "💼 Pro tip: The résumé comes with a free virus scan. You're welcome."
   },
   "clientsLabel": "Teams I've worked with",
   "easterEggs": {
@@ -188,8 +112,8 @@
   },
   "seo": {
     "home": {
-      "title": "Software audits & Forward Deployed Engineering",
-      "description": "Your product was built fast, by an agency, a freelancer or an AI. I make it something you can trust, run and afford. Fixed-price audits, embedded engagements, free 30-min fit call."
+      "title": "Software engineer: SaaS, cloud & AI projects",
+      "description": "Portfolio of Andrés Suárez, a senior software engineer in Cali, Colombia: 9+ years and 30+ projects in SaaS, cloud and AI, mostly TypeScript, Node.js and AWS."
     },
     "projects": {
       "title": "SaaS, cloud & AI projects in 12 countries",
@@ -200,51 +124,25 @@
       "description": "Production-ready tools, serverless experiments and battle-tested utilities. Fork them, break them, remix them."
     },
     "contact": {
-      "title": "Book a free 30-minute fit call",
-      "description": "A free 30-minute call: your situation, what's worrying you, and 3 honest recommendations. Written summary within 24 hours."
+      "title": "Contact: say hi",
+      "description": "Email, GitHub and LinkedIn, or a short message form that goes straight to my inbox."
     },
     "caseStudy": {
       "fallbackTitle": "Case Study Not Found",
       "title": "{{service}} for {{client}}: case study"
-    },
-    "checklist": {
-      "title": "Code & cloud audit checklist: 10 checks",
-      "description": "A free checklist for any codebase, cloud bill or AI pilot: invoices, backups, secrets, deploys, AI cost per request and more."
     },
     "privacy": {
       "title": "Privacy policy: what this site collects and why",
       "description": "What andressuarez.dev collects, why, and how to say no: cookieless visit counts, Google Analytics and Clarity only with your consent, anonymous error reports, and a contact form that goes straight to my inbox."
     },
     "blog": {
-      "title": "Blog: code audits & AWS costs for startups",
-      "description": "Practical notes for founders and small teams: what to check in code you inherited, and how to cut an AWS bill without rewriting anything."
+      "title": "Blog: notes on code and AWS costs",
+      "description": "Notes on what to check in code you inherited, and how to cut an AWS bill without rewriting anything."
     }
   },
   "marquee": {
     "pause": "Pause the scrolling",
     "resume": "Resume the scrolling"
-  },
-  "heroStats": [
-    {
-      "value": "30+",
-      "label": "systems in production"
-    },
-    {
-      "value": "12",
-      "label": "countries"
-    },
-    {
-      "value": "~30%",
-      "label": "off one AWS bill"
-    },
-    {
-      "value": "SOC 2",
-      "label": "& investor due diligence"
-    }
-  ],
-  "exploreToast": {
-    "title": "Straight to the prices. Respect.",
-    "description": "Most people pretend they're not looking. 🧾"
   },
   "favoriteQuote": {
     "label": "Words to work by",
@@ -256,7 +154,7 @@
   },
   "resumeScan": {
     "warningTitle": "⚠️ Heads up: this PDF is highly contagious",
-    "warningDesc": "Known side effects: sudden interview invites and an urge to refactor everything. We'll run a quick safety scan first. Or not — your call.",
+    "warningDesc": "Known side effects: an urge to refactor everything and strong opinions about cloud bills. We'll run a quick safety scan first. Or not — your call.",
     "cancel": "Cancel",
     "skip": "Skip the scan",
     "confirm": "Run the scan",
@@ -273,54 +171,16 @@
     ]
   },
   "hero": {
-    "eyebrow": "Independent consultant · Forward Deployed Engineer",
-    "line1": "Built fast.",
-    "line2": "Now it has to",
-    "punch": "work.",
-    "sub": "Your product was built by an agency, a freelancer or an AI. I read how it's really used (logs, bills, traffic), then make it something you can trust, run and afford.",
-    "ctaPrimary": "Book a 30-min fit call",
-    "ctaMicro": "Free · 30 min · you leave with 3 honest recommendations, even if we never work together.",
-    "ctaSecondary": "See how the Reality Check works"
-  },
-  "paths": {
-    "kicker": "Three ways in",
-    "title": "Which one sounds like you?",
-    "subtitle": "Pick the one that's keeping you up at night. Each starts with something small and useful.",
-    "items": {
-      "idea": {
-        "label": "I have an idea or an AI plan",
-        "situation": "You're about to spend real money on a build, a vendor or an AI feature, and you'd like someone with no stake in the sale to look first.",
-        "worries": [
-          "Build, buy or no-code?",
-          "Will it scale, or will it just bill?",
-          "Is the AI part a product or a demo?"
-        ],
-        "cta": "Start with an Idea Reality Check"
-      },
-      "running": {
-        "label": "Something's running and it worries me",
-        "situation": "The developer or the agency left, the cloud bill keeps growing, or the AI pilot never reached production. It works. Mostly. Nobody wants to touch it.",
-        "worries": [
-          "Nobody understands the code",
-          "The bill grew and nobody knows why",
-          "An investor or a big customer is about to look"
-        ],
-        "cta": "Start with a Project Reality Check"
-      },
-      "ship": {
-        "label": "We need this shipped",
-        "situation": "You know what to build. Your team doesn't have the senior hands, or the hours, for the hard part.",
-        "worries": [
-          "The hard part keeps slipping",
-          "Hiring a senior takes months",
-          "You need someone who has done it before"
-        ],
-        "cta": "See the embedded engagement"
-      }
-    }
+    "eyebrow": "Senior Software & Solutions Engineer · Cali, Colombia",
+    "line1": "I build software",
+    "line2": "that keeps working in",
+    "punch": "production.",
+    "sub": "I'm Andrés, a full-stack engineer with 9+ years and 30+ projects across 12 countries. Mostly TypeScript, Node.js and AWS, with AI where it earns its place. I like the unglamorous parts: reading how a system is really used, right-sizing what it runs on, and leaving code the next person isn't afraid to touch.",
+    "ctaPrimary": "See my work",
+    "ctaSecondary": "About me"
   },
   "beliefs": {
-    "kicker": "What I believe",
+    "kicker": "How I think",
     "title": "Four opinions some engineers will argue with",
     "items": [
       {
@@ -341,302 +201,14 @@
       }
     ]
   },
-  "offers": {
-    "kicker": "Working together",
-    "title": "Small first step. Bigger steps only if they earn it.",
-    "subtitle": "Fixed prices where the work is fixed. No retainer on day one, no surprise invoices.",
-    "from": "from",
-    "items": {
-      "fitCall": {
-        "name": "Fit call",
-        "tagline": "Is this worth fixing?",
-        "price": "Free",
-        "duration": "30 min · video",
-        "gets": [
-          "Your situation, read back to you in plain words",
-          "3 honest recommendations, even if we never work together",
-          "A straight answer on whether a Reality Check makes sense"
-        ],
-        "cta": "Book the fit call"
-      },
-      "realityCheck": {
-        "name": "The Reality Check",
-        "tagline": "A fixed-price audit of an idea or a running system",
-        "price": "USD 1,500",
-        "priceAlt": "Idea · from USD 1,500 — Running system · from USD 2,500",
-        "duration": "1–2 weeks",
-        "gets": [
-          "Code, architecture, cloud bill, security and delivery, reviewed",
-          "A written report with a prioritized plan, with prices",
-          "A \"don't do\" list. Often the most valuable page",
-          "A 60-min walkthrough with you and your team",
-          "Fee credited to an embedded engagement within 30 days"
-        ],
-        "cta": "Start with a fit call",
-        "badge": "Most clients start here"
-      },
-      "embedded": {
-        "name": "Embedded",
-        "tagline": "Forward deployed on the hard part",
-        "price": "USD 4,000 / month",
-        "duration": "Part-time, ~10–15 h/week · min. 1 month · booked ahead",
-        "gets": [
-          "I join your team and own the hard part",
-          "Weekly demos, not weekly status reports",
-          "Handover docs so you're never dependent on me"
-        ],
-        "cta": "Ask about availability"
-      },
-      "keepWatch": {
-        "name": "Keep Watch",
-        "tagline": "So the bill and the architecture don't drift back",
-        "price": "USD 800 / month",
-        "duration": "Monthly · for past clients",
-        "gets": [
-          "A monthly architecture and cost review",
-          "Async access for the decisions that can't wait",
-          "Someone who already knows your system"
-        ],
-        "cta": "Ask about Keep Watch"
-      }
-    },
-    "capacity": "I lead every engagement. When a job needs more hands, trusted specialists join, and I stay accountable. Embedded spots are part-time and booked ahead, so there are only a few.",
-    "notFor": {
-      "title": "Probably not a fit if…",
-      "items": [
-        "You're shopping for the cheapest hourly rate.",
-        "You need a yes for a decision that's already made.",
-        "You want \"Uber, but for X\" for USD 500."
-      ]
-    }
-  },
-  "services": {
-    "navLabel": "Services",
-    "related": "Other ways I can help",
-    "allOffers": "All offers and prices",
-    "faqTitle": "Questions",
-    "ctaTitle": "Start with a free 30-minute call",
-    "ctaBody": "Your situation, read back in plain words, and 3 honest recommendations, even if we never work together.",
-    "readMore": "See what's included",
-    "items": {
-      "codeAudit": {
-        "name": "Code & architecture audit",
-        "seoTitle": "Code & architecture audit for startups",
-        "seoDescription": "Fixed-price audit of code, architecture, cloud bill and security for products built fast by an agency, a freelancer or an AI. 1–2 weeks, from USD 1,500.",
-        "kicker": "The Reality Check",
-        "title": "Can you trust the code you paid for?",
-        "intro": "Your product was built fast, by an agency, a freelancer or an AI. It works, mostly, but nobody wants to touch it, the developer who knew it has left, or an investor or a big customer is about to look. The Reality Check tells you what you actually have before you spend more on it.",
-        "sections": [
-          {
-            "title": "Who it's for",
-            "items": [
-              "Founders whose agency or freelancer has moved on",
-              "Teams about to face investor technical due diligence",
-              "Anyone about to spend real money on a build, a vendor or an AI feature who wants someone with no stake in the sale to look first"
-            ]
-          },
-          {
-            "title": "What you get",
-            "items": [
-              "Code, architecture, cloud bill, security and delivery, reviewed",
-              "A written report with a prioritized plan, with prices",
-              "A \"don't do\" list. Often the most valuable page",
-              "A 60-min walkthrough with you and your team",
-              "Fee credited to an embedded engagement within 30 days"
-            ]
-          }
-        ],
-        "facts": [
-          {
-            "label": "Price and time",
-            "body": "An idea from USD 1,500, a running system from USD 2,500. 1–2 weeks."
-          },
-          {
-            "label": "How it works",
-            "body": "Receipts First. I read the bills, logs, traffic and repo before recommending anything, then we decide together what to keep, cut, build and not do, in writing."
-          },
-          {
-            "label": "Proof",
-            "body": "I led engineering at Brooklyn Vendor Assurance, a regtech SaaS used by regulated companies such as banks, from 2019 to 2025. When investors ran technical due diligence, we took about 30% off the infrastructure bill and closed about 80% of security vulnerabilities. So I know what the other side will ask."
-          }
-        ],
-        "faq": [
-          {
-            "question": "Why pay for an audit instead of just starting?",
-            "answer": "Because the most expensive line of code is the one that solves the wrong problem. The Reality Check costs less than one month of the mistake it usually prevents, and the fee is credited if we keep working together within 30 days."
-          },
-          {
-            "question": "What about confidentiality?",
-            "answer": "NDA by default. Nothing about your project appears on this site, or anywhere, without your written permission."
-          }
-        ],
-        "cta": "Book the free 30-min fit call"
-      },
-      "cloudCost": {
-        "name": "AWS cost review",
-        "seoTitle": "AWS cost review: why the bill keeps growing",
-        "seoDescription": "I read your AWS bills and logs first, then right-size, remove what nobody uses, and leave a plan your team can keep. Fixed price, from USD 2,500.",
-        "kicker": "Cloud costs",
-        "title": "Why is your AWS bill so high?",
-        "intro": "The first thing I open is the invoice, not the code. Bills and logs show how a system is really used; the repo shows how someone imagined it. Most products need less infrastructure, not more.",
-        "sections": [
-          {
-            "title": "Where the money usually goes",
-            "items": [
-              "Always-on servers for an app that's used a few times a day",
-              "Daily backups kept forever",
-              "Load balancers and instances nobody remembers creating",
-              "Capacity kept \"just in case\" and paid for every month"
-            ]
-          },
-          {
-            "title": "What clients got",
-            "items": [
-              "Klazia (Colombia): finished a stalled Strapi and database migration, right-sized the server, moved backups from daily to every two days keeping the last seven, and removed unused instances, load balancers and storage.",
-              "Factoring Abogados (Colombia): an event-driven system on AWS Lambda for about 500 judicial cases, so it only costs money while someone is using it.",
-              "Brooklyn Vendor Assurance (United Kingdom): about 30% off the infrastructure bill."
-            ]
-          }
-        ],
-        "facts": [
-          {
-            "label": "How to start",
-            "body": "A Reality Check for a running system, from USD 2,500, 1–2 weeks. Afterwards, Keep Watch (from USD 800 a month) is a monthly cost and architecture review so the bill doesn't quietly drift back."
-          }
-        ],
-        "faq": [
-          {
-            "question": "What do you work with?",
-            "answer": "Mostly TypeScript and Node.js on AWS, React and Next.js up front, PostgreSQL underneath, and LLMs (Bedrock, OpenAI, Anthropic, LangChain) where they earn their keep. Make, n8n or Apps Script when code would be overkill."
-          }
-        ],
-        "cta": "Book the free 30-min fit call"
-      },
-      "forwardDeployed": {
-        "name": "Forward Deployed Engineer",
-        "seoTitle": "Part-time senior engineer, embedded in your team",
-        "seoDescription": "Forward deployed on the hard part: part-time, about 10–15 hours a week, weekly demos and handover docs. From USD 4,000 a month, one-month minimum.",
-        "kicker": "Embedded",
-        "title": "Senior hands for the hard part, without a months-long hire",
-        "intro": "You know what to build. Your team doesn't have the senior hands, or the hours, for the hard part, and hiring a senior takes months.",
-        "sections": [
-          {
-            "title": "What you get",
-            "items": [
-              "I join your team and own the hard part",
-              "Weekly demos, not weekly status reports",
-              "Handover docs so you're never dependent on me"
-            ]
-          }
-        ],
-        "facts": [
-          {
-            "label": "Terms",
-            "body": "Part-time, about 10–15 hours a week, one-month minimum, booked ahead. From USD 4,000 a month. Spots are few."
-          },
-          {
-            "label": "Proof",
-            "body": "At Kuno Digital, a digital-transformation consultancy in Panama, I chose the right tool per problem, turned what worked into reusable templates, and mentored the ops team until it ran the flows without me. At Brooklyn Vendor Assurance I led engineering for six years."
-          }
-        ],
-        "faq": [
-          {
-            "question": "We already have developers. Why would we need you?",
-            "answer": "Good: they know things I don't. I make the hard decisions easier and the hard part shippable, then get out of the way. Most of my work ends with your team owning everything."
-          },
-          {
-            "question": "Do you work alone?",
-            "answer": "I lead every engagement and I'm the one you talk to. When a job needs more hands, trusted specialists join, and I stay accountable for their work."
-          },
-          {
-            "question": "Are you available full-time?",
-            "answer": "No, and that's on purpose. Embedded work is part-time (~10–15 h/week) and booked ahead. Audits have fixed scopes and dates. If you need someone 40 hours a week tomorrow, I'll tell you on the fit call and point you somewhere better."
-          }
-        ],
-        "cta": "Ask about availability"
-      },
-      "aiInProduction": {
-        "name": "AI in production",
-        "seoTitle": "Take your AI pilot to production",
-        "seoDescription": "An AI demo is 10% of the work. I make the other 90% boring: predictable cost, failure handling, evaluation, and a team that can maintain it next year.",
-        "kicker": "AI in production",
-        "title": "Your AI demo works. Now it has to run.",
-        "intro": "An AI demo is 10% of the work. The other 90% is making it boring: predictable cost, failure handling, evaluation, and someone who can maintain it next year. Many pilots never reach production for exactly that reason.",
-        "sections": [
-          {
-            "title": "What I look at",
-            "items": [
-              "Is the AI part a product or a demo?",
-              "What does each call cost, and what happens when usage grows?",
-              "What happens when the model is wrong, slow or down?",
-              "How do you know it's still good next month?"
-            ]
-          }
-        ],
-        "facts": [
-          {
-            "label": "Proof",
-            "body": "At Brooklyn Vendor Assurance I brought generative AI (AWS Bedrock) into production for vendor risk assessments, in a platform used by regulated companies such as banks."
-          },
-          {
-            "label": "Stack",
-            "body": "AWS Bedrock, OpenAI, Anthropic and LangChain, on TypeScript and Node.js."
-          },
-          {
-            "label": "How to start",
-            "body": "A Reality Check for an idea (from USD 1,500) if you haven't built it yet, or for a running system (from USD 2,500) if the pilot exists. Embedded work if you need it shipped."
-          }
-        ],
-        "faq": [
-          {
-            "question": "What happens after the fit call?",
-            "answer": "Within 24 hours you get a short written summary of what we discussed. If a Reality Check makes sense, it comes with a fixed price and dates. If it doesn't, I'll say so, and you keep the recommendations."
-          }
-        ],
-        "cta": "Book the free 30-min fit call"
-      }
-    }
-  },
-  "process": {
-    "kicker": "The process",
-    "title": "Receipts First",
-    "subtitle": "It has a name because I do it every single time, in this order.",
-    "steps": [
-      {
-        "title": "Read the receipts",
-        "body": "Bills, logs, traffic, the repo, the team's calendar. How it's really used, not how it was pitched."
-      },
-      {
-        "title": "Decide",
-        "body": "What to keep, what to cut, what to build, and what not to do. In writing, with prices."
-      },
-      {
-        "title": "Ship",
-        "body": "Embedded with your team on the hard part. Weekly demos you can click."
-      },
-      {
-        "title": "Keep watch",
-        "body": "A monthly look so the bill and the architecture don't quietly drift back."
-      }
-    ],
-    "noLongerTitle": "What you stop dealing with",
-    "noLonger": [
-      "A cloud bill nobody can explain",
-      "Being scared to touch the code you paid for",
-      "Translating between the business and the developers",
-      "Evaluating AI tools and vendors on your own",
-      "Chasing a freelancer for updates",
-      "Finding out what's wrong when an investor does"
-    ]
-  },
   "stories": {
-    "kicker": "Proof",
-    "title": "Judgment, not adjectives",
-    "subtitle": "Four decisions from real projects. The interesting part is usually what I told the client not to do.",
+    "kicker": "Selected work",
+    "title": "Four projects, told in full",
+    "subtitle": "The problem, what I did, what I chose not to do, and what changed. Every other project is on the projects page.",
     "labels": {
       "problem": "The problem",
       "decision": "What I did",
-      "against": "What I advised against",
+      "against": "What I chose not to do",
       "result": "What changed"
     },
     "items": {
@@ -645,32 +217,28 @@
         "context": "Klazia needed a Strapi and database migration on AWS that had become anything but easy.",
         "decision": "Finished the migration and the performance work, then right-sized the server, moved backups from daily to every two days keeping the last seven, and removed unused instances, load balancers and storage.",
         "against": "Keeping capacity \"just in case\" and paying for it every single month.",
-        "result": "A migration that shipped, and an infrastructure sized for the platform Klazia actually had.",
-        "placeholder": "[PLACEHOLDER: monthly bill before → after, or % saved]"
+        "result": "A migration that shipped, and an infrastructure sized for the platform Klazia actually had."
       },
       "factoring": {
         "hook": "The cheapest server is the one that isn't running.",
         "context": "Factoring Abogados needed a multi-tenant SaaS for about 500 judicial cases that several people checked by hand every day, never sure whether anything had changed. It would be used in short bursts.",
         "decision": "Event-driven AWS Lambdas (with Cognito, SNS and RDS), so the system only costs money while someone is using it.",
         "against": "The default \"one server running all day\" setup, billing 24/7 for minutes of work.",
-        "result": "Nobody checks ~500 cases by hand anymore: the platform tells the team when one changes. Delivered on time, and it sleeps when the firm does.",
-        "placeholder": "[PLACEHOLDER: estimated monthly cost vs. the always-on alternative]"
+        "result": "Nobody checks ~500 cases by hand anymore: the platform tells the team when one changes. Delivered on time, and it sleeps when the firm does."
       },
       "kuno": {
         "hook": "Picking the tool came last.",
         "context": "Kuno Digital, a digital-transformation consultancy in Panama, brought me in as its senior technical consultant for clients from hotels in Panama to restaurants in Ecuador and Colombia. Every new automation was being built from scratch, with whatever tool was at hand.",
         "decision": "Chose per problem between Make, Dapta and custom-built plugins, then turned what worked into reusable templates and processes, and mentored the ops team.",
         "against": "Forcing one platform onto every problem because it was the one already paid for.",
-        "result": "Client setups built from proven pieces, every lead traceable instead of lost, and a team that runs the flows without me.",
-        "placeholder": "[PLACEHOLDER: time saved per client setup, or number of reusable templates]"
+        "result": "Client setups built from proven pieces, every lead traceable instead of lost, and a team that runs the flows without me."
       },
       "brooklyn": {
         "hook": "I've been the one answering the investors' questions.",
         "context": "Brooklyn Vendor Assurance is a regtech SaaS for vendor risk and compliance, used by regulated companies such as banks. I led its engineering from 2019 to 2025, and when investors ran their technical due diligence, the platform had to answer for its security and its AWS bill.",
         "decision": "Redesigned infrastructure with AWS security controls and a secure SDLC under SOC 2, right-sized the architecture, and brought generative AI (AWS Bedrock) into production for vendor risk assessments.",
         "against": "Treating due diligence as a slide deck instead of a system that has to survive questions.",
-        "result": "~30% off the infrastructure bill and ~80% of security vulnerabilities closed. So when I audit your system, I know what the other side will ask.",
-        "placeholder": "[PLACEHOLDER: the one investor question that surprised you, and your answer]",
+        "result": "~30% off the infrastructure bill and ~80% of security vulnerabilities closed.",
         "specifics": {
           "problem": [
             "Every Lambda opened its own MySQL connection, so traffic peaks saturated the database",
@@ -686,76 +254,23 @@
   },
   "about": {
     "kicker": "About",
-    "title": "Why I work this way",
+    "title": "A bit about me",
     "origin": [
-      "One of the reasons I started doing this differently is that I got tired of seeing small teams pay for software and cloud they don't use, and then be scared to touch the code they paid for.",
-      "I kept getting called in after the fact: the lead engineer had left mid-project, the migration had stalled, the monthly bill had quietly grown. Every time, the fix started the same way: look at what's actually happening before deciding anything. So I built my practice around that."
+      "I'm a software engineer from Cali, Colombia. I've spent 9+ years building SaaS, cloud, AI and GIS systems, from university projects to platforms that regulated companies rely on.",
+      "What I enjoy most is the backend and the infrastructure under it: figuring out how a system is really used, then making it faster, cheaper or easier to keep alive. I like mentoring the people I work with, and building small open-source tools on the side."
     ],
-    "originPlaceholder": "[PLACEHOLDER: one real moment, 2–3 sentences, in your words]",
     "facts": "Based in Cali, Colombia · Remote with teams in the US, Europe and Latin America · English & Spanish",
     "history": "See the full timeline"
   },
   "finalCta": {
-    "title": "Not sure which box you're in?",
-    "subtitle": "That's exactly what the fit call is for. Thirty minutes, no slides, no pitch.",
-    "primary": "Book a 30-min fit call",
-    "micro": "Free · no obligation · written summary within 24 h",
-    "secondaryLead": "Not ready to talk yet?",
-    "secondary": "Read the 10 things I check first"
+    "title": "That's the short version",
+    "subtitle": "Every project, with its stack and its story, is on the projects page.",
+    "primary": "See my work",
+    "secondaryLead": "Want to say hi?",
+    "secondary": "Get in touch"
   },
   "nav": {
-    "book": "Book a call"
-  },
-  "placeholderNote": "Only visible in dev and preview builds",
-  "checklist": {
-    "kicker": "/checklist",
-    "title": "Before you trust it",
-    "subtitle": "10 things I check in any codebase, cloud bill or AI pilot. Free, no email required. Do them yourself, or let me do them for you.",
-    "items": [
-      {
-        "title": "Read the last three cloud invoices line by line",
-        "body": "Sort by cost. For every line over 5% of the total, ask who uses it and when. You'll usually find a server, a database or a NAT gateway nobody can explain."
-      },
-      {
-        "title": "Compare traffic to capacity",
-        "body": "If the app is busy a few hours a day and the servers run 24/7, you're paying for the quiet hours. Serverless or schedules might fit better."
-      },
-      {
-        "title": "Check backups by restoring one",
-        "body": "A backup you've never restored is a hope. Also check how often they run and how many you keep: daily forever is rarely what you need."
-      },
-      {
-        "title": "Find out who can deploy",
-        "body": "If the answer is \"only the person who left\", that's your first risk, before any code review."
-      },
-      {
-        "title": "Look for the secrets",
-        "body": "API keys in the repo, in the frontend bundle or in a shared doc. Rotate anything you find, then move it somewhere with access control."
-      },
-      {
-        "title": "Count what you pay for and don't use",
-        "body": "Old environments, idle load balancers, forgotten storage buckets, SaaS seats for people who left."
-      },
-      {
-        "title": "Ask what happens when it fails",
-        "body": "Is there an alert? Who receives it? An error nobody hears about is the expensive kind."
-      },
-      {
-        "title": "For AI features: price one real request",
-        "body": "Tokens in, tokens out, retries, embeddings. Multiply by real usage. Many pilots are fine in a demo and alarming at a thousand users a day."
-      },
-      {
-        "title": "For AI features: write down how you'd know it's wrong",
-        "body": "If nobody can describe a bad answer, nobody is measuring them. Ten real examples with expected outputs beat any benchmark."
-      },
-      {
-        "title": "Write the \"don't do\" list",
-        "body": "Before planning what to build, write what you won't: the rewrite, the extra service, the trendy tool. It's usually where the savings are."
-      }
-    ],
-    "ctaTitle": "Did three or more of these make you nervous?",
-    "ctaBody": "That's normal, and it's what the Reality Check is for. Start with a free 30-min fit call.",
-    "cta": "Book a 30-min fit call"
+    "work": "See my work"
   },
   "projectDialog": {
     "stack": "Tech stack",
@@ -768,23 +283,23 @@
     "kicker": "/privacy",
     "title": "Privacy, in plain words",
     "subtitle": "No legalese marathon. Here's what this site collects, why, and how to say no. Short version: less than your average weather app. No ads, no selling, no creepy retargeting.",
-    "updated": "Last updated: December 18, 2026",
+    "updated": "Last updated: December 22, 2026",
     "sections": [
       {
         "title": "Who's behind this site",
-        "body": "Me, Andrés Suárez, an independent software consultant based in Cali, Colombia. Any question about your data goes to {{email}}."
+        "body": "Me, Andrés Suárez, a software engineer based in Cali, Colombia. Any question about your data goes to {{email}}."
       },
       {
         "title": "What gets measured, and when",
-        "body": "Always, for everyone: Vercel Analytics counts visits without cookies and without storing anything in your browser. It gets the page, the site that sent you, your approximate country and city, and your device type, system and browser. It doesn't keep your IP address, and the way it tells visits apart is thrown away after 24 hours. Only if you say yes: Google Analytics records the pages you view and whether you send the contact form or book a call, and Microsoft Clarity records how you scroll and where you click. Both use cookies. Say no, or don't answer, and those two never load, and the site works exactly the same."
+        "body": "Always, for everyone: Vercel Analytics counts visits without cookies and without storing anything in your browser. It gets the page, the site that sent you, your approximate country and city, and your device type, system and browser. It doesn't keep your IP address, and the way it tells visits apart is thrown away after 24 hours. Only if you say yes: Google Analytics records the pages you view and whether you send the contact form, and Microsoft Clarity records how you scroll and where you click. Both use cookies. Say no, or don't answer, and those two never load, and the site works exactly the same."
       },
       {
         "title": "Error reports",
         "body": "When something breaks, Sentry gets a report so I can fix it: the error, the page and your browser, plus anonymous speed timings. No name, no email, no cookies. Only if you said yes to measurement, Sentry may also keep a short replay of the visit with every bit of text and media hidden."
       },
       {
-        "title": "The contact form and bookings",
-        "body": "What you type in the form travels through Web3Forms straight to my inbox, and I use it only to answer you. Booking a call happens on Google Calendar, under Google's own privacy policy."
+        "title": "The contact form",
+        "body": "What you type in the form travels through Web3Forms straight to my inbox, and I use it only to answer you."
       },
       {
         "title": "The loading screen",
@@ -822,15 +337,11 @@
   },
   "blog": {
     "kicker": "/blog",
-    "title": "Notes from the audits",
-    "intro": "What I check, what I usually find and what I'd do about it. Written for founders and small teams, not for engineers to argue about in the comments.",
+    "title": "Notes",
+    "intro": "What I look at first in a codebase or a cloud bill, and what I usually find, written in plain words.",
     "inEnglish": "In English",
     "minutes": "{{count}} min read",
     "back": "All articles",
-    "related": "Related service:",
-    "ctaTitle": "Want someone to look at yours?",
-    "ctaBody": "Start with a free 30-minute call: your situation, read back in plain words, and 3 honest recommendations, even if we never work together.",
-    "cta": "Book the free 30-min fit call",
     "posts": {
       "before-you-inherit-code": {
         "title": "What to check before you inherit code built by an agency or an AI",
@@ -842,6 +353,25 @@
         "seoTitle": "Cut your AWS bill without a rewrite: 7 steps",
         "description": "Most AWS bills grow because of things nobody decided: servers on all night, backups kept forever, resources nobody owns. Where to look first, in order."
       }
+    },
+    "seeWork": "See my work"
+  },
+  "heroStats": [
+    {
+      "value": "9+",
+      "label": "years building software"
+    },
+    {
+      "value": "30+",
+      "label": "projects in production"
+    },
+    {
+      "value": "12",
+      "label": "countries"
+    },
+    {
+      "value": "SOC 2",
+      "label": "regulated environments"
     }
-  }
+  ]
 }

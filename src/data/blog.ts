@@ -1,9 +1,4 @@
-import {
-  BLOG_POSTS,
-  type BlogSlug,
-  type Language,
-  type ServiceSlug,
-} from '@/lib/site';
+import { BLOG_POSTS, type BlogSlug, type Language } from '@/lib/site';
 
 /**
  * The articles, newest first. Each one's title and description live in the
@@ -15,19 +10,15 @@ export const POSTS = [
   {
     slug: 'before-you-inherit-code',
     published: '2026-12-21',
-    service: 'code-audit',
   },
   {
     slug: 'cut-aws-bill-without-rewrite',
     published: '2026-12-21',
-    service: 'cloud-cost',
   },
 ] as const satisfies ReadonlyArray<{
   slug: BlogSlug;
   /** YYYY-MM-DD, the day it went live. */
   published: string;
-  /** The service page the article ends on. */
-  service: ServiceSlug;
 }>;
 
 export type Post = (typeof POSTS)[number] & {

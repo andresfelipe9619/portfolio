@@ -1,50 +1,6 @@
 {
   "underConstruction": "Diese Seite befindet sich noch im Aufbau – danke für Ihre Geduld!",
-  "downloadResume": "Lebenslauf Herunterladen",
-  "testimonialTitle": "Was meine Auftraggeber sagen",
-  "faqTitle": "Was man mich vor der Buchung fragt",
-  "faq": [
-    {
-      "id": "price",
-      "question": "Warum für ein Audit zahlen, statt direkt loszulegen?",
-      "answer": "Weil die teuerste Codezeile die ist, die das falsche Problem löst. Der Reality Check kostet weniger als ein Monat mit dem Fehler, den er meist verhindert, und wird angerechnet, wenn wir innerhalb von 30 Tagen weiterarbeiten."
-    },
-    {
-      "id": "availability",
-      "question": "Sind Sie in Vollzeit verfügbar?",
-      "answer": "Nein, und das ist Absicht. Einsätze im Team sind Teilzeit (~10–15 Std./Woche) und werden mit Vorlauf gebucht. Audits haben feste Umfänge und Termine. Wenn Sie ab morgen jemanden 40 Stunden pro Woche brauchen, sage ich Ihnen das im Gespräch und empfehle eine bessere Option."
-    },
-    {
-      "id": "team",
-      "question": "Arbeiten Sie allein?",
-      "answer": "Ich leite jeden Einsatz und bin Ihr Ansprechpartner. Wenn mehr Hände nötig sind, kommen vertrauenswürdige Spezialisten dazu, und ich verantworte ihre Arbeit."
-    },
-    {
-      "id": "existing-team",
-      "question": "Wir haben schon Entwickler. Wozu bräuchten wir Sie?",
-      "answer": "Gut so: Die wissen Dinge, die ich nicht weiß. Ich mache schwierige Entscheidungen leichter und den schwierigen Teil lieferbar, dann ziehe ich mich zurück. Die meisten Einsätze enden damit, dass Ihr Team alles selbst verantwortet."
-    },
-    {
-      "id": "confidentiality",
-      "question": "Und die Vertraulichkeit?",
-      "answer": "Standardmäßig mit NDA. Nichts über Ihr Projekt erscheint auf dieser Seite oder sonst irgendwo ohne Ihre schriftliche Zustimmung."
-    },
-    {
-      "id": "stack",
-      "question": "Womit arbeiten Sie?",
-      "answer": "Vor allem TypeScript und Node.js auf AWS, React und Next.js im Frontend, PostgreSQL darunter und LLMs (Bedrock, OpenAI, Anthropic, LangChain), wo sie sich lohnen. Make, n8n oder Apps Script, wenn Code übertrieben wäre."
-    },
-    {
-      "id": "where",
-      "question": "Wo sind Sie, und welche Zeitzonen decken Sie ab?",
-      "answer": "Cali, Kolumbien (UTC−5). Das überschneidet sich mit dem gesamten US-Arbeitstag und dem europäischen Nachmittag. Gespräche auf Englisch oder Spanisch."
-    },
-    {
-      "id": "after",
-      "question": "Was passiert nach dem Gespräch?",
-      "answer": "Innerhalb von 24 Stunden erhalten Sie eine kurze schriftliche Zusammenfassung. Wenn ein Reality Check sinnvoll ist, kommt er mit Festpreis und Terminen. Wenn nicht, sage ich es Ihnen, und Sie behalten die Empfehlungen."
-    }
-  ],
+  "downloadResume": "Lebenslauf herunterladen",
   "timelineTitle": "Jedes Projekt auf der Karte",
   "timelineSubtitle": "Scrollen oder wischen Sie, der Globus folgt. Tippen Sie auf ein Projekt für seine Geschichte.",
   "viewAllProjects": "Alle Projekte anzeigen",
@@ -52,61 +8,24 @@
   "projectsTitle": "Projekte",
   "projectsSubtitle": "Hier sind einige der Projekte, an denen ich gearbeitet habe.",
   "contact": {
-    "title0": "Schauen wir, ob das",
-    "title1": "Sinn ergibt",
-    "subtitle": "Ein 30-minütiges Videogespräch, um Ihre Situation zu verstehen und Ihnen ehrlich zu sagen, was ich tun würde. Für uns beide der Weg herauszufinden, ob wir zusammenarbeiten sollten.",
-    "cardTitle": "Fünf Fragen vor dem Gespräch",
-    "nameLabel": "Wie darf ich Sie nennen?",
-    "namePlaceholder": "Ihr Name",
-    "emailLabel": "Ihre E-Mail-Adresse",
-    "messageLabel": "Was möchten Sie erreichen?",
-    "messagePlaceholder": "Das Ergebnis, nicht die Technik. z. B. „Unseren KI-Assistenten vor dem März-Launch in Produktion bringen.“",
-    "sendBtn": "Gespräch anfragen",
+    "title0": "Sag",
+    "title1": "Hallo",
+    "subtitle": "Eine Frage zu einem Projekt, einem Open-Source-Repo oder etwas, das ich geschrieben habe? Schick mir eine Nachricht.",
+    "nameLabel": "Dein Name",
+    "namePlaceholder": "Dein Name",
+    "emailLabel": "Deine E-Mail",
+    "messageLabel": "Deine Nachricht",
+    "messagePlaceholder": "Was hast du auf dem Herzen?",
+    "sendBtn": "Nachricht senden",
     "sendingBtn": "Wird gesendet…",
-    "footerNote": "Ihre Antworten landen direkt in meinem Postfach und nirgendwo sonst. Übliche Antwortzeit: innerhalb von 24 Stunden.",
-    "successTitle": "Angekommen. Bis bald.",
-    "successDesc": "Ich lese Ihre Antworten und melde mich innerhalb von 24 Stunden mit ein paar Terminen.",
+    "footerNote": "Deine Nachricht landet direkt in meinem Postfach.",
+    "successTitle": "Angekommen, danke.",
+    "successDesc": "Deine Nachricht ist in meinem Postfach.",
     "errorTitle": "Das hat nicht geklappt 😅",
-    "errorDesc": "Ihre Antworten sind noch da, genau wie Sie sie geschrieben haben. Versuchen Sie es noch einmal.",
-    "kicker": "/buchen",
-    "whatTitle": "Was Sie erwartet",
-    "what": [
-      {
-        "label": "Dauer",
-        "value": "30 Minuten, per Video"
-      },
-      {
-        "label": "Kosten",
-        "value": "Kostenlos. Unverbindlich, ohne Verkaufspräsentation"
-      },
-      {
-        "label": "Agenda",
-        "value": "Ihre Situation, was Sie beunruhigt, und 3 ehrliche Empfehlungen"
-      },
-      {
-        "label": "Danach",
-        "value": "Eine schriftliche Zusammenfassung in 24 Std. und, wenn es passt, ein Festpreis-Angebot für einen Reality Check"
-      }
-    ],
-    "bookingTitle": "Termin wählen",
-    "bookingDesc": "Wählen Sie einen Termin in meinem Kalender. Die Fragen unten helfen mir bei der Vorbereitung.",
-    "bookingBtn": "Meinen Kalender öffnen",
-    "cardDesc": "Kurze Antworten reichen. Ich lese jede vor dem Gespräch und antworte innerhalb von 24 Stunden mit Terminen.",
-    "companyLabel": "Firma und Ihre Rolle",
-    "companyPlaceholder": "z. B. Acme, Gründerin",
-    "situationLabel": "Was davon klingt nach Ihnen?",
-    "situations": {
-      "idea": "Ich habe eine Idee oder einen KI-Plan",
-      "running": "Etwas läuft und macht mir Sorgen",
-      "ship": "Das muss endlich live gehen",
-      "unsure": "Weiß ich noch nicht"
-    },
-    "frustrationLabel": "Was frustriert Sie gerade daran?",
-    "worriesLabel": "Was beunruhigt Sie daran, jemanden dazuzuholen?",
-    "successLabel": "Wie sähe ein großartiges Ergebnis aus?",
-    "decisionLabel": "Wer ist noch an der Entscheidung beteiligt?",
-    "optional": "optional",
-    "emailSubject": "Anfrage Kennenlerngespräch"
+    "errorDesc": "Deine Nachricht ist noch da, genau wie du sie geschrieben hast. Versuch es noch einmal.",
+    "kicker": "/kontakt",
+    "emailSubject": "Nachricht über andressuarez.dev",
+    "linksLabel": "Wo du mich findest"
   },
   "ossPage": {
     "title": "Open Source als Meine Supernova.",
@@ -127,7 +46,11 @@
     "sourceLink": "Offen gebaut — werfen Sie einen Blick unter die Haube",
     "navLabel": "Kontakt und Rechtliches",
     "contact": "Kontakt",
-    "privacy": "Datenschutz"
+    "privacy": "Datenschutz",
+    "workNavLabel": "Arbeit",
+    "projects": "Projekte",
+    "oss": "Open Source",
+    "blog": "Blog"
   },
   "loading": {
     "skipBtn": "🤖 Ich bin nicht wegen der Logs hier, zeig mir den Code →",
@@ -146,8 +69,9 @@
     "stor": "🗄️ [STOR] IndexedDB: geöffnet in {{idb}}ms → Einstellungen, Cache, Geheimnisse [sag es nicht der NSA]",
     "worker": "🥷 [WORKER] ServiceWorker registriert in {{sw}}ms [stiller Ninja ist aktiviert]",
     "wss": "🔌 [WSS] WebSocket lebt ({{ws}}ms) [Herzschlag stetig, kein Tamagotchi]",
+    "ready": "✅ [BEREIT] {{site}} ist online. Viel Spaß beim Umsehen.",
     "fact1": "👾 Fun Fact: Dieses Portfolio lädt schneller als Mikrowellen-Popcorn.",
-    "fact2": "💼 Pro-Tipp: Stell diesen Entwickler ein, bevor Netflix eine Doku-Serie dreht."
+    "fact2": "💼 Pro-Tipp: Der Lebenslauf kommt mit kostenlosem Virenscan. Gern geschehen."
   },
   "clientsLabel": "Teams, mit denen ich gearbeitet habe",
   "easterEggs": {
@@ -185,8 +109,8 @@
   },
   "seo": {
     "home": {
-      "title": "Software-Audits & Forward Deployed Engineering",
-      "description": "Ihr Produkt wurde schnell gebaut, von einer Agentur, einem Freelancer oder einer KI. Ich mache daraus etwas Verlässliches, Betreibbares und Bezahlbares. Festpreis-Audits, Einsätze im Team, kostenloses 30-Min-Gespräch."
+      "title": "Softwareentwickler: SaaS-, Cloud- und KI-Projekte",
+      "description": "Portfolio von Andrés Suárez, Senior-Softwareentwickler in Cali, Kolumbien: über 9 Jahre und 30 Projekte in SaaS, Cloud und KI, vor allem mit TypeScript, Node.js und AWS."
     },
     "projects": {
       "title": "SaaS-, Cloud- & KI-Projekte in 12 Ländern",
@@ -197,51 +121,25 @@
       "description": "Produktionsreife Tools, Serverless-Experimente und kampferprobte Utilities. Forken, kaputtmachen, remixen."
     },
     "contact": {
-      "title": "Kostenloses 30-Minuten-Gespräch buchen",
-      "description": "Ein kostenloses 30-Minuten-Gespräch: Ihre Situation, was Sie beunruhigt, und 3 ehrliche Empfehlungen. Schriftliche Zusammenfassung innerhalb von 24 Stunden."
+      "title": "Kontakt: sag Hallo",
+      "description": "E-Mail, GitHub und LinkedIn, oder ein kurzes Formular, das direkt in meinem Postfach landet."
     },
     "caseStudy": {
       "fallbackTitle": "Fallstudie Nicht Gefunden",
       "title": "{{service}} für {{client}}: Fallstudie"
-    },
-    "checklist": {
-      "title": "Code- & Cloud-Audit-Checkliste: 10 Punkte",
-      "description": "Eine kostenlose Checkliste für jede Codebasis, Cloud-Rechnung oder jeden KI-Piloten: Rechnungen, Backups, Zugangsdaten, Deployments, KI-Kosten pro Anfrage und mehr."
     },
     "privacy": {
       "title": "Datenschutz: was diese Website erfasst und warum",
       "description": "Was andressuarez.dev erfasst, warum und wie du ablehnst: Besuchszählung ohne Cookies, Google Analytics und Clarity nur mit deiner Zustimmung, anonyme Fehlerberichte und ein Formular, das direkt in meinem Postfach landet."
     },
     "blog": {
-      "title": "Blog: Code-Audits und AWS-Kosten",
-      "description": "Praktische Notizen für Gründer und kleine Teams: was Sie in übernommenem Code prüfen sollten und wie Sie die AWS-Rechnung ohne Rewrite senken."
+      "title": "Blog: Notizen zu Code und AWS-Kosten",
+      "description": "Notizen dazu, was man in geerbtem Code prüfen sollte, und wie man eine AWS-Rechnung senkt, ohne etwas neu zu schreiben."
     }
   },
   "marquee": {
     "pause": "Laufband anhalten",
     "resume": "Laufband fortsetzen"
-  },
-  "heroStats": [
-    {
-      "value": "30+",
-      "label": "Systeme in Produktion"
-    },
-    {
-      "value": "12",
-      "label": "Länder"
-    },
-    {
-      "value": "~30%",
-      "label": "weniger auf einer AWS-Rechnung"
-    },
-    {
-      "value": "SOC 2",
-      "label": "& Investoren-Due-Diligence"
-    }
-  ],
-  "exploreToast": {
-    "title": "Direkt zu den Preisen. Respekt.",
-    "description": "Die meisten tun so, als würden sie nicht danach suchen. 🧾"
   },
   "favoriteQuote": {
     "label": "Ein Leitsatz",
@@ -253,7 +151,7 @@
   },
   "resumeScan": {
     "warningTitle": "⚠️ Achtung: Dieses PDF ist hochansteckend",
-    "warningDesc": "Bekannte Nebenwirkungen: plötzliche Einladungen zu Vorstellungsgesprächen und der Drang, alles zu refactoren. Wir machen zuerst einen kurzen Sicherheitsscan. Oder auch nicht — Ihre Entscheidung.",
+    "warningDesc": "Bekannte Nebenwirkungen: der Drang, alles zu refactoren, und feste Meinungen zu Cloud-Rechnungen. Wir machen zuerst einen kurzen Sicherheitsscan. Oder auch nicht — Ihre Entscheidung.",
     "cancel": "Abbrechen",
     "skip": "Scan überspringen",
     "confirm": "Scan starten",
@@ -270,54 +168,16 @@
     ]
   },
   "hero": {
-    "eyebrow": "Unabhängiger Berater · Forward Deployed Engineer",
-    "line1": "Schnell gebaut.",
-    "line2": "Jetzt muss es",
-    "punch": "funktionieren.",
-    "sub": "Ihr Produkt wurde von einer Agentur, einem Freelancer oder einer KI gebaut. Ich schaue mir an, wie es wirklich genutzt wird (Logs, Rechnungen, Traffic), und mache daraus etwas, dem Sie vertrauen können: stabil im Betrieb und bezahlbar.",
-    "ctaPrimary": "30-Min-Kennenlerngespräch buchen",
-    "ctaMicro": "Kostenlos · 30 Min · Sie bekommen 3 ehrliche Empfehlungen, auch wenn wir nie zusammenarbeiten.",
-    "ctaSecondary": "So funktioniert der Reality Check"
-  },
-  "paths": {
-    "kicker": "Drei Einstiege",
-    "title": "Was davon klingt nach Ihnen?",
-    "subtitle": "Wählen Sie das, was Ihnen den Schlaf raubt. Jeder Weg beginnt mit etwas Kleinem und Nützlichem.",
-    "items": {
-      "idea": {
-        "label": "Ich habe eine Idee oder einen KI-Plan",
-        "situation": "Sie wollen echtes Geld in eine Entwicklung, einen Anbieter oder ein KI-Feature stecken und möchten, dass jemand ohne Verkaufsinteresse vorher draufschaut.",
-        "worries": [
-          "Bauen, kaufen oder No-Code?",
-          "Skaliert das, oder kostet es nur?",
-          "Ist der KI-Teil ein Produkt oder eine Demo?"
-        ],
-        "cta": "Mit einem Ideen-Reality-Check starten"
-      },
-      "running": {
-        "label": "Etwas läuft und macht mir Sorgen",
-        "situation": "Der Entwickler oder die Agentur ist weg, die Cloud-Rechnung wächst, oder der KI-Pilot hat es nie in Produktion geschafft. Es funktioniert. Meistens. Niemand will es anfassen.",
-        "worries": [
-          "Niemand versteht den Code",
-          "Die Rechnung ist gewachsen und keiner weiß warum",
-          "Ein Investor oder Großkunde schaut bald genauer hin"
-        ],
-        "cta": "Mit einem Projekt-Reality-Check starten"
-      },
-      "ship": {
-        "label": "Das muss endlich live gehen",
-        "situation": "Sie wissen, was gebaut werden soll. Ihrem Team fehlen die erfahrenen Leute, oder die Stunden, für den schwierigen Teil.",
-        "worries": [
-          "Der schwierige Teil verzögert sich ständig",
-          "Einen Senior einzustellen dauert Monate",
-          "Sie brauchen jemanden, der das schon gemacht hat"
-        ],
-        "cta": "Zum Einsatz im Team"
-      }
-    }
+    "eyebrow": "Senior Software & Solutions Engineer · Cali, Kolumbien",
+    "line1": "Ich baue Software,",
+    "line2": "die auch in",
+    "punch": "Produktion hält.",
+    "sub": "Ich bin Andrés, Full-Stack-Engineer mit über 9 Jahren und mehr als 30 Projekten in 12 Ländern. Vor allem TypeScript, Node.js und AWS, mit KI, wo sie sich lohnt. Ich mag die unspektakulären Teile: verstehen, wie ein System wirklich genutzt wird, die Infrastruktur passend dimensionieren und Code hinterlassen, den die nächste Person ohne Angst anfasst.",
+    "ctaPrimary": "Meine Arbeit ansehen",
+    "ctaSecondary": "Über mich"
   },
   "beliefs": {
-    "kicker": "Woran ich glaube",
+    "kicker": "Wie ich denke",
     "title": "Vier Meinungen, bei denen mir manche Ingenieure widersprechen werden",
     "items": [
       {
@@ -338,302 +198,14 @@
       }
     ]
   },
-  "offers": {
-    "kicker": "Zusammenarbeit",
-    "title": "Ein kleiner erster Schritt. Größere nur, wenn sie es sich verdienen.",
-    "subtitle": "Festpreise, wo die Arbeit feststeht. Kein Retainer am ersten Tag, keine Überraschungsrechnungen.",
-    "from": "ab",
-    "items": {
-      "fitCall": {
-        "name": "Kennenlerngespräch",
-        "tagline": "Lohnt es sich, das zu reparieren?",
-        "price": "Kostenlos",
-        "duration": "30 Min · Video",
-        "gets": [
-          "Ihre Situation, in einfachen Worten zurückgespiegelt",
-          "3 ehrliche Empfehlungen, auch wenn wir nie zusammenarbeiten",
-          "Eine klare Antwort, ob ein Reality Check sinnvoll ist"
-        ],
-        "cta": "Gespräch buchen"
-      },
-      "realityCheck": {
-        "name": "Der Reality Check",
-        "tagline": "Ein Festpreis-Audit einer Idee oder eines laufenden Systems",
-        "price": "1.500 USD",
-        "priceAlt": "Idee · ab 1.500 USD — Laufendes System · ab 2.500 USD",
-        "duration": "1–2 Wochen",
-        "gets": [
-          "Code, Architektur, Cloud-Rechnung, Sicherheit und Delivery geprüft",
-          "Ein schriftlicher Bericht mit priorisiertem Plan und Preisen",
-          "Eine „Finger weg“-Liste. Oft die wertvollste Seite",
-          "Eine 60-minütige Besprechung mit Ihnen und Ihrem Team",
-          "Wird angerechnet, wenn innerhalb von 30 Tagen ein Einsatz im Team folgt"
-        ],
-        "cta": "Mit dem Gespräch starten",
-        "badge": "Hier starten die meisten Kunden"
-      },
-      "embedded": {
-        "name": "Im Team",
-        "tagline": "Mitten in Ihrem Team, am schwierigen Teil",
-        "price": "4.000 USD / Monat",
-        "duration": "Teilzeit, ~10–15 Std./Woche · mind. 1 Monat · mit Vorlauf gebucht",
-        "gets": [
-          "Ich steige in Ihr Team ein und übernehme den schwierigen Teil",
-          "Wöchentliche Demos statt wöchentlicher Statusberichte",
-          "Übergabedokumentation, damit Sie nie von mir abhängig sind"
-        ],
-        "cta": "Verfügbarkeit anfragen"
-      },
-      "keepWatch": {
-        "name": "Keep Watch",
-        "tagline": "Damit Rechnung und Architektur nicht wieder abdriften",
-        "price": "800 USD / Monat",
-        "duration": "Monatlich · für bisherige Kunden",
-        "gets": [
-          "Ein monatliches Architektur- und Kosten-Review",
-          "Asynchroner Zugang für Entscheidungen, die nicht warten können",
-          "Jemand, der Ihr System bereits kennt"
-        ],
-        "cta": "Keep Watch anfragen"
-      }
-    },
-    "capacity": "Ich leite jeden Einsatz. Wenn mehr Hände nötig sind, kommen vertrauenswürdige Spezialisten dazu, und ich bleibe verantwortlich. Einsätze im Team sind Teilzeit und werden mit Vorlauf gebucht, deshalb gibt es nur wenige Plätze.",
-    "notFor": {
-      "title": "Wahrscheinlich nicht passend, wenn…",
-      "items": [
-        "Sie den günstigsten Stundensatz suchen.",
-        "Sie ein Ja für eine bereits getroffene Entscheidung brauchen.",
-        "Sie „Uber, aber für X“ für 500 USD wollen."
-      ]
-    }
-  },
-  "services": {
-    "navLabel": "Leistungen",
-    "related": "Wobei ich sonst helfen kann",
-    "allOffers": "Alle Angebote und Preise",
-    "faqTitle": "Fragen",
-    "ctaTitle": "Starten Sie mit einem kostenlosen 30-Minuten-Gespräch",
-    "ctaBody": "Ihre Lage, in klaren Worten zusammengefasst, und 3 ehrliche Empfehlungen, auch wenn wir nie zusammenarbeiten.",
-    "readMore": "Was enthalten ist",
-    "items": {
-      "codeAudit": {
-        "name": "Code- und Architektur-Audit",
-        "seoTitle": "Code- und Architektur-Audit für Startups",
-        "seoDescription": "Festpreis-Audit von Code, Architektur, Cloud-Rechnung und Sicherheit für Produkte, die schnell von einer Agentur oder KI gebaut wurden. Ab 1.500 USD.",
-        "kicker": "The Reality Check",
-        "title": "Können Sie dem Code trauen, für den Sie bezahlt haben?",
-        "intro": "Ihr Produkt wurde schnell gebaut, von einer Agentur, einem Freelancer oder einer KI. Es läuft, meistens, aber niemand will es anfassen, der Entwickler, der es kannte, ist weg, oder ein Investor oder ein großer Kunde schaut bald genau hin. The Reality Check zeigt Ihnen, was Sie wirklich haben, bevor Sie mehr hineinstecken.",
-        "sections": [
-          {
-            "title": "Für wen",
-            "items": [
-              "Gründer, deren Agentur oder Freelancer weitergezogen ist",
-              "Teams vor der technischen Due Diligence eines Investors",
-              "Alle, die gleich echtes Geld für eine Entwicklung, einen Dienstleister oder eine KI-Funktion ausgeben und vorher jemanden ohne Interesse am Verkauf draufschauen lassen wollen"
-            ]
-          },
-          {
-            "title": "Was Sie bekommen",
-            "items": [
-              "Code, Architektur, Cloud-Rechnung, Sicherheit und Delivery geprüft",
-              "Ein schriftlicher Bericht mit priorisiertem Plan und Preisen",
-              "Eine „Finger weg“-Liste. Oft die wertvollste Seite",
-              "Eine 60-minütige Besprechung mit Ihnen und Ihrem Team",
-              "Wird angerechnet, wenn innerhalb von 30 Tagen ein Einsatz im Team folgt"
-            ]
-          }
-        ],
-        "facts": [
-          {
-            "label": "Preis und Dauer",
-            "body": "Eine Idee ab 1.500 USD, ein laufendes System ab 2.500 USD. 1–2 Wochen."
-          },
-          {
-            "label": "So läuft es",
-            "body": "Receipts First. Ich lese Rechnungen, Logs, Traffic und Repository, bevor ich etwas empfehle. Dann entscheiden wir gemeinsam und schriftlich, was bleibt, was wegfällt, was gebaut wird und was nicht."
-          },
-          {
-            "label": "Der Beleg",
-            "body": "Von 2019 bis 2025 habe ich die Entwicklung bei Brooklyn Vendor Assurance geleitet, einem Regtech-SaaS für regulierte Unternehmen wie Banken. Als Investoren die technische Due Diligence durchführten, senkten wir die Infrastrukturkosten um rund 30 % und schlossen rund 80 % der Sicherheitslücken. Ich weiß also, was die andere Seite fragen wird."
-          }
-        ],
-        "faq": [
-          {
-            "question": "Warum für ein Audit zahlen, statt direkt loszulegen?",
-            "answer": "Weil die teuerste Codezeile die ist, die das falsche Problem löst. Der Reality Check kostet weniger als ein Monat mit dem Fehler, den er meist verhindert, und wird angerechnet, wenn wir innerhalb von 30 Tagen weiterarbeiten."
-          },
-          {
-            "question": "Und die Vertraulichkeit?",
-            "answer": "Standardmäßig mit NDA. Nichts über Ihr Projekt erscheint auf dieser Seite oder sonst irgendwo ohne Ihre schriftliche Zustimmung."
-          }
-        ],
-        "cta": "Kostenloses 30-Min-Gespräch buchen"
-      },
-      "cloudCost": {
-        "name": "AWS-Kostenprüfung",
-        "seoTitle": "AWS-Kostenprüfung: warum die Rechnung weiter steigt",
-        "seoDescription": "Ich lese Ihre AWS-Rechnungen und Logs, passe Größen an, entferne Ungenutztes und hinterlasse einen Plan für Ihr Team. Festpreis, ab 2.500 USD.",
-        "kicker": "Cloud-Kosten",
-        "title": "Warum ist Ihre AWS-Rechnung so hoch?",
-        "intro": "Das Erste, was ich öffne, ist die Rechnung, nicht der Code. Rechnungen und Logs zeigen, wie ein System wirklich genutzt wird; das Repository zeigt, wie es sich jemand vorgestellt hat. Die meisten Produkte brauchen weniger Infrastruktur, nicht mehr.",
-        "sections": [
-          {
-            "title": "Wohin das Geld meistens geht",
-            "items": [
-              "Server, die rund um die Uhr laufen, für eine App, die ein paar Mal am Tag genutzt wird",
-              "Tägliche Backups, die ewig aufbewahrt werden",
-              "Load Balancer und Instanzen, an deren Anlegen sich niemand erinnert",
-              "Kapazität „für alle Fälle“, jeden Monat bezahlt"
-            ]
-          },
-          {
-            "title": "Was Kunden erreicht haben",
-            "items": [
-              "Klazia (Kolumbien): eine festgefahrene Strapi- und Datenbankmigration abgeschlossen, den Server passend dimensioniert, Backups von täglich auf alle zwei Tage umgestellt (die letzten sieben bleiben) und ungenutzte Instanzen, Load Balancer und Speicher entfernt.",
-              "Factoring Abogados (Kolumbien): ein ereignisgesteuertes System auf AWS Lambda für rund 500 Gerichtsverfahren, das nur Geld kostet, während es jemand nutzt.",
-              "Brooklyn Vendor Assurance (Vereinigtes Königreich): rund 30 % weniger Infrastrukturkosten."
-            ]
-          }
-        ],
-        "facts": [
-          {
-            "label": "So fangen wir an",
-            "body": "Ein Reality Check für ein laufendes System, ab 2.500 USD, 1–2 Wochen. Danach ist Keep Watch (ab 800 USD im Monat) eine monatliche Kosten- und Architekturprüfung, damit die Rechnung nicht still und leise wieder steigt."
-          }
-        ],
-        "faq": [
-          {
-            "question": "Womit arbeiten Sie?",
-            "answer": "Vor allem TypeScript und Node.js auf AWS, React und Next.js im Frontend, PostgreSQL darunter und LLMs (Bedrock, OpenAI, Anthropic, LangChain), wo sie sich lohnen. Make, n8n oder Apps Script, wenn Code übertrieben wäre."
-          }
-        ],
-        "cta": "Kostenloses 30-Min-Gespräch buchen"
-      },
-      "forwardDeployed": {
-        "name": "Forward Deployed Engineer",
-        "seoTitle": "Senior-Entwickler in Teilzeit, direkt in Ihrem Team",
-        "seoDescription": "Im Einsatz für den schwierigen Teil: Teilzeit, etwa 10–15 Stunden pro Woche, wöchentliche Demos und Übergabe. Ab 4.000 USD im Monat.",
-        "kicker": "Embedded",
-        "title": "Senior-Erfahrung für den schwierigen Teil, ohne monatelange Suche",
-        "intro": "Sie wissen, was gebaut werden soll. Ihrem Team fehlen die Senior-Erfahrung oder die Stunden für den schwierigen Teil, und eine Senior-Stelle zu besetzen dauert Monate.",
-        "sections": [
-          {
-            "title": "Was Sie bekommen",
-            "items": [
-              "Ich steige in Ihr Team ein und übernehme den schwierigen Teil",
-              "Wöchentliche Demos statt wöchentlicher Statusberichte",
-              "Übergabedokumentation, damit Sie nie von mir abhängig sind"
-            ]
-          }
-        ],
-        "facts": [
-          {
-            "label": "Bedingungen",
-            "body": "Teilzeit, etwa 10–15 Stunden pro Woche, mindestens ein Monat, im Voraus gebucht. Ab 4.000 USD im Monat. Es gibt nur wenige Plätze."
-          },
-          {
-            "label": "Der Beleg",
-            "body": "Bei Kuno Digital, einer Beratung für digitale Transformation in Panama, habe ich für jedes Problem das passende Werkzeug gewählt, Bewährtes zu wiederverwendbaren Vorlagen gemacht und das Ops-Team begleitet, bis es die Abläufe ohne mich betrieb. Bei Brooklyn Vendor Assurance habe ich sechs Jahre lang die Entwicklung geleitet."
-          }
-        ],
-        "faq": [
-          {
-            "question": "Wir haben schon Entwickler. Wozu bräuchten wir Sie?",
-            "answer": "Gut so: Die wissen Dinge, die ich nicht weiß. Ich mache schwierige Entscheidungen leichter und den schwierigen Teil lieferbar, dann ziehe ich mich zurück. Die meisten Einsätze enden damit, dass Ihr Team alles selbst verantwortet."
-          },
-          {
-            "question": "Arbeiten Sie allein?",
-            "answer": "Ich leite jeden Einsatz und bin Ihr Ansprechpartner. Wenn mehr Hände nötig sind, kommen vertrauenswürdige Spezialisten dazu, und ich verantworte ihre Arbeit."
-          },
-          {
-            "question": "Sind Sie in Vollzeit verfügbar?",
-            "answer": "Nein, und das ist Absicht. Einsätze im Team sind Teilzeit (~10–15 Std./Woche) und werden mit Vorlauf gebucht. Audits haben feste Umfänge und Termine. Wenn Sie ab morgen jemanden 40 Stunden pro Woche brauchen, sage ich Ihnen das im Gespräch und empfehle eine bessere Option."
-          }
-        ],
-        "cta": "Nach Verfügbarkeit fragen"
-      },
-      "aiInProduction": {
-        "name": "KI in Produktion",
-        "seoTitle": "Ihren KI-Piloten in Produktion bringen",
-        "seoDescription": "Eine KI-Demo ist 10 % der Arbeit. Ich kümmere mich um die anderen 90 %: planbare Kosten, Fehlerbehandlung, Evaluierung und ein Team, das sie wartet.",
-        "kicker": "KI in Produktion",
-        "title": "Ihre KI-Demo funktioniert. Jetzt muss sie laufen.",
-        "intro": "Eine KI-Demo ist 10 % der Arbeit. Die anderen 90 % bestehen darin, sie langweilig zu machen: planbare Kosten, Fehlerbehandlung, Evaluierung und jemand, der sie nächstes Jahr noch warten kann. Viele Piloten erreichen genau deshalb nie die Produktion.",
-        "sections": [
-          {
-            "title": "Worauf ich schaue",
-            "items": [
-              "Ist der KI-Teil ein Produkt oder eine Demo?",
-              "Was kostet jeder Aufruf, und was passiert, wenn die Nutzung wächst?",
-              "Was passiert, wenn das Modell falsch liegt, langsam ist oder ausfällt?",
-              "Woran erkennen Sie, dass es nächsten Monat noch gut ist?"
-            ]
-          }
-        ],
-        "facts": [
-          {
-            "label": "Der Beleg",
-            "body": "Bei Brooklyn Vendor Assurance habe ich generative KI (AWS Bedrock) für die Risikobewertung von Lieferanten in Produktion gebracht, auf einer Plattform für regulierte Unternehmen wie Banken."
-          },
-          {
-            "label": "Technologien",
-            "body": "AWS Bedrock, OpenAI, Anthropic und LangChain, auf TypeScript und Node.js."
-          },
-          {
-            "label": "So fangen wir an",
-            "body": "Ein Reality Check für eine Idee (ab 1.500 USD), wenn noch nichts gebaut ist, oder für ein laufendes System (ab 2.500 USD), wenn der Pilot existiert. Embedded-Arbeit, wenn er ausgeliefert werden muss."
-          }
-        ],
-        "faq": [
-          {
-            "question": "Was passiert nach dem Gespräch?",
-            "answer": "Innerhalb von 24 Stunden erhalten Sie eine kurze schriftliche Zusammenfassung. Wenn ein Reality Check sinnvoll ist, kommt er mit Festpreis und Terminen. Wenn nicht, sage ich es Ihnen, und Sie behalten die Empfehlungen."
-          }
-        ],
-        "cta": "Kostenloses 30-Min-Gespräch buchen"
-      }
-    }
-  },
-  "process": {
-    "kicker": "Der Prozess",
-    "title": "Receipts First",
-    "subtitle": "Er hat einen Namen, weil ich ihn jedes Mal genau so durchlaufe, in dieser Reihenfolge.",
-    "steps": [
-      {
-        "title": "Die Belege lesen",
-        "body": "Rechnungen, Logs, Traffic, das Repository, der Kalender des Teams. Wie es wirklich genutzt wird, nicht wie es verkauft wurde."
-      },
-      {
-        "title": "Entscheiden",
-        "body": "Was bleibt, was wegfällt, was gebaut wird und was nicht. Schriftlich, mit Preisen."
-      },
-      {
-        "title": "Liefern",
-        "body": "Mitten in Ihrem Team, am schwierigen Teil. Wöchentliche Demos zum Anklicken."
-      },
-      {
-        "title": "Im Blick behalten",
-        "body": "Ein monatlicher Blick, damit Rechnung und Architektur nicht still abdriften."
-      }
-    ],
-    "noLongerTitle": "Womit Sie sich nicht mehr herumschlagen",
-    "noLonger": [
-      "Eine Cloud-Rechnung, die niemand erklären kann",
-      "Die Angst, den bezahlten Code anzufassen",
-      "Zwischen Business und Entwicklern übersetzen",
-      "KI-Tools und -Anbieter allein bewerten",
-      "Einem Freelancer für Updates hinterherlaufen",
-      "Erst durch einen Investor erfahren, was nicht stimmt"
-    ]
-  },
   "stories": {
-    "kicker": "Belege",
-    "title": "Urteilsvermögen, keine Adjektive",
-    "subtitle": "Vier Entscheidungen aus echten Projekten. Spannend ist meist, wovon ich abgeraten habe.",
+    "kicker": "Ausgewählte Arbeit",
+    "title": "Vier Projekte, ganz erzählt",
+    "subtitle": "Das Problem, was ich getan habe, worauf ich bewusst verzichtet habe und was sich verändert hat. Alle anderen Projekte stehen auf der Projektseite.",
     "labels": {
       "problem": "Das Problem",
       "decision": "Was ich getan habe",
-      "against": "Wovon ich abgeraten habe",
+      "against": "Worauf ich bewusst verzichtet habe",
       "result": "Was sich verändert hat"
     },
     "items": {
@@ -642,32 +214,28 @@
         "context": "Klazia brauchte eine Strapi- und Datenbankmigration auf AWS, die alles andere als einfach geworden war.",
         "decision": "Migration und Performance-Arbeit abgeschlossen, dann den Server richtig dimensioniert, Backups von täglich auf alle zwei Tage umgestellt (die letzten sieben bleiben) und ungenutzte Instanzen, Load Balancer und Speicher entfernt.",
         "against": "Kapazität „für alle Fälle“ zu behalten und jeden Monat dafür zu zahlen.",
-        "result": "Eine abgeschlossene Migration und eine Infrastruktur in der Größe der Plattform, die Klazia tatsächlich hatte.",
-        "placeholder": "[PLACEHOLDER: Monatsrechnung vorher → nachher, oder % gespart]"
+        "result": "Eine abgeschlossene Migration und eine Infrastruktur in der Größe der Plattform, die Klazia tatsächlich hatte."
       },
       "factoring": {
         "hook": "Der günstigste Server ist der, der nicht läuft.",
         "context": "Factoring Abogados brauchte ein mandantenfähiges SaaS für rund 500 Gerichtsverfahren, die mehrere Leute täglich von Hand prüften, ohne zu wissen, ob sich etwas geändert hatte. Genutzt in kurzen Schüben.",
         "decision": "Ereignisgesteuerte AWS Lambdas (mit Cognito, SNS und RDS), damit das System nur Geld kostet, während es genutzt wird.",
         "against": "Das Standard-Setup „ein Server, der den ganzen Tag läuft“, das rund um die Uhr für Minuten Arbeit abrechnet.",
-        "result": "Niemand prüft mehr ~500 Verfahren von Hand: Die Plattform meldet dem Team, wenn sich eines ändert. Pünktlich geliefert, und sie schläft, wenn die Kanzlei schläft.",
-        "placeholder": "[PLACEHOLDER: geschätzte Monatskosten vs. die Always-on-Alternative]"
+        "result": "Niemand prüft mehr ~500 Verfahren von Hand: Die Plattform meldet dem Team, wenn sich eines ändert. Pünktlich geliefert, und sie schläft, wenn die Kanzlei schläft."
       },
       "kuno": {
         "hook": "Das Werkzeug kam zuletzt.",
         "context": "Kuno Digital, eine Beratung für digitale Transformation in Panama, holte mich als Senior Technical Consultant für Kunden von Hotels in Panama bis zu Restaurants in Ecuador und Kolumbien. Jede neue Automatisierung wurde von Grund auf gebaut, mit dem Werkzeug, das gerade zur Hand war.",
         "decision": "Je nach Problem zwischen Make, Dapta und eigenen Plugins gewählt, Bewährtes in wiederverwendbare Vorlagen und Prozesse überführt und das Ops-Team geschult.",
         "against": "Eine einzige Plattform für jedes Problem zu erzwingen, nur weil sie schon bezahlt war.",
-        "result": "Kunden-Setups aus erprobten Bausteinen, jeder Lead nachverfolgbar statt verloren, und ein Team, das die Flows ohne mich betreibt.",
-        "placeholder": "[PLACEHOLDER: eingesparte Zeit pro Kunden-Setup oder Anzahl wiederverwendbarer Vorlagen]"
+        "result": "Kunden-Setups aus erprobten Bausteinen, jeder Lead nachverfolgbar statt verloren, und ein Team, das die Flows ohne mich betreibt."
       },
       "brooklyn": {
         "hook": "Ich war derjenige, der die Fragen der Investoren beantwortet hat.",
         "context": "Brooklyn Vendor Assurance ist ein Regtech-SaaS für Lieferantenrisiko und Compliance, das regulierte Unternehmen wie Banken nutzen. Ich habe die Entwicklung von 2019 bis 2025 geleitet, und als Investoren ihre technische Due Diligence durchführten, musste die Plattform für ihre Sicherheit und ihre AWS-Rechnung geradestehen.",
         "decision": "Infrastruktur mit AWS-Sicherheitskontrollen und sicherem SDLC unter SOC 2 neu aufgebaut, Architektur richtig dimensioniert und generative KI (AWS Bedrock) für Lieferantenrisikobewertungen in Produktion gebracht.",
         "against": "Due Diligence als Foliensatz zu behandeln statt als System, das Fragen standhalten muss.",
-        "result": "~30 % weniger Infrastrukturkosten und ~80 % der Sicherheitslücken geschlossen. Wenn ich Ihr System prüfe, weiß ich, was die andere Seite fragen wird.",
-        "placeholder": "[PLACEHOLDER: die Investorenfrage, die Sie überrascht hat, und Ihre Antwort]",
+        "result": "~30 % weniger Infrastrukturkosten und ~80 % der Sicherheitslücken geschlossen.",
         "specifics": {
           "problem": [
             "Jede Lambda öffnete ihre eigene MySQL-Verbindung, und Lastspitzen legten die Datenbank lahm",
@@ -683,76 +251,23 @@
   },
   "about": {
     "kicker": "Über mich",
-    "title": "Warum ich so arbeite",
+    "title": "Ein bisschen über mich",
     "origin": [
-      "Einer der Gründe, warum ich angefangen habe, es anders zu machen: Ich hatte es satt zu sehen, wie kleine Teams für Software und Cloud zahlen, die sie nicht nutzen, und dann Angst haben, den bezahlten Code anzufassen.",
-      "Ich wurde immer erst hinterher gerufen: Der Lead war mitten im Projekt gegangen, die Migration steckte fest, die Monatsrechnung war still gewachsen. Jedes Mal begann die Lösung gleich: erst anschauen, was wirklich passiert, bevor irgendetwas entschieden wird. Darum habe ich meine Arbeit darauf aufgebaut."
+      "Ich bin Softwareentwickler aus Cali, Kolumbien. Seit über 9 Jahren baue ich SaaS-, Cloud-, KI- und GIS-Systeme, von Uni-Projekten bis zu Plattformen, auf die sich regulierte Unternehmen verlassen.",
+      "Am liebsten arbeite ich am Backend und der Infrastruktur darunter: verstehen, wie ein System wirklich genutzt wird, und es dann schneller, günstiger oder leichter am Leben zu halten machen. Ich begleite gern die Leute, mit denen ich arbeite, und baue nebenbei kleine Open-Source-Tools."
     ],
-    "originPlaceholder": "[PLACEHOLDER: ein echter Moment, 2–3 Sätze, in Ihren Worten]",
     "facts": "Sitz in Cali, Kolumbien · Remote mit Teams in den USA, Europa und Lateinamerika · Englisch & Spanisch",
     "history": "Die ganze Zeitleiste ansehen"
   },
   "finalCta": {
-    "title": "Nicht sicher, was davon auf Sie zutrifft?",
-    "subtitle": "Genau dafür ist das Gespräch da. Dreißig Minuten, keine Folien, kein Pitch.",
-    "primary": "30-Min-Kennenlerngespräch buchen",
-    "micro": "Kostenlos · unverbindlich · schriftliche Zusammenfassung in 24 Std.",
-    "secondaryLead": "Noch nicht bereit für ein Gespräch?",
-    "secondary": "Die 10 Dinge lesen, die ich zuerst prüfe"
+    "title": "Das war die Kurzfassung",
+    "subtitle": "Jedes Projekt, mit Stack und Geschichte, steht auf der Projektseite.",
+    "primary": "Meine Arbeit ansehen",
+    "secondaryLead": "Lust, Hallo zu sagen?",
+    "secondary": "Schreib mir"
   },
   "nav": {
-    "book": "Gespräch buchen"
-  },
-  "placeholderNote": "Nur in Dev- und Preview-Builds sichtbar",
-  "checklist": {
-    "kicker": "/checklist",
-    "title": "Bevor Sie sich darauf verlassen",
-    "subtitle": "10 Dinge, die ich in jeder Codebasis, Cloud-Rechnung oder jedem KI-Piloten prüfe. Kostenlos, ohne E-Mail. Prüfen Sie selbst, oder lassen Sie mich das übernehmen.",
-    "items": [
-      {
-        "title": "Lesen Sie die letzten drei Cloud-Rechnungen Zeile für Zeile",
-        "body": "Sortieren Sie nach Kosten. Fragen Sie bei jeder Zeile über 5 % der Gesamtsumme, wer sie wann nutzt. Meist findet sich ein Server, eine Datenbank oder ein NAT-Gateway, das niemand erklären kann."
-      },
-      {
-        "title": "Vergleichen Sie Traffic mit Kapazität",
-        "body": "Wenn die App ein paar Stunden am Tag aktiv ist und die Server rund um die Uhr laufen, bezahlen Sie die ruhigen Stunden. Serverless oder Zeitpläne passen vielleicht besser."
-      },
-      {
-        "title": "Prüfen Sie Backups, indem Sie eines wiederherstellen",
-        "body": "Ein nie wiederhergestelltes Backup ist eine Hoffnung. Prüfen Sie auch, wie oft sie laufen und wie viele Sie behalten: tägliche Backups für immer aufzubewahren, ist selten nötig."
-      },
-      {
-        "title": "Finden Sie heraus, wer deployen kann",
-        "body": "Wenn die Antwort „nur die Person, die gegangen ist“ lautet, ist das Ihr erstes Risiko, noch vor jedem Code-Review."
-      },
-      {
-        "title": "Suchen Sie nach offenen Zugangsdaten",
-        "body": "API-Schlüssel im Repository, im Frontend-Bundle oder in einem geteilten Dokument. Rotieren Sie alles, was Sie finden, und legen Sie es an einen Ort mit Zugriffskontrolle."
-      },
-      {
-        "title": "Zählen Sie, was Sie bezahlen und nicht nutzen",
-        "body": "Alte Umgebungen, ungenutzte Load Balancer, vergessene Speicher-Buckets, SaaS-Lizenzen für Leute, die nicht mehr da sind."
-      },
-      {
-        "title": "Fragen Sie, was bei einem Ausfall passiert",
-        "body": "Gibt es einen Alarm? Wer bekommt ihn? Ein Fehler, von dem niemand erfährt, ist die teure Sorte."
-      },
-      {
-        "title": "Für KI-Features: Rechnen Sie eine echte Anfrage durch",
-        "body": "Eingabe-Tokens, Ausgabe-Tokens, Wiederholungen, Embeddings. Multiplizieren Sie mit der echten Nutzung. Viele Piloten glänzen in der Demo und werden bei tausend Nutzern am Tag teuer."
-      },
-      {
-        "title": "Für KI-Features: Schreiben Sie auf, woran Sie einen Fehler erkennen",
-        "body": "Wenn niemand eine schlechte Antwort beschreiben kann, misst sie niemand. Zehn echte Beispiele mit erwarteter Ausgabe schlagen jeden Benchmark."
-      },
-      {
-        "title": "Schreiben Sie die „Finger weg“-Liste",
-        "body": "Bevor Sie planen, was gebaut wird, schreiben Sie auf, was nicht: das Rewrite, den zusätzlichen Dienst, das Trend-Tool. Dort liegen meist die Einsparungen."
-      }
-    ],
-    "ctaTitle": "Bei drei oder mehr Punkten ein mulmiges Gefühl?",
-    "ctaBody": "Das ist normal, und genau dafür gibt es den Reality Check. Starten Sie mit einem kostenlosen 30-Minuten-Gespräch.",
-    "cta": "30-Min-Kennenlerngespräch buchen"
+    "work": "Meine Arbeit"
   },
   "projectDialog": {
     "stack": "Tech-Stack",
@@ -765,23 +280,23 @@
     "kicker": "/datenschutz",
     "title": "Datenschutz, ohne Juristendeutsch",
     "subtitle": "Kein Paragrafen-Marathon. Hier steht, was diese Website erfasst, warum und wie du Nein sagst. Kurz gesagt: weniger als deine Wetter-App. Keine Werbung, kein Datenverkauf, kein Retargeting.",
-    "updated": "Zuletzt aktualisiert: 18. Dezember 2026",
+    "updated": "Zuletzt aktualisiert: 22. Dezember 2026",
     "sections": [
       {
         "title": "Wer hinter dieser Website steht",
-        "body": "Ich, Andrés Suárez, unabhängiger Software-Berater aus Cali, Kolumbien. Fragen zu deinen Daten gehen an {{email}}."
+        "body": "Ich, Andrés Suárez, Softwareentwickler aus Cali, Kolumbien. Fragen zu deinen Daten gehen an {{email}}."
       },
       {
         "title": "Was gemessen wird, und wann",
-        "body": "Immer, für alle: Vercel Analytics zählt Besuche ohne Cookies und ohne etwas in deinem Browser zu speichern. Es erhält die Seite, die Website, von der du kommst, dein ungefähres Land und deine ungefähre Stadt sowie Gerätetyp, System und Browser. Deine IP-Adresse wird nicht gespeichert, und womit Besuche unterschieden werden, wird nach 24 Stunden verworfen. Nur wenn du zustimmst: Google Analytics erfasst die Seiten, die du ansiehst, und ob du das Kontaktformular sendest oder ein Gespräch buchst, und Microsoft Clarity erfasst, wie du scrollst und wo du klickst. Beide nutzen Cookies. Sagst du Nein oder antwortest nicht, laden diese beiden nie, und die Website funktioniert genauso."
+        "body": "Immer, für alle: Vercel Analytics zählt Besuche ohne Cookies und ohne etwas in deinem Browser zu speichern. Es erhält die Seite, die Website, von der du kommst, dein ungefähres Land und deine ungefähre Stadt sowie Gerätetyp, System und Browser. Deine IP-Adresse wird nicht gespeichert, und womit Besuche unterschieden werden, wird nach 24 Stunden verworfen. Nur wenn du zustimmst: Google Analytics erfasst die Seiten, die du ansiehst, und ob du das Kontaktformular sendest, und Microsoft Clarity erfasst, wie du scrollst und wo du klickst. Beide nutzen Cookies. Sagst du Nein oder antwortest nicht, laden diese beiden nie, und die Website funktioniert genauso."
       },
       {
         "title": "Fehlerberichte",
         "body": "Wenn etwas kaputtgeht, bekommt Sentry einen Bericht, damit ich es reparieren kann: den Fehler, die Seite und deinen Browser, dazu anonyme Ladezeiten. Kein Name, keine E-Mail, keine Cookies. Nur wenn du der Messung zugestimmt hast, kann Sentry zusätzlich eine kurze Aufzeichnung des Besuchs speichern, mit verborgenem Text und verborgenen Bildern."
       },
       {
-        "title": "Kontaktformular und Termine",
-        "body": "Was du ins Formular schreibst, geht über Web3Forms direkt in mein Postfach, und ich nutze es nur, um dir zu antworten. Gespräche werden über Google Calendar gebucht, nach Googles eigener Datenschutzerklärung."
+        "title": "Kontaktformular",
+        "body": "Was du ins Formular schreibst, geht über Web3Forms direkt in mein Postfach, und ich nutze es nur, um dir zu antworten."
       },
       {
         "title": "Der Ladebildschirm",
@@ -856,15 +371,11 @@
   },
   "blog": {
     "kicker": "/blog",
-    "title": "Notizen aus den Audits",
-    "intro": "Was ich prüfe, was ich oft finde und was ich dagegen tun würde. Für Gründer und kleine Teams geschrieben. Die Artikel gibt es vorerst auf Englisch und Spanisch.",
+    "title": "Notizen",
+    "intro": "Was ich mir in einer Codebasis oder einer Cloud-Rechnung zuerst ansehe und was ich dort oft finde, in einfachen Worten. Die Artikel gibt es vorerst auf Englisch und Spanisch.",
     "inEnglish": "Auf Englisch",
     "minutes": "{{count}} Min. Lesezeit",
     "back": "Alle Artikel",
-    "related": "Passender Service:",
-    "ctaTitle": "Soll jemand auf Ihr System schauen?",
-    "ctaBody": "Starten Sie mit einem kostenlosen 30-Minuten-Gespräch: Ihre Lage, in klaren Worten zusammengefasst, und 3 ehrliche Empfehlungen, auch wenn wir nie zusammenarbeiten.",
-    "cta": "Kostenloses 30-Min-Gespräch buchen",
     "posts": {
       "before-you-inherit-code": {
         "title": "Was Sie prüfen sollten, bevor Sie Code einer Agentur oder einer KI übernehmen",
@@ -876,6 +387,25 @@
         "seoTitle": "AWS-Rechnung senken ohne Rewrite: 7 Schritte",
         "description": "Die meisten AWS-Rechnungen wachsen durch Dinge, die niemand entschieden hat: nachts laufende Server, ewige Backups, Ressourcen ohne Besitzer."
       }
+    },
+    "seeWork": "Meine Arbeit ansehen"
+  },
+  "heroStats": [
+    {
+      "value": "9+",
+      "label": "Jahre Softwareentwicklung"
+    },
+    {
+      "value": "30+",
+      "label": "Projekte in Produktion"
+    },
+    {
+      "value": "12",
+      "label": "Länder"
+    },
+    {
+      "value": "SOC 2",
+      "label": "regulierte Umgebungen"
     }
-  }
+  ]
 }

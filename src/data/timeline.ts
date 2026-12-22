@@ -834,19 +834,6 @@ export const TIMELINE_DATA: {
     ],
     '2026': [
       {
-        title: 'GP Strategies - Full-Stack TypeScript Engineer',
-        area: 'AI',
-        kind: 'AI Applications',
-        stack: ['TypeScript'],
-        country: 'Colombia',
-        flag: '🇨🇴',
-        client: 'GP Strategies',
-        period: 'May 2026 – Present',
-        role: 'Full-Stack TypeScript Engineer, AI Applications (full-time)',
-        summary:
-          "Full-time engineer on GP Strategies' remote team, building and scaling full-stack TypeScript applications across several AI-enabled products, from new builds to growing existing systems, and owning large features end to end.",
-      },
-      {
         title: 'ITAPP - Security Advisory & Hardening',
         area: 'SaaS',
         kind: 'Security / Consulting',
@@ -874,22 +861,3 @@ export const TIMELINE_DATA: {
     ],
   },
 };
-
-export type Testimonial = {
-  quote: string;
-  client: string;
-  country?: string;
-  flag?: string;
-};
-
-// Newest first: the most recent work is the most relevant proof.
-export const TESTIMONIALS: Testimonial[] = Object.values(TIMELINE_DATA.timeline)
-  .flat()
-  .reverse()
-  .filter((item) => item.testimonial || item.review)
-  .map((item) => ({
-    quote: (item.testimonial || item.review) as string,
-    client: item.client ?? item.title,
-    country: item.country,
-    flag: item.flag,
-  }));

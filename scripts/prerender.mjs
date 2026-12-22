@@ -83,30 +83,19 @@ writePage('/404', join(dist, '404.html'), await render('/404'));
  * every deploy, and Google stops trusting a lastmod that does that.
  */
 const PAGE_SOURCES = {
-  '/': ['src/pages/Home.tsx', 'src/sections', 'src/data/consulting.ts'],
+  '/': ['src/pages/Home.tsx', 'src/sections', 'src/data/featured.ts'],
   '/projects': ['src/pages/Projects.tsx', 'src/data/timeline.ts'],
   '/oss': ['src/pages/OpenSource.tsx', 'src/data/open-source.ts'],
   '/contact': ['src/pages/Contact.tsx'],
-  '/checklist': ['src/pages/Checklist.tsx'],
   '/privacy': ['src/pages/Privacy.tsx'],
-  '/consultor-software-colombia': [
-    'src/pages/Colombia.tsx',
-    'src/data/colombia.ts',
-    'src/data/services.ts',
-  ],
   '/blog': ['src/pages/Blog.tsx', 'src/data/blog.ts'],
 };
-const SERVICE_SOURCES = ['src/pages/Service.tsx', 'src/data/services.ts'];
 const CASE_STUDY_SOURCES = ['src/pages/CaseStudy.tsx', 'src/data/timeline.ts'];
 const POST_SOURCES = ['src/pages/BlogPost.tsx', 'src/data/blog.ts'];
 const lastModified = (path) => {
   const sources =
     PAGE_SOURCES[path] ??
-    (path.startsWith('/services/')
-      ? SERVICE_SOURCES
-      : path.startsWith('/blog/')
-        ? POST_SOURCES
-        : CASE_STUDY_SOURCES);
+    (path.startsWith('/blog/') ? POST_SOURCES : CASE_STUDY_SOURCES);
   try {
     const date = execFileSync(
       'git',

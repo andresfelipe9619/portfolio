@@ -1,11 +1,9 @@
 import { render, screen, fireEvent } from '@/test/utils';
 import { vi, afterEach } from 'vitest';
 import { Header } from '../header';
-import { BOOKING_URL } from '@/data/consulting';
 
 vi.mock('@/lib/ga', () => ({
   logEvent: vi.fn(),
-  logKeyEvent: vi.fn(),
 }));
 
 describe('Header', () => {
@@ -20,13 +18,13 @@ describe('Header', () => {
     expect(homeLink).toHaveAttribute('href', '/');
   });
 
-  // Every page carries the next step, not just Home.
-  it('links to the booking calendar from every page, in a new tab', () => {
+  // Every page carries the way to the work, not just Home.
+  it('links to the projects from every page', () => {
     render(<Header onClick={vi.fn()} />);
 
-    const link = screen.getByRole('link', { name: 'nav.book' });
-    expect(link).toHaveAttribute('href', BOOKING_URL);
-    expect(link).toHaveAttribute('target', '_blank');
+    const link = screen.getByRole('link', { name: 'nav.work' });
+    expect(link).toHaveAttribute('href', '/projects');
+    expect(link).not.toHaveAttribute('target');
   });
 
   it('exposes an accessible name on the explorer toggle', () => {

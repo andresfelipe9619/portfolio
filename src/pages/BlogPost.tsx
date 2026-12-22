@@ -2,11 +2,9 @@ import { use, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MoveLeft } from 'lucide-react';
-import { RainbowButton } from '@/components/magicui/rainbow-button';
 import { Seo } from '@/components/seo';
 import { Footer } from '@/sections/footer';
 import { usePageLanguage } from '@/hooks/use-page-language';
-import { BOOKING_LINK_PROPS } from '@/data/consulting';
 import {
   formatPublished,
   loadArticle,
@@ -15,8 +13,6 @@ import {
   wordCount,
   type Post,
 } from '@/data/blog';
-import { serviceBySlug } from '@/data/services';
-import { logEvent, logKeyEvent } from '@/lib/ga';
 import { blogPostingJsonLd } from '@/lib/structured-data';
 import { blogPostPath, type Language } from '@/lib/site';
 import NotFound from './NotFound';
@@ -41,8 +37,6 @@ function PostContent({ post, language }: { post: Post; language: Language }) {
   const base = `blog.posts.${post.slug}`;
   const title = t(`${base}.title`);
   const description = t(`${base}.description`);
-  const service = serviceBySlug(post.service);
-  const where = `Blog: ${post.slug}`;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -114,39 +108,21 @@ function PostContent({ post, language }: { post: Post; language: Language }) {
             })}
           </div>
 
-          <section
-            aria-labelledby="post-cta"
-            className="mt-16 rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center"
-          >
-            <h2 id="post-cta" className="text-2xl font-semibold">
-              {t('blog.ctaTitle')}
-            </h2>
-            <p className="mx-auto mt-3 max-w-md text-white/70">
-              {t('blog.ctaBody')}
-            </p>
-            <RainbowButton asChild className="mt-6 rounded-full px-6 py-3">
-              <a
-                {...BOOKING_LINK_PROPS}
-                onClick={() => {
-                  logEvent('Contact', 'Intent', where);
-                  logKeyEvent('book_call', { location: where });
-                }}
-              >
-                {t('blog.cta')}
-              </a>
-            </RainbowButton>
-            {service && (
-              <p className="mt-6 text-sm text-white/60">
-                {t('blog.related')}{' '}
-                <Link
-                  to={`/services/${service.slug}`}
-                  className="text-white/80 underline-offset-4 hover:text-white hover:underline"
-                >
-                  {t(`services.items.${service.key}.name`)}
-                </Link>
-              </p>
-            )}
-          </section>
+          <p className="mt-16 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-8 text-sm">
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-2 text-white/70 hover:text-white"
+            >
+              <MoveLeft className="h-4 w-4" aria-hidden />
+              {t('blog.back')}
+            </Link>
+            <Link
+              to="/projects"
+              className="text-white/70 underline-offset-4 hover:text-white hover:underline"
+            >
+              {t('blog.seeWork')} →
+            </Link>
+          </p>
         </article>
         <Footer />
       </main>

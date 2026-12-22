@@ -28,10 +28,6 @@ vi.stubGlobal('ResizeObserver', ResizeObserverMock);
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string, opts?: { returnObjects?: boolean }) => {
-      // Special case for FAQ in Home.test.tsx
-      if (opts?.returnObjects && key === 'faq') {
-        return [{ question: 'Q1', answer: 'A1' }];
-      }
       if (opts?.returnObjects && key === 'heroStats') {
         return [{ value: '9+', label: 'heroStats.years' }];
       }

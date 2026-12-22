@@ -8,7 +8,7 @@ interface SectionHeadingProps {
   id?: string;
 }
 
-/** The kicker / title / subtitle trio every consulting section opens with. */
+/** The kicker / title / subtitle trio every home section opens with. */
 export function SectionHeading({
   kicker,
   title,

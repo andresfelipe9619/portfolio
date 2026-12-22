@@ -4,9 +4,8 @@ import { SectionHeading } from '@/components/section-heading';
 type Belief = { title: string; body: string };
 
 /**
- * Opinions competitors would argue with (landing-kb:
- * brand-personality-from-beliefs). They let the right clients self-select
- * and the wrong ones leave early, which saves everyone a call.
+ * A few opinions about building software, the kind some engineers would
+ * argue with.
  */
 export function Beliefs() {
   const { t } = useTranslation();

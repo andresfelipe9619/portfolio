@@ -1,39 +1,20 @@
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Card, CardContent } from '@/components/ui/card';
 import { ShimmerButton } from '@/components/magicui/shimmer-button';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
-import { Quote as QuoteIcon } from 'lucide-react';
 import { TypingAnimation } from '@/components/magicui/typing-animation';
 import { Highlighter } from '@/components/magicui/highlighter.tsx';
-import { useEffect, useState, useMemo, Suspense, lazy } from 'react';
+import { useEffect, useState, Suspense, lazy } from 'react';
 import BlurFade from '@/components/magicui/blur-fade.tsx';
 import { RainbowButton } from '@/components/magicui/rainbow-button.tsx';
-import { logEvent, logKeyEvent } from '@/lib/ga';
+import { logEvent } from '@/lib/ga';
 import { Link, useLocation } from 'react-router-dom';
-import { TESTIMONIALS, TIMELINE_DATA, type Testimonial } from '@/data/timeline';
-import { flattenTimeline, type FlattenedItem } from '@/lib/timeline';
-import { Marquee } from '@/components/magicui/marquee';
 import { useTranslation } from 'react-i18next';
 import { useIsClient } from '@/hooks/use-is-client';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { Seo } from '@/components/seo';
 import { usePageLanguage } from '@/hooks/use-page-language';
-import {
-  faqJsonLd,
-  personJsonLd,
-  professionalServiceJsonLd,
-  websiteJsonLd,
-} from '@/lib/structured-data';
+import { personJsonLd, websiteJsonLd } from '@/lib/structured-data';
 import { useDecorativeEffects } from '@/hooks/use-decorative-effects';
-import { showEasterEggToast } from '@/hooks/use-easter-egg';
-import { BOOKING_LINK_PROPS } from '@/data/consulting';
 import { scrollToSection } from '@/lib/scroll';
-import { SituationPaths } from '@/sections/situation-paths';
+import { FeaturedProjects } from '@/sections/featured-projects';
 
 const Footer = lazy(() =>
   import('@/sections/footer.tsx').then((m) => ({ default: m.Footer })),
@@ -54,21 +35,9 @@ const ClientMarqueeSection = lazy(() =>
 const Beliefs = lazy(() =>
   import('@/sections/beliefs').then((m) => ({ default: m.Beliefs })),
 );
-const OfferLadder = lazy(() =>
-  import('@/sections/offer-ladder').then((m) => ({ default: m.OfferLadder })),
-);
-const Process = lazy(() =>
-  import('@/sections/process').then((m) => ({ default: m.Process })),
-);
-const JudgmentStories = lazy(() =>
-  import('@/sections/judgment-stories').then((m) => ({
-    default: m.JudgmentStories,
-  })),
-);
 const AboutOrigin = lazy(() =>
   import('@/sections/about-origin').then((m) => ({ default: m.AboutOrigin })),
 );
-const ProjectDialog = lazy(() => import('@/components/project-dialog'));
 const ExperienceRoulette = lazy(() => import('@/sections/experience-roulette'));
 
 /** TypingAnimation brings its own size and 5rem line height; the hero sets both. */
@@ -95,12 +64,12 @@ const OFFSCREEN =
  */
 function HeroCopy({
   heroStats,
-  onBook,
-  onSeeOffers,
+  onSeeWork,
+  onAbout,
 }: {
   heroStats: Array<{ value: string; label: string }>;
-  onBook: () => void;
-  onSeeOffers: () => void;
+  onSeeWork: () => void;
+  onAbout: () => void;
 }) {
   const { t } = useTranslation();
   const isClient = useIsClient();
@@ -145,32 +114,41 @@ function HeroCopy({
           <TypingAnimation disabled as="span" className={`block ${HERO_TYPE}`}>
             {line1}
           </TypingAnimation>
-          <span className={`mt-2 block min-h-[1.1em] ${HERO_TYPE}`}>
-            <TypingAnimation
-              as="span"
-              disabled={skipAnimation}
-              delay={skipAnimation ? 0 : setupAt}
-              duration={TYPE_MS}
-              className={HERO_TYPE}
-            >
-              {line2}
-            </TypingAnimation>{' '}
-            <Highlighter
-              iterations={3}
-              action={'underline'}
-              inView={true}
-              delay={skipAnimation ? 0 : introDoneAt}
-            >
+          {/* The typed line and an invisible copy of the finished one share
+              one grid cell, so the hero is as tall as the finished line from
+              the first frame, in every language and width, and nothing below
+              it moves while the line types out and wraps. */}
+          <span className={`mt-2 grid ${HERO_TYPE}`}>
+            <span className="invisible col-start-1 row-start-1">
+              {`${line2} ${punch}`}
+            </span>
+            <span className="col-start-1 row-start-1">
               <TypingAnimation
                 as="span"
                 disabled={skipAnimation}
-                delay={skipAnimation ? 0 : punchlineAt}
+                delay={skipAnimation ? 0 : setupAt}
                 duration={TYPE_MS}
                 className={HERO_TYPE}
               >
-                {punch}
-              </TypingAnimation>
-            </Highlighter>
+                {line2}
+              </TypingAnimation>{' '}
+              <Highlighter
+                iterations={3}
+                action={'underline'}
+                inView={true}
+                delay={skipAnimation ? 0 : introDoneAt}
+              >
+                <TypingAnimation
+                  as="span"
+                  disabled={skipAnimation}
+                  delay={skipAnimation ? 0 : punchlineAt}
+                  duration={TYPE_MS}
+                  className={HERO_TYPE}
+                >
+                  {punch}
+                </TypingAnimation>
+              </Highlighter>
+            </span>
           </span>
         </span>
       </h1>
@@ -182,20 +160,14 @@ function HeroCopy({
       <BlurFade delay={fade(250)} inView>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <RainbowButton asChild className="rounded-full px-6 py-3">
-            <a {...BOOKING_LINK_PROPS} onClick={onBook}>
+            <Link to="/projects" onClick={onSeeWork}>
               {t('hero.ctaPrimary')}
-            </a>
+            </Link>
           </RainbowButton>
-          <ShimmerButton
-            className="rounded-full px-6 py-3"
-            onClick={onSeeOffers}
-          >
+          <ShimmerButton className="rounded-full px-6 py-3" onClick={onAbout}>
             {t('hero.ctaSecondary')}
           </ShimmerButton>
         </div>
-        <p className="mx-auto mt-4 max-w-md text-balance text-xs text-white/55">
-          {t('hero.ctaMicro')}
-        </p>
       </BlurFade>
       <BlurFade delay={fade(400)} inView>
         <dl className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
@@ -219,9 +191,8 @@ function HeroCopy({
 }
 
 /**
- * The page follows the message sequence (landing-kb: message-sequence):
- * the visitor's problem → three ways in → what I believe → offers → process
- * → proof → who I am → questions → the same next step again.
+ * Who I am → the projects I'd show first → how I think about software →
+ * every project on the map → the teams → more about me → where to go next.
  */
 export default function Home() {
   const { t } = useTranslation();
@@ -229,7 +200,7 @@ export default function Home() {
 
   const decor = useDecorativeEffects();
 
-  // A link from another page, like "/#offers", changes the route without the
+  // A link from another page, like "/#about", changes the route without the
   // browser's own jump to the anchor, so the page does it once it's there.
   const { hash } = useLocation();
   useEffect(() => {
@@ -240,56 +211,23 @@ export default function Home() {
   }, [hash]);
 
   const [showVirusScan, setShowVirusScan] = useState(false);
-  const [showProjectDialog, setShowProjectDialog] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<FlattenedItem | null>(
-    null,
-  );
-  const items = useMemo<FlattenedItem[]>(
-    () => flattenTimeline(TIMELINE_DATA.timeline),
-    [],
-  );
-
-  const FAQ_ITEMS = t('faq', { returnObjects: true }) as
-    | Array<{ id?: string; question: string; answer: string }>
-    | string;
-  const typedFaqItems = Array.isArray(FAQ_ITEMS) ? FAQ_ITEMS : [];
-  const half = Math.ceil(typedFaqItems.length / 2);
   const HERO_STATS = t('heroStats', { returnObjects: true }) as
     | Array<{ value: string; label: string }>
     | string;
   const heroStats = Array.isArray(HERO_STATS) ? HERO_STATS : [];
 
-  // Every "book" button is a plain link to the calendar (new tab). No confetti
-  // delay: jokes never stand between a visitor and the thing they asked for.
-  function handleBookClick(where: string) {
-    logEvent('Contact', 'Intent', where);
-    logKeyEvent('book_call', { location: where });
+  function handleSeeWorkClick(where: string) {
+    logEvent('Navigation', 'See my work', where);
   }
 
-  // The button does the scrolling; the joke rides along as a toast.
-  function handleSeeOffersClick() {
-    scrollToSection('offers');
-    showEasterEggToast(
-      'explore-universe',
-      t('exploreToast.title'),
-      t('exploreToast.description'),
-    );
+  function handleAboutClick() {
+    scrollToSection('about');
   }
 
   function handleResumeDownloadClick() {
     logEvent('Resume', 'Pre-Download', 'Resume Download Button Click');
     setShowVirusScan(true);
   }
-
-  const handleTestimonialClick = (testimonial: Testimonial) => {
-    const project = items.find(
-      (item) => item.testimonial === testimonial.quote,
-    );
-    if (project) {
-      setSelectedProject(project);
-      setShowProjectDialog(true);
-    }
-  };
 
   return (
     <>
@@ -298,12 +236,7 @@ export default function Home() {
         description={t('seo.home.description')}
         path="/"
         ogType="profile"
-        jsonLd={[
-          websiteJsonLd(t, language),
-          personJsonLd(t),
-          professionalServiceJsonLd(t, language),
-          faqJsonLd(typedFaqItems),
-        ]}
+        jsonLd={[websiteJsonLd(t, language), personJsonLd(t)]}
       />
       <main className="relative flex flex-col min-h-[100dvh] overflow-hidden bg-gray-950 text-white">
         <Suspense fallback={null}>
@@ -312,15 +245,8 @@ export default function Home() {
             onOpenChange={setShowVirusScan}
           />
         </Suspense>
-        <Suspense fallback={null}>
-          <ProjectDialog
-            open={showProjectDialog}
-            onOpenChange={setShowProjectDialog}
-            project={selectedProject}
-          />
-        </Suspense>
 
-        {/* 1. The visitor's problem (landing-kb: lead-with-problem-mirror) */}
+        {/* 1. Who I am and what I build */}
         <section
           id="hero"
           className="relative overflow-hidden pb-20 pt-20 sm:pt-28"
@@ -338,44 +264,24 @@ export default function Home() {
           )}
           <HeroCopy
             heroStats={heroStats}
-            onBook={() => handleBookClick('Hero')}
-            onSeeOffers={handleSeeOffersClick}
+            onSeeWork={() => handleSeeWorkClick('Hero')}
+            onAbout={handleAboutClick}
           />
         </section>
 
-        {/* 2. Three ways in (landing-kb: homepage-welcome-video-and-paths) */}
-        <SituationPaths />
+        {/* 2. The projects I'd show first, told in full. Rendered eagerly
+            so the page has its main content before anything lazy arrives. */}
+        <FeaturedProjects />
 
-        {/* 3. Beliefs (landing-kb: brand-personality-from-beliefs) */}
+        {/* 3. How I think about software */}
         <div className={OFFSCREEN}>
           <Suspense fallback={<div className="h-[400px]" />}>
             <Beliefs />
           </Suspense>
         </div>
 
-        {/* 4. Offers — rendered eagerly so the hero's "see how it works" and
-            the path buttons always have somewhere to scroll to. */}
-        <Suspense fallback={<div id="offers" className="h-[800px]" />}>
-          <OfferLadder />
-        </Suspense>
-
-        {/* 5. Process (landing-kb: name-your-process) */}
-        <div className={OFFSCREEN}>
-          <Suspense fallback={<div className="h-[600px]" />}>
-            <Process />
-          </Suspense>
-        </div>
-
-        {/* 6. Proof (landing-kb: credibility-show-judgment) */}
-        <div className={OFFSCREEN}>
-          <Suspense fallback={<div className="h-[800px]" />}>
-            <JudgmentStories />
-          </Suspense>
-        </div>
-
-        {/* 6b. The breadth behind the stories: every project on the globe,
-            each one opening its story. Proof, so it sits after the stories
-            rather than competing with the hero. */}
+        {/* 4. The breadth behind the featured projects: every project on
+            the globe, each one opening its story. */}
         <div>
           {/* Same height as the loaded section (measured: 940 px on a phone,
               840 on desktop), so nothing below jumps when it arrives. */}
@@ -384,117 +290,28 @@ export default function Home() {
           </Suspense>
         </div>
 
-        {/* 7. Logos and what clients say */}
+        {/* 5. Teams I've worked with */}
         <BlurFade delay={0.25} inView className={OFFSCREEN}>
           <Suspense fallback={<div className="h-[200px]" />}>
             <ClientMarqueeSection />
           </Suspense>
         </BlurFade>
 
-        <BlurFade delay={0.25} inView className={OFFSCREEN}>
-          <section id="testimonials" className="bg-gray-950 text-white py-16">
-            <div className="mx-auto max-w-6xl px-6">
-              <h2 className="text-xl font-semibold">{t('testimonialTitle')}</h2>
-              <Marquee pauseOnHover className="mt-6">
-                {TESTIMONIALS.map((testimonial, i) => (
-                  <Card
-                    key={i}
-                    // A clickable card has to be reachable without a mouse.
-                    role="button"
-                    tabIndex={0}
-                    className="mx-4 w-80 border-white/10 bg-white/5 hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-white/60"
-                    onClick={() => handleTestimonialClick(testimonial)}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        handleTestimonialClick(testimonial);
-                      }
-                    }}
-                  >
-                    <CardContent className="flex h-full flex-col justify-between p-6">
-                      <QuoteIcon className="h-5 w-5 text-blue-300" />
-                      <p className="mt-4 text-sm leading-relaxed text-white/80">
-                        {testimonial.quote}
-                      </p>
-                      <div className="mt-6 flex items-center gap-3">
-                        <Avatar>
-                          <AvatarFallback className="bg-white/10">
-                            {testimonial.flag ||
-                              testimonial.client.substring(0, 2)}
-                          </AvatarFallback>
-                        </Avatar>
-                        <div className="flex flex-col">
-                          <span className="text-sm font-medium">
-                            {testimonial.client}
-                          </span>
-                          {testimonial.country && (
-                            <span className="text-xs text-white/60">
-                              {testimonial.country}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </Marquee>
-            </div>
-          </section>
-        </BlurFade>
-
-        {/* 8. About and origin (landing-kb: origin-story-why-different) */}
+        {/* 6. About me */}
         <div className={OFFSCREEN}>
           <Suspense fallback={<div className="h-[600px]" />}>
             <AboutOrigin onResumeClick={handleResumeDownloadClick} />
           </Suspense>
         </div>
 
-        {/* 9. Objections */}
-        <BlurFade delay={0.25} inView className={OFFSCREEN}>
-          <section id="faq" className="bg-gray-950 text-white py-12">
-            <div className="mx-auto max-w-6xl px-6">
-              <h2 className="text-2xl font-semibold">{t('faqTitle')}</h2>
-
-              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 md:gap-8">
-                {[typedFaqItems.slice(0, half), typedFaqItems.slice(half)].map(
-                  (column, col) => (
-                    <Accordion
-                      key={col}
-                      type="single"
-                      collapsible
-                      className="w-full"
-                    >
-                      {column.map((item, idx) => (
-                        <AccordionItem
-                          key={item.id ?? idx}
-                          value={item.id ?? `item-${col}-${idx}`}
-                        >
-                          <AccordionTrigger>{item.question}</AccordionTrigger>
-                          {/* Mounted while closed (Radix marks it hidden), so
-                              the answers are in the prerendered HTML that the
-                              FAQPage structured data describes. */}
-                          <AccordionContent forceMount>
-                            {item.answer}
-                          </AccordionContent>
-                        </AccordionItem>
-                      ))}
-                    </Accordion>
-                  ),
-                )}
-              </div>
-            </div>
-          </section>
-        </BlurFade>
-
-        {/* 10. The same next step, plus a path for the not-ready-yet
-            (landing-kb: cta-say-what-happens-next, lead-magnet-nurture-system) */}
+        {/* 7. Where to go next */}
         <section
-          id="ready"
-          aria-labelledby="ready-title"
+          id="next"
+          aria-labelledby="next-title"
           className="mx-auto w-full max-w-4xl px-6 py-24 text-center"
         >
           <h2
-            id="ready-title"
+            id="next-title"
             className="text-balance text-3xl font-semibold sm:text-4xl"
           >
             {t('finalCta.title')}
@@ -504,20 +321,18 @@ export default function Home() {
           </p>
           <div className="mt-8 flex justify-center">
             <RainbowButton asChild className="rounded-full px-6 py-3">
-              <a
-                {...BOOKING_LINK_PROPS}
-                onClick={() => handleBookClick('Final CTA')}
+              <Link
+                to="/projects"
+                onClick={() => handleSeeWorkClick('Final section')}
               >
                 {t('finalCta.primary')}
-              </a>
+              </Link>
             </RainbowButton>
           </div>
-          <p className="mt-3 text-xs text-white/55">{t('finalCta.micro')}</p>
           <p className="mt-10 text-sm text-white/70">
             {t('finalCta.secondaryLead')}{' '}
             <Link
-              to="/checklist"
-              onClick={() => logEvent('Checklist', 'Open', 'Final CTA')}
+              to="/contact"
               className="font-medium text-blue-300 underline-offset-4 hover:underline"
             >
               {t('finalCta.secondary')} →
