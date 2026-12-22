@@ -114,32 +114,41 @@ function HeroCopy({
           <TypingAnimation disabled as="span" className={`block ${HERO_TYPE}`}>
             {line1}
           </TypingAnimation>
-          <span className={`mt-2 block min-h-[1.1em] ${HERO_TYPE}`}>
-            <TypingAnimation
-              as="span"
-              disabled={skipAnimation}
-              delay={skipAnimation ? 0 : setupAt}
-              duration={TYPE_MS}
-              className={HERO_TYPE}
-            >
-              {line2}
-            </TypingAnimation>{' '}
-            <Highlighter
-              iterations={3}
-              action={'underline'}
-              inView={true}
-              delay={skipAnimation ? 0 : introDoneAt}
-            >
+          {/* The typed line and an invisible copy of the finished one share
+              one grid cell, so the hero is as tall as the finished line from
+              the first frame, in every language and width, and nothing below
+              it moves while the line types out and wraps. */}
+          <span className={`mt-2 grid ${HERO_TYPE}`}>
+            <span className="invisible col-start-1 row-start-1">
+              {`${line2} ${punch}`}
+            </span>
+            <span className="col-start-1 row-start-1">
               <TypingAnimation
                 as="span"
                 disabled={skipAnimation}
-                delay={skipAnimation ? 0 : punchlineAt}
+                delay={skipAnimation ? 0 : setupAt}
                 duration={TYPE_MS}
                 className={HERO_TYPE}
               >
-                {punch}
-              </TypingAnimation>
-            </Highlighter>
+                {line2}
+              </TypingAnimation>{' '}
+              <Highlighter
+                iterations={3}
+                action={'underline'}
+                inView={true}
+                delay={skipAnimation ? 0 : introDoneAt}
+              >
+                <TypingAnimation
+                  as="span"
+                  disabled={skipAnimation}
+                  delay={skipAnimation ? 0 : punchlineAt}
+                  duration={TYPE_MS}
+                  className={HERO_TYPE}
+                >
+                  {punch}
+                </TypingAnimation>
+              </Highlighter>
+            </span>
           </span>
         </span>
       </h1>

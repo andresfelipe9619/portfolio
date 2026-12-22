@@ -48,9 +48,12 @@ test.describe('routes', () => {
   // Home could only finish once the terminal ran out of lines.
   test('Home paints its headline promptly', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#hero')).toContainText(/built fast/i, {
-      timeout: 3_000,
-    });
+    await expect(page.locator('#hero')).toContainText(
+      /keeps working in production/i,
+      {
+        timeout: 3_000,
+      },
+    );
   });
 
   test('an unknown URL renders the 404 page rather than a blank one', async ({
@@ -139,12 +142,12 @@ test.describe('internationalization', () => {
     page,
   }) => {
     await page.goto('/contact');
-    await expect(page.locator('h1')).toContainText("Let's see if this");
+    await expect(page.locator('h1')).toContainText('Say hi');
 
     await page.getByRole('button', { name: /toggle language/i }).click();
     await page.getByRole('menuitem', { name: /Español/i }).click();
 
-    await expect(page.locator('h1')).toContainText('Veamos si esto');
+    await expect(page.locator('h1')).toContainText('Saluda');
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
     // The language lives in the URL, so it can be linked, shared and indexed.
     await expect(page).toHaveURL(/\/es\/contact$/);
@@ -164,7 +167,7 @@ test.describe('internationalization', () => {
     await page.goBack();
     await page.goBack();
     await expect(page).toHaveURL(/\/contact$/);
-    await expect(page.locator('h1')).toContainText("Let's see if this");
+    await expect(page.locator('h1')).toContainText('Say hi');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 
@@ -172,7 +175,7 @@ test.describe('internationalization', () => {
     await page.goto('/contact?lng=fr');
 
     await expect(page).toHaveURL(/\/fr\/contact$/);
-    await expect(page.locator('h1')).toContainText('Voyons si cela');
+    await expect(page.locator('h1')).toContainText('Dites bonjour');
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   });
 
@@ -185,7 +188,7 @@ test.describe('internationalization', () => {
       await page.goto('/contact');
 
       await expect(page).toHaveURL(/\/de\/contact$/);
-      await expect(page.locator('h1')).toContainText('Schauen wir');
+      await expect(page.locator('h1')).toContainText('Sag Hallo');
       await expect(page.locator('html')).toHaveAttribute('lang', 'de');
     });
 
@@ -206,7 +209,7 @@ test.describe('internationalization', () => {
       await page.addInitScript(() => {
         new MutationObserver(() => {
           const h1 = document.querySelector('h1')?.textContent ?? '';
-          if (document.documentElement.lang === 'de' && /Let's see/.test(h1)) {
+          if (document.documentElement.lang === 'de' && /Say hi/.test(h1)) {
             (
               window as unknown as { reportMismatch: (t: string) => void }
             ).reportMismatch(h1);
@@ -219,7 +222,7 @@ test.describe('internationalization', () => {
       });
 
       await page.goto('/contact');
-      await expect(page.locator('h1')).toContainText('Schauen wir');
+      await expect(page.locator('h1')).toContainText('Sag Hallo');
 
       expect(mismatches).toEqual([]);
     });
@@ -353,7 +356,7 @@ test.describe('motion', () => {
     await page.goto('/');
 
     // No typing: the punchline is there from the start.
-    await expect(page.locator('#hero')).toContainText('work.', {
+    await expect(page.locator('#hero')).toContainText('production.', {
       timeout: 3_000,
     });
 
