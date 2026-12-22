@@ -1,16 +1,14 @@
-import { fireEvent, render, screen, waitFor } from '@/test/utils';
+import { fireEvent, render, screen, waitFor, within } from '@/test/utils';
 import Contact from '../Contact';
-import { BOOKING_URL } from '@/data/consulting';
+import { DATA } from '@/data/resume.tsx';
 
 const tMap: Record<string, string> = {
   'contact.title0': "Let's",
   'contact.title1': 'Talk',
   'contact.subtitle': 'Ping me anytime',
-  'contact.cardTitle': 'Contact Card',
-  'contact.cardDesc': 'Fill the form',
   'contact.nameLabel': 'Name',
   'contact.emailLabel': 'Email',
-  'contact.emailSubject': 'Fit call request',
+  'contact.emailSubject': 'Hello from the site',
   'contact.messageLabel': 'Message',
   'contact.namePlaceholder': 'Your name',
   'contact.messagePlaceholder': 'Type your message',
@@ -40,7 +38,6 @@ vi.mock('sonner', () => ({
 
 vi.mock('@/lib/ga', () => ({
   logEvent: (...args: unknown[]) => logEventMock(...args),
-  logKeyEvent: vi.fn(),
 }));
 
 vi.mock('@sentry/react', () => ({
@@ -59,9 +56,6 @@ describe('Contact page', () => {
     });
     fireEvent.change(screen.getByLabelText(/email/i), {
       target: { name: 'email', value: 'andres@example.com' },
-    });
-    fireEvent.change(screen.getByLabelText(/contact.decisionLabel/), {
-      target: { name: 'decision', value: 'Me and my co-founder' },
     });
     fireEvent.change(screen.getByLabelText(/message/i), {
       target: { name: 'message', value: 'This portfolio rocks.' },
@@ -202,10 +196,8 @@ describe('Contact page', () => {
 
     expect(body.get('name')).toBe('Andres');
     expect(body.get('email')).toBe('andres@example.com');
-    expect(body.get('decision')).toBe('Me and my co-founder');
     expect(body.get('message')).toBe('This portfolio rocks.');
-    // Fit-call requests stand out in the inbox.
-    expect(body.get('subject')).toBe('Fit call request: Andres');
+    expect(body.get('subject')).toBe('Hello from the site: Andres');
     expect(body.get('access_key')).toBeTruthy();
   });
 
@@ -225,73 +217,39 @@ describe('Contact page', () => {
     });
   });
 
-  // landing-kb: cta-say-what-happens-next. Length, cost, agenda and what
-  // happens after are on the page before a single field.
-  it('says what the call is before asking anything', () => {
-    render(<Contact />);
+  // A neutral page: name, email and message, nothing about budgets,
+  // project types, timelines or calls.
+  it('asks only for a name, an email and a message', () => {
+    const { container } = render(<Contact />);
 
-    expect(
-      screen.getByRole('heading', { name: 'contact.whatTitle' }),
-    ).toBeInTheDocument();
+    const fields = [
+      ...container.querySelectorAll(
+        'form input:not([name="botcheck"]), form textarea, form select',
+      ),
+    ].map((field) => field.getAttribute('name'));
+    expect(fields).toEqual(['name', 'email', 'message']);
+    for (const name of fields) {
+      expect(screen.getByLabelText(new RegExp(name ?? '', 'i'))).toBeRequired();
+    }
   });
 
-  // The offer buttons arrive with ?situation=…, so the visitor doesn't have
-  // to answer a question they already answered by clicking.
-  it('pre-selects the situation the visitor came from', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: vi.fn().mockResolvedValue({ success: true }),
-    });
-    vi.stubGlobal('fetch', fetchMock);
-
-    render(<Contact />, { initialEntries: ['/contact?situation=running'] });
-
-    expect(
-      screen.getByRole('radio', { name: 'contact.situations.running' }),
-    ).toBeChecked();
-
-    fillForm();
-    fireEvent.click(screen.getByRole('button', { name: /send message/i }));
-    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
-    const body = fetchMock.mock.calls[0][1].body as FormData;
-    expect(body.get('situation')).toBe('running');
-    expect(body.get('subject')).toBe('Fit call request: Andres (running)');
-  });
-
-  // The calendar is the fast path; the form is there for those who'd rather write.
-  it('offers the booking calendar above the form, in a new tab', () => {
+  it('links the email, GitHub and LinkedIn', () => {
     render(<Contact />);
 
-    const link = screen.getByRole('link', { name: /contact.bookingBtn/ });
-    expect(link).toHaveAttribute('href', BOOKING_URL);
-    expect(link).toHaveAttribute('target', '_blank');
-    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-    fireEvent.click(link);
-    expect(logEventMock).toHaveBeenCalledWith(
-      'Contact',
-      'Open Calendar',
-      'Booking',
+    const links = within(
+      screen.getByRole('navigation', { name: 'contact.linksLabel' }),
     );
-  });
-
-  it('ignores a situation it does not know', () => {
-    render(<Contact />, { initialEntries: ['/contact?situation=hack'] });
-
     expect(
-      screen
-        .getAllByRole('radio')
-        .every((r) => !(r as HTMLInputElement).checked),
-    ).toBe(true);
-  });
-
-  // Only the goal is required. The other questions help, but they should
-  // never be the reason someone doesn't book.
-  it('requires only the essentials', () => {
-    render(<Contact />);
-
-    expect(screen.getByLabelText(/message/i)).toBeRequired();
-    expect(screen.getByLabelText(/contact.worriesLabel/)).not.toBeRequired();
+      links.getByRole('link', { name: DATA.contact.email }),
+    ).toHaveAttribute('href', `mailto:${DATA.contact.email}`);
+    expect(links.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      'href',
+      DATA.contact.social.GitHub.url,
+    );
+    expect(links.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+      'href',
+      DATA.contact.social.LinkedIn.url,
+    );
   });
 
   // App mounts the global Toaster. A second one here made sonner render every

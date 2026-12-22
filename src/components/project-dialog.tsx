@@ -12,7 +12,7 @@ import { ExternalLink, QuoteIcon, BookOpen } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { ShimmerButton } from '@/components/magicui/shimmer-button';
 import { useTranslation } from 'react-i18next';
-import { STORIES } from '@/data/consulting';
+import { FEATURED } from '@/data/featured';
 
 interface ProjectDialogProps {
   open: boolean;
@@ -26,11 +26,10 @@ const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
 
   if (!project) return null;
 
-  // Every project reads the same way, the way a client would ask about it:
-  // the problem, what I did, and what changed. A project that is also a
-  // judgment story on Home tells that story here, translated, instead of a
-  // second English copy of it.
-  const story = STORIES.find((s) => s.client === project.client);
+  // Every project reads the same way: the problem, what I did, and what
+  // changed. A project that is also featured on Home tells that story here,
+  // translated, instead of a second English copy of it.
+  const story = FEATURED.find((s) => s.client === project.client);
   // Some stories carry translated specifics: the exact problems, and the
   // exact fixes. Missing ones come back as the key, which is not a list.
   const specifics = (part: 'problem' | 'did'): string[] => {

@@ -2,21 +2,10 @@ import { act, fireEvent, render, screen, waitFor, within } from '@/test/utils';
 import Home from '../Home';
 import { vi } from 'vitest';
 import { logEvent } from '@/lib/ga';
-import { showEasterEggToast } from '@/hooks/use-easter-egg';
-import { BOOKING_URL } from '@/data/consulting';
 
-vi.mock('@/lib/ga', () => ({ logEvent: vi.fn(), logKeyEvent: vi.fn() }));
-vi.mock('@/hooks/use-easter-egg', () => ({ showEasterEggToast: vi.fn() }));
+vi.mock('@/lib/ga', () => ({ logEvent: vi.fn() }));
 
 vi.mock('@/data/timeline', () => ({
-  TESTIMONIALS: [
-    {
-      quote: 'Test quote',
-      client: 'Test Client',
-      country: 'Test Country',
-      flag: '🇺🇸',
-    },
-  ],
   TIMELINE_DATA: {
     timeline: {
       '2024': [{ title: 'Test Project', testimonial: 'Test quote' }],
@@ -68,106 +57,83 @@ describe('Home page', () => {
   it('renders the rest of the page without waiting for the intro', () => {
     render(<Home />);
 
-    expect(screen.getByText('faqTitle')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'stories.title' }),
+    ).toBeInTheDocument();
   });
 
-  // landing-kb: homepage-welcome-video-and-paths. Three situations, right
-  // under the hero.
-  it('offers three ways in, right under the hero', () => {
+  // The work is the point of the site, so it comes right under the hero.
+  it('opens with the featured projects, right under the hero', () => {
     render(<Home />);
 
-    const paths = screen.getByRole('region', { name: 'paths.title' });
-    expect(within(paths).getAllByRole('listitem').length).toBeGreaterThan(2);
-    for (const id of ['idea', 'running', 'ship']) {
+    const featured = screen.getByRole('region', { name: 'stories.title' });
+    expect(within(featured).getAllByRole('article')).toHaveLength(4);
+    for (const id of ['brooklyn', 'factoring', 'klazia', 'kuno']) {
       expect(
-        within(paths).getByText(`paths.items.${id}.label`),
+        within(featured).getByText(`stories.items.${id}.hook`),
       ).toBeInTheDocument();
     }
   });
 
-  // The primary button used to fire two seconds of confetti before leaving.
-  // Jokes never stand between a visitor and what they asked for.
-  it('takes the primary button straight to the booking calendar', () => {
+  it('takes the primary button to the projects', () => {
     sessionStorage.setItem('hasSeenHero', 'true');
     render(<Home />);
 
     const hero = screen.getByRole('link', { name: 'hero.ctaPrimary' });
-    expect(hero).toHaveAttribute('href', BOOKING_URL);
-    expect(hero).toHaveAttribute('target', '_blank');
+    expect(hero).toHaveAttribute('href', '/projects');
+    expect(hero).not.toHaveAttribute('target');
     fireEvent.click(hero);
-    expect(logEvent).toHaveBeenCalledWith('Contact', 'Intent', 'Hero');
+    expect(logEvent).toHaveBeenCalledWith('Navigation', 'See my work', 'Hero');
 
     expect(
       screen.getByRole('link', { name: 'finalCta.primary' }),
-    ).toHaveAttribute('href', BOOKING_URL);
+    ).toHaveAttribute('href', '/projects');
   });
 
-  // landing-kb: cta-say-what-happens-next. The button's promise is spelled
-  // out right under it.
-  it('says what the call costs and what you get, under the button', () => {
-    render(<Home />);
+  // A personal portfolio: no booking calendar, offers or prices anywhere.
+  it('sells nothing', () => {
+    const { container } = render(<Home />);
 
-    expect(screen.getByText('hero.ctaMicro')).toBeInTheDocument();
+    expect(container.querySelector('a[href*="calendar"]')).toBeNull();
+    expect(container.querySelector('#offers')).toBeNull();
+    expect(container.textContent).not.toMatch(/offers\.|paths\.|faq/);
   });
 
-  // Service pages link to "/#offers"; the router doesn't jump to anchors.
+  // A link from another page, like "/#featured"; the router doesn't jump to
+  // anchors on its own.
   it('scrolls to the section a link from another page points at', async () => {
     sessionStorage.setItem('hasSeenHero', 'true');
     const scroll = vi.fn();
     Element.prototype.scrollIntoView = scroll;
-    render(<Home />, { initialEntries: ['/#offers'] });
+    render(<Home />, { initialEntries: ['/#featured'] });
 
     await waitFor(() => expect(scroll).toHaveBeenCalled());
-    expect(scroll.mock.contexts[0]).toHaveAttribute('id', 'offers');
+    expect(scroll.mock.contexts[0]).toHaveAttribute('id', 'featured');
   });
 
-  // The secondary button does the scrolling; the joke rides along.
-  it('scrolls to the offers when asked how it works, with the joke as a toast', async () => {
+  it('scrolls to the About section from the secondary button', async () => {
     sessionStorage.setItem('hasSeenHero', 'true');
     const scroll = vi.fn();
     Element.prototype.scrollIntoView = scroll;
     render(<Home />);
 
-    await screen.findByRole('heading', { name: 'offers.title' });
+    await screen.findByRole('heading', { name: 'about.title' });
     fireEvent.click(screen.getByRole('button', { name: 'hero.ctaSecondary' }));
 
     expect(scroll).toHaveBeenCalledTimes(1);
-    expect(scroll.mock.contexts[0]).toHaveAttribute('id', 'offers');
-    expect(showEasterEggToast).toHaveBeenCalledWith(
-      'explore-universe',
-      'exploreToast.title',
-      'exploreToast.description',
-    );
+    expect(scroll.mock.contexts[0]).toHaveAttribute('id', 'about');
   });
 
-  // landing-kb: lead-magnet-nurture-system. Not everyone is ready today.
-  it('gives people who aren’t ready a second path', () => {
+  it('ends with a way to say hi', () => {
     render(<Home />);
 
     expect(
       screen.getByRole('link', { name: /finalCta.secondary/ }),
-    ).toHaveAttribute('href', '/checklist');
+    ).toHaveAttribute('href', '/contact');
   });
 
-  // The testimonial cards were clickable divs: no focus, no Enter key, no way
-  // in without a mouse.
-  it('opens a testimonial’s project from the keyboard', async () => {
-    sessionStorage.setItem('hasSeenHero', 'true');
-    render(<Home />);
-
-    const [card] = screen.getAllByRole('button', { name: /Test quote/ });
-    expect(card).toHaveAttribute('tabindex', '0');
-    fireEvent.keyDown(card, { key: 'Enter' });
-
-    // The dialog is a lazy chunk; on a cold, coverage-instrumented CI runner
-    // its first import can take longer than findBy's default second.
-    expect(
-      await screen.findByRole('dialog', undefined, { timeout: 5_000 }),
-    ).toHaveTextContent('Test Project');
-  });
-
-  // The "virus scan" is the joke; the résumé at the end is the point. It now
-  // lives in About, off the path to booking.
+  // The "virus scan" is the joke; the résumé at the end is the point. It
+  // lives in About.
   it('runs its “virus scan”, then hands over the résumé', async () => {
     sessionStorage.setItem('hasSeenHero', 'true');
     const download = vi
@@ -229,7 +195,7 @@ describe('Home page', () => {
     }
   });
 
-  // A headline that makes a promise needs receipts next to it.
+  // The headline comes with the numbers behind it.
   it('backs the headline with numbers', () => {
     render(<Home />);
 

@@ -1,13 +1,12 @@
 import { Suspense } from 'react';
-import { render, screen, within } from '@/test/utils';
+import { render, screen } from '@/test/utils';
 import { Route, Routes } from 'react-router-dom';
 import { vi } from 'vitest';
 import BlogPost from '../BlogPost';
-import { BOOKING_URL } from '@/data/consulting';
 import { POSTS, loadArticle, readingMinutes, wordCount } from '@/data/blog';
 import { usePageLanguage } from '@/hooks/use-page-language';
 
-vi.mock('@/lib/ga', () => ({ logEvent: vi.fn(), logKeyEvent: vi.fn() }));
+vi.mock('@/lib/ga', () => ({ logEvent: vi.fn() }));
 vi.mock('@/hooks/use-page-language', () => ({
   usePageLanguage: vi.fn(() => 'en'),
 }));
@@ -28,9 +27,9 @@ describe('Blog post page', () => {
     vi.mocked(usePageLanguage).mockReturnValue('en');
   });
 
-  it.each(POSTS.map((post) => [post.slug, post.service] as const))(
-    'renders /blog/%s with its text, one h1 and the booking link',
-    async (slug, service) => {
+  it.each(POSTS.map((post) => [post.slug] as const))(
+    'renders /blog/%s with its text, one h1 and no sales pitch',
+    async (slug) => {
       // Load the text first: the first dynamic import of a JSON file can
       // take longer than findBy's one second on a busy CI runner.
       const article = await loadArticle('en', slug);
@@ -47,19 +46,16 @@ describe('Blog post page', () => {
         screen.getByRole('heading', { level: 2, name: firstHeading }),
       ).toBeInTheDocument();
 
-      // The footer links the services too: look inside the closing box.
-      const cta = within(screen.getByRole('region', { name: 'blog.ctaTitle' }));
-      expect(cta.getByRole('link', { name: 'blog.cta' })).toHaveAttribute(
-        'href',
-        BOOKING_URL,
-      );
+      // An article ends on the way back and the work, not on a booking.
+      for (const back of screen.getAllByRole('link', { name: 'blog.back' })) {
+        expect(back).toHaveAttribute('href', '/blog');
+      }
       expect(
-        cta.getByRole('link', { name: /services\.items\..*\.name/ }),
-      ).toHaveAttribute('href', `/services/${service}`);
-      expect(screen.getByRole('link', { name: 'blog.back' })).toHaveAttribute(
-        'href',
-        '/blog',
-      );
+        screen.getByRole('link', { name: /blog\.seeWork/ }),
+      ).toHaveAttribute('href', '/projects');
+      expect(
+        screen.queryByRole('link', { name: /book|call/i }),
+      ).not.toBeInTheDocument();
     },
   );
 

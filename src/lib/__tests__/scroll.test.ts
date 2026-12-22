@@ -15,19 +15,19 @@ describe('scrollToSection', () => {
   });
 
   it('scrolls to the section it was asked for', () => {
-    const target = section('offer-embedded');
-    section('offers');
+    const target = section('featured-kuno');
+    section('featured');
 
-    scrollToSection('offer-embedded', 'offers');
+    scrollToSection('featured-kuno', 'featured');
 
     expect(target.scrollIntoView).toHaveBeenCalled();
   });
 
-  // A path clicked before the lazy offer cards load still lands somewhere.
+  // A path clicked before its target has rendered still lands somewhere.
   it('falls back while the target has not rendered yet', () => {
-    const fallback = section('offers');
+    const fallback = section('featured');
 
-    scrollToSection('offer-embedded', 'offers');
+    scrollToSection('featured-kuno', 'featured');
 
     expect(fallback.scrollIntoView).toHaveBeenCalled();
   });

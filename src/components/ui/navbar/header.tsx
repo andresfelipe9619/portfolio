@@ -5,7 +5,6 @@ import { Folder, Terminal } from 'lucide-react';
 import { Breadcrumb } from './breadcrumb';
 import { LanguageSelector } from './language-selector';
 import { useTranslation } from 'react-i18next';
-import { BOOKING_LINK_PROPS } from '@/data/consulting';
 
 export function Header(props: { onClick: () => void }) {
   const { t } = useTranslation();
@@ -26,19 +25,18 @@ export function Header(props: { onClick: () => void }) {
           <Breadcrumb />
         </div>
         <div className="flex items-center gap-2 sm:gap-4 justify-self-end">
-          {/* The one link every page needs: the next step. */}
-          <a
-            {...BOOKING_LINK_PROPS}
+          {/* The one link every page needs: the work itself. */}
+          <Link
+            to="/projects"
             onClick={() => {
-              import('@/lib/ga').then(({ logEvent, logKeyEvent }) => {
-                logEvent('Contact', 'Intent', 'Header');
-                logKeyEvent('book_call', { location: 'Header' });
+              import('@/lib/ga').then(({ logEvent }) => {
+                logEvent('Navigation', 'See my work', 'Header');
               });
             }}
             className="hidden whitespace-nowrap rounded-full bg-white px-3 py-1.5 font-sans text-xs font-medium text-gray-950 hover:bg-white/90 sm:inline-flex"
           >
-            {t('nav.book')}
-          </a>
+            {t('nav.work')}
+          </Link>
           <LanguageSelector />
           <Dock>
             <DockIcon>

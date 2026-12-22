@@ -5,9 +5,6 @@ import { Icons } from '@/components/icons.tsx';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { SERVICES } from '@/data/services';
-import { usePageLanguage } from '@/hooks/use-page-language';
-import { COLOMBIA_PATH } from '@/lib/site';
 import {
   Tooltip,
   TooltipContent,
@@ -18,7 +15,6 @@ const SOURCE_URL = 'https://github.com/andresfelipe9619/portfolio';
 
 export function Footer() {
   const { t } = useTranslation();
-  const language = usePageLanguage();
   return (
     // A real <footer>: crawlers and site checkers look here for the contact
     // and legal links, and screen readers jump here as the page's end.
@@ -64,30 +60,27 @@ export function Footer() {
               {t('footer.privacy')}
             </Link>
           </nav>
-          {/* Every service page, on every page: crawlers find them, and so
-              does anyone who scrolled past the offer that fits. */}
+          {/* The work, on every page: crawlers find it, and so does anyone
+              who scrolled to the bottom looking for it. */}
           <nav
-            aria-label={t('services.navLabel')}
+            aria-label={t('footer.workNavLabel')}
             className="flex flex-wrap gap-x-4 gap-y-1"
           >
-            {SERVICES.map(({ slug, key }) => (
+            {(
+              [
+                ['/projects', 'projects'],
+                ['/oss', 'oss'],
+                ['/blog', 'blog'],
+              ] as const
+            ).map(([to, key]) => (
               <Link
-                key={slug}
-                to={`/services/${slug}`}
+                key={to}
+                to={to}
                 className="text-white/70 underline-offset-4 hover:text-white hover:underline"
               >
-                {t(`services.items.${key}.name`)}
+                {t(`footer.${key}`)}
               </Link>
             ))}
-            {/* The Colombia page exists in Spanish only. */}
-            {language === 'es' && (
-              <Link
-                to={COLOMBIA_PATH}
-                className="text-white/70 underline-offset-4 hover:text-white hover:underline"
-              >
-                {t('colombiaPage.footerLink')}
-              </Link>
-            )}
           </nav>
         </div>
         <Dock className="border-white/10 bg-white/5">

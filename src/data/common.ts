@@ -16,15 +16,15 @@ export const PROFILE = {
 
   // The very short pitch used in hero or top level description
   description:
-    'Independent consultant & Forward Deployed Engineer. Your product was built fast, by an agency, a freelancer or an AI; I make it something you can trust, run and afford.',
+    'Senior Software & Solutions Engineer. I build SaaS, cloud and AI systems, mostly in TypeScript, Node.js and AWS, and I like the parts nobody else wants to touch.',
 
   // The timeline / shorter summary
   summary:
-    '**Independent consultant & Forward Deployed Engineer** with 9+ years shipping SaaS, cloud, AI and GIS systems across 12 countries. I audit products that were built fast and make them something teams can trust, run and afford.',
+    '**Senior Software & Solutions Engineer** with 9+ years shipping SaaS, cloud, AI and GIS systems across 12 countries, mostly in TypeScript, Node.js and AWS.',
 
   // The longer, more detailed summary for the resume
   longSummary:
-    'Independent consultant & Forward Deployed Engineer with 9+ years of experience building secure, scalable platforms across SaaS, Fintech, Insurtech, AI, Marketing Automation, GIS, and HealthTech. Backend-leaning engineer specializing in Node.js/TypeScript and AWS cloud architecture. Experienced in leading production systems within SOC 2–regulated environments, designing centralized data platforms, and supporting investor technical due diligence. Proven ability to mentor engineers, drive architectural decisions, and deliver reliable systems across cross-functional and multicultural teams. Works as an independent consultant and Forward Deployed Engineer: fixed-price audits, embedded engagements and ongoing advisory.',
+    'Senior Software & Solutions Engineer with 9+ years of experience building secure, scalable platforms across SaaS, Fintech, Insurtech, AI, Marketing Automation, GIS, and HealthTech. Backend-leaning engineer specializing in Node.js/TypeScript and AWS cloud architecture. Experienced in leading production systems within SOC 2–regulated environments, designing centralized data platforms, and supporting investor technical due diligence. Proven ability to mentor engineers, drive architectural decisions, and deliver reliable systems across cross-functional and multicultural teams.',
 } as const;
 
 export const SKILLS = [

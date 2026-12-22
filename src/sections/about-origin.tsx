@@ -4,14 +4,11 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { RainbowButton } from '@/components/magicui/rainbow-button';
 import { AuroraText } from '@/components/magicui/aurora-text';
 import { SectionHeading } from '@/components/section-heading';
-import { PlaceholderNote } from '@/components/placeholder-note';
 import { DATA } from '@/data/resume';
 
 /**
- * The "I got tired of seeing ___" story (landing-kb: origin-story-why-different),
- * a human photo, and the favourite quote, which reads as a mission statement
- * now that rescuing software is the job. The résumé (and its virus-scan joke)
- * lives here, off the path to booking.
+ * Who I am in a few lines, a human photo, the résumé (and its virus-scan
+ * joke), and the favourite quote.
  */
 export function AboutOrigin({ onResumeClick }: { onResumeClick: () => void }) {
   const { t } = useTranslation();
@@ -48,7 +45,6 @@ export function AboutOrigin({ onResumeClick }: { onResumeClick: () => void }) {
           <div className="mt-6 max-w-3xl space-y-4 text-pretty leading-relaxed text-white/80">
             {Array.isArray(origin) && origin.map((p) => <p key={p}>{p}</p>)}
           </div>
-          <PlaceholderNote text={t('about.originPlaceholder')} />
           <p className="mt-6 text-sm text-white/60">{t('about.facts')}</p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <RainbowButton

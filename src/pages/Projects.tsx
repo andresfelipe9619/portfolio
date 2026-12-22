@@ -37,7 +37,7 @@ export default function Projects() {
             <ProjectsGrid />
           </div>
         </section>
-        {/* The timeline moved here from Home, which now sells the consulting. */}
+        {/* Every project, on the map, with its story one tap away. */}
         <ExperienceRoulette showAllLink={false} />
         <Footer />
       </main>

@@ -21,15 +21,8 @@ test.describe('routes', () => {
     { path: '/', titleContains: 'Andrés Suárez' },
     { path: '/projects', titleContains: 'Projects' },
     { path: '/oss', titleContains: 'Open-source tools' },
-    { path: '/contact', titleContains: 'fit call' },
-    { path: '/checklist', titleContains: 'audit checklist' },
+    { path: '/contact', titleContains: 'say hi' },
     { path: '/privacy', titleContains: 'Privacy' },
-    { path: '/services/code-audit', titleContains: 'architecture audit' },
-    { path: '/services/cloud-cost', titleContains: 'AWS cost review' },
-    {
-      path: '/es/consultor-software-colombia',
-      titleContains: 'Consultor de software en Colombia',
-    },
     { path: '/blog', titleContains: 'Blog' },
     {
       path: '/blog/before-you-inherit-code',
@@ -244,16 +237,14 @@ test.describe('contact form', () => {
     );
 
     await page.goto('/contact');
-    await hydrated(page.getByRole('button', { name: /request my fit call/i }));
+    await hydrated(page.getByRole('button', { name: /send message/i }));
 
-    await page.getByLabel(/call you/i).fill('Ada Lovelace');
+    await page.getByLabel(/your name/i).fill('Ada Lovelace');
     await page.getByLabel(/email/i).fill('ada@example.com');
-    await page
-      .getByLabel(/trying to achieve/i)
-      .fill('Your portfolio is lovely.');
-    await page.getByRole('button', { name: /request my fit call/i }).click();
+    await page.getByLabel(/your message/i).fill('Your portfolio is lovely.');
+    await page.getByRole('button', { name: /send message/i }).click();
 
-    await expect(page.getByLabel(/trying to achieve/i)).toHaveValue('', {
+    await expect(page.getByLabel(/your message/i)).toHaveValue('', {
       timeout: 10_000,
     });
   });
@@ -269,15 +260,15 @@ test.describe('contact form', () => {
     );
 
     await page.goto('/contact');
-    await hydrated(page.getByRole('button', { name: /request my fit call/i }));
+    await hydrated(page.getByRole('button', { name: /send message/i }));
 
     const draft = 'This message must survive a server error.';
-    await page.getByLabel(/call you/i).fill('Ada Lovelace');
+    await page.getByLabel(/your name/i).fill('Ada Lovelace');
     await page.getByLabel(/email/i).fill('ada@example.com');
-    await page.getByLabel(/trying to achieve/i).fill(draft);
-    await page.getByRole('button', { name: /request my fit call/i }).click();
+    await page.getByLabel(/your message/i).fill(draft);
+    await page.getByRole('button', { name: /send message/i }).click();
 
-    await expect(page.getByLabel(/trying to achieve/i)).toHaveValue(draft);
+    await expect(page.getByLabel(/your message/i)).toHaveValue(draft);
   });
 });
 
@@ -324,10 +315,7 @@ test.describe('accessibility basics', () => {
       '/',
       '/projects',
       '/contact',
-      '/checklist',
       '/privacy',
-      '/services/forward-deployed',
-      '/es/consultor-software-colombia',
       '/blog',
       '/blog/cut-aws-bill-without-rewrite',
       '/nope',
@@ -551,9 +539,10 @@ test.describe('prerendered pages', () => {
     expect(sitemap).toContain('/de/blog</loc>');
     expect(sitemap).toContain('/es/blog/before-you-inherit-code</loc>');
     expect(sitemap).not.toContain('/fr/blog/before-you-inherit-code');
-    // The Colombia page is in Spanish only.
-    expect(sitemap).toContain('/es/consultor-software-colombia</loc>');
-    expect(sitemap).not.toContain('/fr/consultor-software-colombia');
+    // Pages that are gone stay out.
+    for (const gone of ['/services/', '/checklist', 'consultor-software']) {
+      expect(sitemap).not.toContain(gone);
+    }
 
     const robots = await (await request.get('/robots.txt')).text();
     expect(robots).toContain(
