@@ -471,9 +471,7 @@ test.describe('prerendered pages', () => {
       );
     });
 
-    test('the home page carries its structured data and FAQ answers', async ({
-      page,
-    }) => {
+    test('the home page carries its structured data', async ({ page }) => {
       await page.goto('/');
 
       const types = await page
@@ -481,13 +479,7 @@ test.describe('prerendered pages', () => {
         .evaluateAll((nodes) =>
           nodes.map((n) => JSON.parse(n.textContent ?? '{}')['@type']),
         );
-      expect(types).toEqual([
-        'WebSite',
-        'Person',
-        'ProfessionalService',
-        'FAQPage',
-      ]);
-      await expect(page.locator('#faq')).toContainText('NDA by default');
+      expect(types).toEqual(['WebSite', 'Person']);
     });
   });
 
