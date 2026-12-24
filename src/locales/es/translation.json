@@ -6,7 +6,7 @@
   "viewAllProjects": "Ver todos los proyectos",
   "timelineCountries": "12 países (y sumando)",
   "projectsTitle": "Proyectos",
-  "projectsSubtitle": "Aquí hay algunos de los proyectos en los que he trabajado.",
+  "projectsSubtitle": "Cada proyecto desde 2015, con su stack y su país. Abre uno para ver la historia detrás.",
   "contact": {
     "title0": "Saluda",
     "title1": "por aquí",
@@ -113,7 +113,7 @@
   "seo": {
     "home": {
       "title": "Ingeniero de software: proyectos SaaS, nube e IA",
-      "description": "Portafolio de Andrés Suárez, ingeniero de software senior en Cali, Colombia: más de 9 años y 30 proyectos en SaaS, nube e IA, sobre todo con TypeScript, Node.js y AWS."
+      "description": "Portafolio de Andrés Suárez, ingeniero de software senior en Cali, Colombia: más de 9 años y 30 proyectos en SaaS, nube e IA, con TypeScript, Node.js y AWS."
     },
     "projects": {
       "title": "Proyectos SaaS, cloud e IA en 12 países",
@@ -129,11 +129,15 @@
     },
     "caseStudy": {
       "fallbackTitle": "Caso de Estudio No Encontrado",
-      "title": "{{service}} para {{client}}: caso de estudio"
+      "title": "{{service}} para {{client}}: caso de estudio",
+      "descriptions": {
+        "proaxdata": "Una plataforma geoespacial para bienes raíces, minería y desarrollo de terrenos: mapas configurables, modelos 3D y vistas 360°, administrada desde Google Sheets.",
+        "sentir-creativo": "Una plataforma donde artistas muestran y venden su trabajo: portafolios, tienda en línea y talleres, hecha con Strapi y Next.js."
+      }
     },
     "privacy": {
-      "title": "Política de privacidad: qué recoge este sitio y por qué",
-      "description": "Qué recoge andressuarez.dev, por qué y cómo decir que no: conteo de visitas sin cookies, Google Analytics y Clarity solo con tu permiso, reportes de errores anónimos y un formulario que llega directo a mi correo."
+      "title": "Privacidad: qué recoge este sitio y por qué",
+      "description": "Qué recoge andressuarez.dev y cómo decir que no: visitas contadas sin cookies, analítica solo con tu permiso y reportes de errores anónimos."
     },
     "blog": {
       "title": "Blog: notas sobre código y costos de AWS",
@@ -270,14 +274,21 @@
     "secondary": "Escríbeme"
   },
   "nav": {
-    "work": "Ver mi trabajo"
+    "work": "Ver mi trabajo",
+    "toggleLanguage": "Cambiar idioma",
+    "toggleExplorer": "Abrir el explorador de archivos"
   },
   "projectDialog": {
     "stack": "Tecnologías",
     "objectives": "Lo que tenía que lograr",
     "links": "Enlaces",
     "deepDive": "Leer el caso completo",
-    "via": "a través de {{name}}"
+    "via": "a través de {{name}}",
+    "linkLabels": {
+      "Website": "Sitio web",
+      "Android": "Android",
+      "iOS": "iOS"
+    }
   },
   "privacy": {
     "kicker": "/privacidad",
@@ -410,5 +421,467 @@
       "value": "SOC 2",
       "label": "entornos regulados"
     }
-  ]
+  ],
+  "projectsPage": {
+    "filterLabel": "Filtrar proyectos por tipo de trabajo",
+    "count_one": "{{count}} proyecto",
+    "count_other": "{{count}} proyectos",
+    "filters": {
+      "all": "Todos",
+      "product": "SaaS y apps web",
+      "cloud": "Nube y AWS",
+      "automation": "IA y automatización",
+      "gis": "Mapas y SIG",
+      "mobile": "Móvil",
+      "milestone": "Hitos"
+    }
+  },
+  "timelineItems": {
+    "career-start": {
+      "title": "Empecé Tecnología en Sistemas de Información",
+      "area": "Carrera",
+      "kind": "Hito"
+    },
+    "semillero-univalle": {
+      "title": "Semillero Univalle - App web",
+      "area": "Educación",
+      "kind": "CMS / Sitio web"
+    },
+    "univalle-alumni-dinner": {
+      "title": "Cena de Egresados Univalle - App web",
+      "area": "Educación / Eventos",
+      "kind": "Sistema de registro y acceso",
+      "summary": "Sistema web de registro y control de acceso para la cena de egresados de Univalle, con códigos QR y automatización.",
+      "description": "Registro web y control de acceso con códigos QR para la cena de egresados.",
+      "role": "Desarrollador de aplicaciones web",
+      "objectives": [
+        "Ofrecer un registro seguro y sencillo.",
+        "Automatizar el control de acceso y la asistencia.",
+        "Fortalecer la relación con la comunidad de egresados."
+      ],
+      "achievements": [
+        "85% más de registros.",
+        "250% de reducción en el tiempo de procesamiento.",
+        "Más seguridad y confiabilidad en el acceso."
+      ],
+      "challenges": [
+        "Garantizar la seguridad de los datos y la validación de identidad.",
+        "Integrar sin fricción el registro y el control de acceso."
+      ],
+      "solutions": [
+        "Cifrado, validación de identidad y control de acceso por función.",
+        "API propia para comunicar los dos sistemas."
+      ]
+    },
+    "fonvalle": {
+      "title": "Fonvalle - App web",
+      "area": "Educación / Eventos",
+      "kind": "Sistema de registro y acceso",
+      "summary": "Dos sistemas integrados: registro web con códigos QR y control de acceso para el evento de egresados de Univalle.",
+      "description": "Sistema de registro y control de acceso para la cena de egresados de Univalle.",
+      "role": "Desarrollador de aplicaciones web",
+      "objectives": [
+        "Ofrecer a los egresados un registro ágil y seguro.",
+        "Facilitar la organización y el control de asistencia."
+      ],
+      "achievements": [
+        "85% más de registros frente al proceso manual.",
+        "250% de ahorro en tiempo de procesamiento.",
+        "Más seguridad y confiabilidad en el control de acceso."
+      ],
+      "challenges": [
+        "Garantizar un registro y un control de acceso seguros.",
+        "Integrar los dos sistemas de forma eficiente."
+      ],
+      "solutions": [
+        "Cifrado, validación de identidad y funciones seguras.",
+        "API propia entre el registro y el control de acceso."
+      ]
+    },
+    "topography-degree": {
+      "title": "Trabajo de grado en Topografía - SIG",
+      "area": "Educación",
+      "kind": "SIG / Análisis espacial"
+    },
+    "hr-drywall": {
+      "title": "H&R Drywall - App web",
+      "area": "Construcción",
+      "kind": "CRM / Seguimiento de obras",
+      "summary": "Aplicación web para gestionar clientes y hacer seguimiento de obras para una constructora en EE. UU.",
+      "description": "CRM a la medida para H&R Drywall, con gestión de proyectos y clientes.",
+      "role": "Desarrollador full-stack"
+    },
+    "oss-ride-app": {
+      "title": "Open source: app de viajes tipo Uber",
+      "area": "Transporte",
+      "kind": "Móvil / Marketplace"
+    },
+    "todosurf": {
+      "title": "Todosurf - SIG",
+      "area": "Deportes / Surf",
+      "kind": "SIG / Mapa de spots",
+      "summary": "Un mapa mundial de condiciones de surf en vivo para TODOSURF: olas, temperatura del agua y del aire, pronóstico de viento y webcams, por spot.",
+      "achievements": [
+        "Un mapa de condiciones en vivo que la comunidad usa para planear sus sesiones"
+      ]
+    },
+    "brooklyn": {
+      "title": "BROOKLYN - CRM y finanzas",
+      "area": "Finanzas",
+      "kind": "CRM / Facturación"
+    },
+    "cogestec": {
+      "title": "COGESTEC - Colombia - App web",
+      "area": "Servicios empresariales",
+      "kind": "Portal administrativo / Sitio web"
+    },
+    "david-alonso": {
+      "title": "David Alonso - Integración de servicios",
+      "area": "E-commerce",
+      "kind": "Integración / Logística",
+      "summary": "Tienda en línea integrada con un sistema de gestión de domicilios para optimizar la logística y seguir cada pedido en tiempo real.",
+      "description": "Integración completa del e-commerce con domicilios y seguimiento en tiempo real.",
+      "role": "Ingeniero de integraciones",
+      "achievements": [
+        "Mejor experiencia de compra en línea.",
+        "Más eficiencia operativa en la logística.",
+        "Clientes más satisfechos."
+      ]
+    },
+    "sentir-creativo": {
+      "title": "Sentir Creativo - App web y CMS",
+      "area": "Industria creativa",
+      "kind": "CMS / Sitio web",
+      "summary": "Plataforma para gestionar y vender servicios artísticos: portafolios, e-commerce y talleres, sobre Strapi CMS.",
+      "description": "Plataforma completa para gestionar portafolios, servicios, ventas y la comunicación con clientes.",
+      "role": "Desarrollador web líder",
+      "objectives": [
+        "Dar a los artistas una herramienta moderna para su presencia en línea y sus servicios.",
+        "Permitir ventas directas con pagos y entregas seguras.",
+        "Impulsar la interacción y el crecimiento de la comunidad."
+      ],
+      "achievements": [
+        "Lanzamiento con una interfaz intuitiva y un diseño atractivo.",
+        "Strapi CMS para perfiles, galerías y servicios.",
+        "Una primera comunidad activa de artistas y compradores."
+      ],
+      "challenges": [
+        "Equilibrar estética y funcionalidad.",
+        "Impulsar el crecimiento orgánico de la comunidad."
+      ],
+      "solutions": [
+        "Diseño minimalista y responsive, validado con usuarios.",
+        "SEO, campañas en redes, newsletters y eventos en línea."
+      ]
+    },
+    "falconeye": {
+      "title": "Falconeye - SIG",
+      "area": "Geoespacial",
+      "kind": "Dashboard SIG",
+      "summary": "Sistema de información geográfica con un dashboard para gestionar y visualizar procesos internos en tiempo real.",
+      "description": "Dashboard SIG para procesos internos, con herramientas de análisis espacial.",
+      "role": "Desarrollador SIG",
+      "objectives": [
+        "Monitorear y analizar datos espaciales en tiempo real.",
+        "Facilitar la toma de decisiones con dashboards y reportes."
+      ],
+      "achievements": [
+        "Plataforma SIG con visualizaciones y analítica intuitivas.",
+        "Mejor coordinación y planeación de actividades."
+      ]
+    },
+    "covid-growth": {
+      "title": "COVID-19 - Crecimiento personal y profesional",
+      "area": "Carrera",
+      "kind": "Hito"
+    },
+    "university-exit": {
+      "title": "Dejé la universidad por dificultades personales",
+      "area": "Carrera",
+      "kind": "Hito"
+    },
+    "ronald-domingues": {
+      "title": "Ronald Domingues - Implementación en AWS",
+      "area": "Nube / Consultoría",
+      "kind": "Migración a la nube / Infraestructura como código",
+      "summary": "Configuré AWS y Simple Email Service para que los correos fallidos se recojan cada mes en DynamoDB, y los problemas de entrega se puedan analizar y corregir."
+    },
+    "manuel-mendoza": {
+      "title": "Manuel Mendoza - Integración con AWS",
+      "area": "Nube / Consultoría",
+      "kind": "Integración en la nube",
+      "summary": "Diseñé cómo una app móvil habla con AWS sin romper la compatibilidad con una plataforma existente: intercambio de datos eficiente y procesamiento en la nube, con seguridad y escala desde el inicio."
+    },
+    "klazia": {
+      "title": "Klazia - Migración de Strapi y FinOps en AWS",
+      "area": "Plataformas de contenido",
+      "kind": "Migración de CMS / FinOps"
+    },
+    "factoring-abogados": {
+      "title": "SaaS para abogados",
+      "area": "Legal",
+      "kind": "SaaS"
+    },
+    "cinekomuna": {
+      "title": "Cinekomuna - Mejora de rendimiento",
+      "area": "Medios / Streaming",
+      "kind": "Rendimiento / FinOps / Seguridad",
+      "summary": "Optimización integral de MeteorJS en AWS: refactor del código, ajuste de MongoDB y buenas prácticas de rendimiento, escalabilidad, seguridad y reducción de costos (FinOps).",
+      "description": "Revisión de arquitectura, optimización de la base de datos y prácticas de AWS para crecer de forma sostenible.",
+      "role": "Desarrollador backend líder / Ingeniero DevOps",
+      "achievements": [
+        "Mejora notable en los tiempos de respuesta.",
+        "Menores costos de infraestructura.",
+        "Más seguridad y escalabilidad."
+      ],
+      "challenges": [
+        "Suscripciones de Meteor y agregaciones de MongoDB complejas.",
+        "Necesidad de desacoplar componentes hacia serverless.",
+        "Observabilidad insuficiente."
+      ],
+      "solutions": [
+        "Refactor de pubs/subs; índices compuestos y hints de agregación.",
+        "Migración selectiva a Lambda; caché/CDN donde aplicaba.",
+        "CloudWatch + New Relic; alertas y dashboards."
+      ]
+    },
+    "john-daza": {
+      "title": "John Daza - App web",
+      "area": "Servicios empresariales",
+      "kind": "Mini app web",
+      "summary": "Mini aplicación para telemonitoreo de datos y gestión de historias clínicas electrónicas (HCE).",
+      "description": "App web ligera con funciones de historia clínica electrónica para telemonitoreo.",
+      "role": "Desarrollador full-stack"
+    },
+    "gsoft": {
+      "title": "GSOFT - SaaS de punta a punta",
+      "area": "SaaS / QA",
+      "kind": "Pruebas E2E",
+      "summary": "Pruebas end-to-end automatizadas con Cypress para asegurar la calidad del software y la experiencia de usuario en una plataforma SaaS.",
+      "description": "Pruebas E2E automatizadas para la plataforma SaaS de GSOFT.",
+      "role": "Especialista en pruebas de software",
+      "objectives": [
+        "Implementar una suite E2E completa antes del lanzamiento.",
+        "Detectar y corregir bugs temprano en el ciclo de vida."
+      ],
+      "achievements": [
+        "Mejora significativa en la calidad del software.",
+        "Menos bugs en producción.",
+        "Mejor experiencia para el usuario final."
+      ]
+    },
+    "javier-garaeta": {
+      "title": "Javier Garaeta - Optimización de AWS",
+      "area": "Nube / Consultoría",
+      "kind": "Optimización de costos / Rendimiento",
+      "summary": "Optimización de la infraestructura de AWS con foco en bajar costos y mejorar el rendimiento.",
+      "description": "Consultoría de AWS en FinOps y en la relación costo-rendimiento.",
+      "role": "Consultor de nube",
+      "achievements": [
+        "Ahorros mensuales significativos.",
+        "Comunicación fluida y alineada con los objetivos."
+      ]
+    },
+    "angela-rivero": {
+      "title": "Ángela Rivero - Script de Google Sheets + Slack",
+      "area": "Automatización",
+      "kind": "ChatOps / Scripting",
+      "description": "Modifiqué un script de Google Sheets para enviar notificaciones a Slack."
+    },
+    "pevgrow": {
+      "title": "Pevgrow - Consultoría de QA",
+      "area": "E-commerce",
+      "kind": "QA / Consultoría",
+      "summary": "Mentoría al equipo de Pevgrow en herramientas y prácticas de pruebas para desarrollo web."
+    },
+    "proaxdata": {
+      "title": "Proaxdata - SIG",
+      "area": "Datos / Analítica",
+      "kind": "SIG / Mapas",
+      "summary": "Como arquitecto SIG líder de Proax Data, construí una plataforma geoespacial para bienes raíces, minería, vivienda y desarrollo de terrenos: mapas configurables, modelos 3D, vistas 360° y popups enriquecidos, administrados desde Google Sheets."
+    },
+    "adlyceum": {
+      "title": "Adlyceum - Rendimiento en Node.js y React",
+      "area": "Tecnología",
+      "kind": "Optimización de rendimiento",
+      "description": "Evaluación y optimización de un proyecto en Node.js + React + Dato CMS, con un plan de formación para el equipo del cliente."
+    },
+    "javeriana": {
+      "title": "Javeriana - App móvil",
+      "area": "Educación",
+      "kind": "App móvil",
+      "summary": "Mejoras a la app en React Native: autenticación biométrica, interfaz optimizada para tablets y corrección de bugs importantes para darle estabilidad.",
+      "description": "Mejoras de punta a punta en la app móvil de la Javeriana Cali.",
+      "role": "Desarrollador de apps móviles",
+      "achievements": [
+        "Biometría integrada en iOS y Android.",
+        "Interfaz optimizada para tablets.",
+        "Reducción notable de cierres inesperados y bugs."
+      ],
+      "challenges": [
+        "Integración biométrica multiplataforma.",
+        "Diseño responsive para tablets.",
+        "Depurar un código heredado."
+      ]
+    },
+    "atentamente": {
+      "title": "Atentamente - Plataforma de datos en AWS",
+      "area": "Sin ánimo de lucro / Bienestar",
+      "kind": "Plataforma de datos",
+      "summary": "Una organización sin ánimo de lucro de Ciudad de México que ofrece programas gratuitos de bienestar socioemocional para docentes, personal de salud y cuidadores.",
+      "challenges": [
+        "Sus datos vivían en fuentes dispersas, sin un solo lugar para administrarlos"
+      ],
+      "solutions": [
+        "Consolidé las fuentes en una sola plataforma en AWS sobre PostgreSQL (RDS)",
+        "Construí un dashboard interno de gestión de datos sobre Strapi"
+      ]
+    },
+    "kuno": {
+      "title": "Kuno Digital - Integraciones con Make y CRM",
+      "area": "Marketing",
+      "kind": "CRM / Automatización"
+    },
+    "freelaw": {
+      "title": "Freelaw - Implementación con Docker",
+      "area": "Legal",
+      "kind": "DevOps / Contenedores",
+      "summary": "Contenerización de un scraper en Python + Selenium con Docker y una imagen propia basada en selenium/standalone-firefox.",
+      "description": "Scraper en Python + Selenium en Docker, con una imagen optimizada.",
+      "role": "Ingeniero DevOps / de contenedores",
+      "achievements": [
+        "Ejecución reproducible en cualquier entorno.",
+        "Resueltos los problemas de comunicación entre Selenium y Firefox dentro de Docker.",
+        "Mejor rendimiento y eficiencia del scraper.",
+        "Despliegue y administración más simples."
+      ],
+      "challenges": [
+        "Comunicación entre componentes dentro de Docker.",
+        "Optimizar el tamaño y el rendimiento de la imagen."
+      ]
+    },
+    "joseph-cook": {
+      "title": "Joseph Cook - Implementación en AWS",
+      "area": "Nube / Consultoría",
+      "kind": "Implementación en la nube",
+      "summary": "Inicio de sesión seguro para una app en React Native con retos personalizados de Amazon Cognito: el usuario recibe un código por SMS y lo ingresa en la app. Más seguro, y más simple para quien la usa."
+    },
+    "torc-interview": {
+      "title": "Torc - Entrevista de Codealike",
+      "area": "Reconocimiento",
+      "kind": "Entrevista"
+    },
+    "pizza-americana": {
+      "title": "Pizza Americana - Seguimiento de leads en SALESmanago",
+      "area": "Restaurantes",
+      "kind": "Automatización de marketing",
+      "summary": "Una cadena de pizzerías de Medellín, con tiendas en toda el área metropolitana y pedidos por web, WhatsApp y teléfono.",
+      "achievements": [
+        "Cada lead trazable desde el primer clic hasta el CRM, con menos horas manuales y menos errores"
+      ],
+      "challenges": [
+        "Un lead pasaba por dos sitios con dominios distintos y se perdía entre ellos"
+      ],
+      "solutions": [
+        "Un puente con window.postMessage que lleva el lead de un sitio al otro",
+        "Deduplicación y limpieza antes de que cada lead llegue a SALESmanago"
+      ]
+    },
+    "el-hornero": {
+      "title": "El Hornero - Automatización del embudo en SALESmanago",
+      "area": "Restaurantes",
+      "kind": "Automatización de marketing / Consultoría",
+      "summary": "Una marca de pizzería y restaurante de estilo italiano en Ecuador.",
+      "achievements": [
+        "Leads trazables de punta a punta, respondidos más rápido, con menos horas manuales y menos errores"
+      ],
+      "challenges": [
+        "Los leads llegaban por WhatsApp y alguien tenía que clasificarlos y moverlos por el embudo a mano"
+      ],
+      "solutions": [
+        "Etiqueté cada lead automáticamente según sus respuestas en WhatsApp",
+        "Bots que mueven los leads etiquetados por el embudo, con webhooks de Make y Dapta que mapean los datos a SALESmanago"
+      ]
+    },
+    "caribescorts": {
+      "title": "Caribescorts - App web",
+      "area": "Servicios personales",
+      "kind": "CMS / Sitio web"
+    },
+    "bachillerato-en-casa": {
+      "title": "Bachillerato en Casa - EdTech",
+      "area": "Educación",
+      "kind": "Plataforma de aprendizaje"
+    },
+    "evermuse": {
+      "title": "Evermuse - Motor de requerimientos con IA",
+      "area": "SaaS / IA",
+      "kind": "Ingeniería de IA",
+      "period": "oct. 2024 – ene. 2025",
+      "summary": "Evermuse (Usermuse, Inc.) convierte las conversaciones con clientes en contexto de producto que los equipos y los agentes de IA pueden consultar.",
+      "challenges": [
+        "Las conversaciones crudas con clientes tenían que convertirse en señales de roadmap con las que un equipo de producto pudiera actuar"
+      ],
+      "solutions": [
+        "Construí el motor de levantamiento de requerimientos sobre LangChain: flujos multimodelo, deduplicación de prompts y re-prompting automático",
+        "Funcionalidades full-stack en React y Firebase, con OpenAI, Anthropic y Gemini detrás"
+      ]
+    },
+    "benekiva": {
+      "title": "Benekiva - Ingeniería de plataforma de seguros",
+      "area": "Insurtech",
+      "kind": "SaaS / Ingeniería",
+      "period": "abr. – sep. 2025",
+      "role": "Ingeniero full-stack senior (contrato)",
+      "summary": "Benekiva gestiona el ciclo de vida de los seguros para aseguradoras grandes: notificaciones, documentos, firmas electrónicas y reclamaciones, con cada cliente configurado según sus propias reglas y fórmulas.",
+      "achievements": [
+        "Muchos bugs cerrados, mucha mejor documentación y una plataforma más rápida y estable"
+      ],
+      "challenges": [
+        "Los ingenieros originales se habían ido, el código casi no tenía documentación y cada respuesta implicaba preguntarle a cinco personas",
+        "Condiciones de carrera, documentos que nunca se generaban y relaciones de MongoDB que se desfiguraban"
+      ],
+      "solutions": [
+        "Hice ingeniería inversa de la plataforma y la documenté, para que las herramientas de IA y cada persona nueva tuvieran contexto",
+        "Corregí las condiciones de carrera, la generación de documentos y contratos, y los bugs de la integración de direcciones",
+        "Entregué funcionalidades para clientes corporativos en un entorno regulado bajo SOC 2"
+      ]
+    },
+    "oss-audiobaked": {
+      "title": "Open source: plataforma Audiobaked",
+      "area": "Medios",
+      "kind": "Procesamiento de audio / CMS"
+    },
+    "turnstile": {
+      "title": "Turnstile - Product engineer",
+      "area": "SaaS / Fintech",
+      "kind": "Plataforma de facturación",
+      "period": "sep. 2025 – feb. 2026",
+      "role": "Product engineer (contrato)",
+      "summary": "Turnstile es una plataforma quote-to-cash para empresas B2B: cotizaciones, facturas, suscripciones y pagos en un solo flujo. Entré como product engineer full-stack mientras el producto maduraba.",
+      "achievements": [
+        "Los clientes se dan de alta solos en vez de esperar al equipo, y las funcionalidades delicadas se pueden apagar sin afectar a los usuarios"
+      ],
+      "challenges": [
+        "Cada cliente nuevo se daba de alta a mano: el equipo creaba la organización y la configuraba por él",
+        "Las funcionalidades nuevas tocaban la facturación, así que un mal despliegue podía llegar a las facturas de un cliente"
+      ],
+      "solutions": [
+        "Construí el registro autoservicio: un cliente nuevo crea su organización y queda conectado a Stripe y HubSpot, y el registro alimenta las métricas de marketing",
+        "Puse las funcionalidades riesgosas detrás de kill switches y feature flags, y eliminé código que nadie usaba",
+        "Reforcé los webhooks de Stripe, Twilio y HubSpot con reintentos y backoff exponencial",
+        "Hice turnos de guardia con alertas en Slack e Incident.io, y escribí los post-mortems"
+      ]
+    },
+    "oss-portfolio": {
+      "title": "Open source: portafolio personal",
+      "area": "Portafolio",
+      "kind": "Sitio web"
+    },
+    "next-one": {
+      "title": "El siguiente…",
+      "area": "Carrera",
+      "kind": "Hito"
+    }
+  }
 }

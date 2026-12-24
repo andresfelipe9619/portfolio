@@ -7,7 +7,7 @@ import {
 } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { Highlighter } from '@/components/magicui/highlighter';
-import { type FlattenedItem } from '@/lib/timeline';
+import { type LocalizedItem } from '@/lib/timeline';
 import { ExternalLink, QuoteIcon, BookOpen } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { ShimmerButton } from '@/components/magicui/shimmer-button';
@@ -17,7 +17,7 @@ import { FEATURED } from '@/data/featured';
 interface ProjectDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  project: FlattenedItem | null;
+  project: LocalizedItem | null;
 }
 
 const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
@@ -106,7 +106,7 @@ const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
             )}
             {project.area && <span> · {project.area}</span>}
             {project.kind && <span> · {project.kind}</span>}
-            {project.country && <span> · {project.country}</span>}
+            {project.countryLabel && <span> · {project.countryLabel}</span>}
           </DialogDescription>
         </DialogHeader>
         <div className="mt-4 space-y-4 text-sm leading-relaxed">
@@ -170,8 +170,8 @@ const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
                         });
                       }}
                     >
-                      {link.label}
-                      <ExternalLink className="h-3 w-3" />
+                      {t(`projectDialog.linkLabels.${link.label}`)}
+                      <ExternalLink aria-hidden className="h-3 w-3" />
                     </a>
                   </li>
                 ))}
