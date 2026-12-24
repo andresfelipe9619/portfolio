@@ -71,7 +71,7 @@ export function LanguageSelector() {
               {currentLang.icon}
             </motion.span>
           </AnimatePresence>
-          <span className="sr-only">Toggle language</span>
+          <span className="sr-only">{t('nav.toggleLanguage')}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

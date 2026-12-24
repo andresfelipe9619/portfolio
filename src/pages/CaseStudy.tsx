@@ -75,7 +75,11 @@ export default function CaseStudy() {
 
       <Seo
         title={seoTitle}
-        description={project?.summary ?? project?.description}
+        // The page's own summary runs past what a search result shows, so
+        // the snippet has a short one of its own.
+        description={
+          project ? t(`seo.caseStudy.descriptions.${id}`) : undefined
+        }
         path={`/case-studies/${id ?? ''}`}
         ogType="article"
         jsonLd={project ? [caseStudyJsonLd(project, seoTitle, language)] : []}
