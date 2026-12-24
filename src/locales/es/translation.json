@@ -803,11 +803,6 @@
         "Bots que mueven los leads etiquetados por el embudo, con webhooks de Make y Dapta que mapean los datos a SALESmanago"
       ]
     },
-    "caribescorts": {
-      "title": "Caribescorts - App web",
-      "area": "Servicios personales",
-      "kind": "CMS / Sitio web"
-    },
     "bachillerato-en-casa": {
       "title": "Bachillerato en Casa - EdTech",
       "area": "Educación",

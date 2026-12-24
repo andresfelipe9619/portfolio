@@ -806,16 +806,6 @@ export const TIMELINE_DATA: {
         ],
       },
       {
-        id: 'caribescorts',
-        focus: ['product'],
-        title: 'Caribescorts - Web App',
-        area: 'Personal Services',
-        kind: 'CMS/Website',
-        stack: ['Next.js', 'Node.js'],
-        country: 'Dominican Republic',
-        flag: '🇩🇴',
-      },
-      {
         id: 'bachillerato-en-casa',
         focus: ['product'],
         title: 'Bachillerato en Casa - EdTech',
