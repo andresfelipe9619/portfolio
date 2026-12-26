@@ -6,7 +6,7 @@
   "viewAllProjects": "View All Projects",
   "timelineCountries": "12 countries (and counting)",
   "projectsTitle": "Projects",
-  "projectsSubtitle": "Here are some of the projects I've worked on.",
+  "projectsSubtitle": "Every project since 2015, with its stack and its country. Open one for the story behind it.",
   "contact": {
     "title0": "Say",
     "title1": "hi",
@@ -129,11 +129,15 @@
     },
     "caseStudy": {
       "fallbackTitle": "Case Study Not Found",
-      "title": "{{service}} for {{client}}: case study"
+      "title": "{{service}} for {{client}}: case study",
+      "descriptions": {
+        "proaxdata": "A geospatial platform for real estate, mining and land development: configurable maps, 3D models and 360° views, managed from Google Sheets.",
+        "sentir-creativo": "A platform where artists show and sell their work: portfolios, an online shop and workshops, built on Strapi and Next.js."
+      }
     },
     "privacy": {
       "title": "Privacy policy: what this site collects and why",
-      "description": "What andressuarez.dev collects, why, and how to say no: cookieless visit counts, Google Analytics and Clarity only with your consent, anonymous error reports, and a contact form that goes straight to my inbox."
+      "description": "What andressuarez.dev collects and how to say no: cookieless visit counts, analytics only with your consent, anonymous error reports."
     },
     "blog": {
       "title": "Blog: notes on code and AWS costs",
@@ -270,14 +274,21 @@
     "secondary": "Get in touch"
   },
   "nav": {
-    "work": "See my work"
+    "work": "See my work",
+    "toggleLanguage": "Change language",
+    "toggleExplorer": "Open the file explorer"
   },
   "projectDialog": {
     "stack": "Tech stack",
     "objectives": "What it had to do",
     "links": "Links",
     "deepDive": "Read the full deep dive",
-    "via": "through {{name}}"
+    "via": "through {{name}}",
+    "linkLabels": {
+      "Website": "Website",
+      "Android": "Android",
+      "iOS": "iOS"
+    }
   },
   "privacy": {
     "kicker": "/privacy",
@@ -373,5 +384,19 @@
       "value": "SOC 2",
       "label": "regulated environments"
     }
-  ]
+  ],
+  "projectsPage": {
+    "filterLabel": "Filter projects by kind of work",
+    "count_one": "{{count}} project",
+    "count_other": "{{count}} projects",
+    "filters": {
+      "all": "All",
+      "product": "SaaS & web apps",
+      "cloud": "Cloud & AWS",
+      "automation": "AI & automation",
+      "gis": "Maps & GIS",
+      "mobile": "Mobile",
+      "milestone": "Milestones"
+    }
+  }
 }

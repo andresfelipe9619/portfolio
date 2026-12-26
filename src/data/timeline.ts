@@ -1,6 +1,26 @@
 import { PROFILE } from '@/data/common';
 
+/**
+ * What kind of work an item was, for the filters on /projects. An item can
+ * be more than one (Brooklyn was product, cloud and AI work at once).
+ */
+export const FOCUS_AREAS = [
+  'product',
+  'cloud',
+  'automation',
+  'gis',
+  'mobile',
+  'milestone',
+] as const;
+export type Focus = (typeof FOCUS_AREAS)[number];
+
 export type TimelineItem = {
+  /**
+   * Stable and unique. The translations live in the locale files under
+   * `timelineItems.<id>`; English is the text in this file.
+   */
+  id: string;
+  focus: Focus[];
   title: string;
   area?: string;
   kind?: string;
@@ -44,6 +64,8 @@ export const TIMELINE_DATA: {
   timeline: {
     '2015': [
       {
+        id: 'career-start',
+        focus: ['milestone'],
         title: 'Started Information Systems Technology career',
         area: 'Career',
         kind: 'Milestone',
@@ -55,6 +77,8 @@ export const TIMELINE_DATA: {
 
     '2017': [
       {
+        id: 'semillero-univalle',
+        focus: ['product'],
         title: 'Semillero Univalle - Web App',
         area: 'Education',
         kind: 'CMS/Website',
@@ -63,6 +87,8 @@ export const TIMELINE_DATA: {
         flag: '🇨🇴',
       },
       {
+        id: 'univalle-alumni-dinner',
+        focus: ['product'],
         title: 'Graduation Dinner Univalle - Web App',
         area: 'Education / Events',
         kind: 'Registration & Access System',
@@ -74,7 +100,6 @@ export const TIMELINE_DATA: {
         location: 'Colombia',
         date: '2017',
         role: 'Web Application Developer',
-        links: [{ label: 'Project Link', href: 'Univalle Alumni Dinner' }],
 
         summary:
           'Web system for registration and access control of the Univalle alumni dinner with QR codes and automation.',
@@ -104,6 +129,8 @@ export const TIMELINE_DATA: {
 
     '2018': [
       {
+        id: 'fonvalle',
+        focus: ['product'],
         title: 'Fonvalle - Web App',
         area: 'Education / Events',
         kind: 'Registration & Access System',
@@ -115,7 +142,6 @@ export const TIMELINE_DATA: {
         location: 'Colombia',
         date: '2018',
         role: 'Web Application Developer',
-        links: [{ label: 'Project Link', href: 'Fonvalle Dinner' }],
 
         summary:
           'Two integrated systems: web registration with QR codes and access control for the Univalle alumni event.',
@@ -141,6 +167,8 @@ export const TIMELINE_DATA: {
         tags: ['EventTech', 'QR Codes', 'Automation'],
       },
       {
+        id: 'topography-degree',
+        focus: ['gis'],
         title: 'Topography Degree Work - GIS',
         area: 'Education',
         kind: 'GIS / Spatial Analysis',
@@ -149,6 +177,8 @@ export const TIMELINE_DATA: {
         flag: '🇨🇴',
       },
       {
+        id: 'hr-drywall',
+        focus: ['product'],
         title: 'H&R Drywall - WebApp',
         area: 'Construction',
         kind: 'CRM / Job Tracking',
@@ -168,6 +198,8 @@ export const TIMELINE_DATA: {
         tags: ['CRM', 'Construction'],
       },
       {
+        id: 'oss-ride-app',
+        focus: ['mobile'],
         title: 'Open Source: Uber-like Ride App',
         area: 'Transportation',
         kind: 'Mobile / Marketplace',
@@ -179,6 +211,8 @@ export const TIMELINE_DATA: {
 
     '2019': [
       {
+        id: 'todosurf',
+        focus: ['gis'],
         title: 'Todosurf - GIS',
         summary:
           'A world map of live surf conditions for TODOSURF: waves, water and air temperature, wind forecast and webcams, per spot.',
@@ -195,6 +229,8 @@ export const TIMELINE_DATA: {
           '“Working with Andrés was fundamental to our project. His mastery of GIS and React brought an advanced technical perspective, key to the successful implementation of our solutions.”',
       },
       {
+        id: 'brooklyn',
+        focus: ['product', 'cloud', 'automation'],
         title: 'BROOKLYN - CRM & Financial',
         area: 'Finance',
         kind: 'CRM / Billing',
@@ -214,6 +250,8 @@ export const TIMELINE_DATA: {
         period: '2019 – 2025',
       },
       {
+        id: 'cogestec',
+        focus: ['product'],
         title: 'COGESTEC - Colombia - WebAPP',
         area: 'Business Services',
         kind: 'Admin Portal / Website',
@@ -225,6 +263,8 @@ export const TIMELINE_DATA: {
 
     '2020': [
       {
+        id: 'david-alonso',
+        focus: ['automation'],
         title: 'David Alonso - Service Integration',
         area: 'E-commerce',
         kind: 'Integration / Logistics',
@@ -251,6 +291,8 @@ export const TIMELINE_DATA: {
         tags: ['E-commerce', 'Integrations'],
       },
       {
+        id: 'sentir-creativo',
+        focus: ['product'],
         title: 'Sentir Creativo - Web App & CMS',
         area: 'Creative Industry',
         kind: 'CMS/Website',
@@ -291,6 +333,8 @@ export const TIMELINE_DATA: {
         caseStudyId: 'sentir-creativo',
       },
       {
+        id: 'falconeye',
+        focus: ['gis'],
         title: 'Falconeye - GIS',
         area: 'Geospatial',
         kind: 'GIS Dashboard',
@@ -321,6 +365,8 @@ export const TIMELINE_DATA: {
 
     '2021': [
       {
+        id: 'covid-growth',
+        focus: ['milestone'],
         title: 'COVID-19 - Personal/Professional Growth',
         area: 'Career',
         kind: 'Milestone',
@@ -329,6 +375,8 @@ export const TIMELINE_DATA: {
         flag: '🇨🇴',
       },
       {
+        id: 'university-exit',
+        focus: ['milestone'],
         title: 'Exited University due to personal difficulties',
         area: 'Career',
         kind: 'Milestone',
@@ -340,6 +388,8 @@ export const TIMELINE_DATA: {
 
     '2022': [
       {
+        id: 'ronald-domingues',
+        focus: ['cloud'],
         title: 'Ronald Domingues - AWS Implementation',
         summary:
           'Set up AWS and Simple Email Service so failed emails are collected into DynamoDB every month, turning delivery problems into something that can be analysed and fixed.',
@@ -350,6 +400,8 @@ export const TIMELINE_DATA: {
         flag: '🇧🇷',
       },
       {
+        id: 'manuel-mendoza',
+        focus: ['cloud', 'mobile'],
         title: 'Manuel Mendoza - AWS Integration',
         summary:
           'Designed how a mobile app talks to AWS while staying compatible with an existing platform: efficient data exchange and cloud processing, with security and scale built in.',
@@ -360,6 +412,8 @@ export const TIMELINE_DATA: {
         flag: '🇲🇽',
       },
       {
+        id: 'klazia',
+        focus: ['cloud'],
         title: 'Klazia - Strapi Migration & FinOps on AWS',
         area: 'Content Platforms',
         kind: 'CMS Migration / FinOps',
@@ -371,6 +425,8 @@ export const TIMELINE_DATA: {
           '“Andrés came in and saved the day. A migration that was anything but easy, and he knew exactly how to pull it off. A great professional: honest, and with the knowledge to solve any problem.”',
       },
       {
+        id: 'factoring-abogados',
+        focus: ['product', 'cloud'],
         title: 'Lawyers SaaS',
         area: 'Legal',
         kind: 'SaaS',
@@ -382,6 +438,8 @@ export const TIMELINE_DATA: {
           '“The final result fully met my expectations. Andrés delivered on time, listened carefully to my needs and turned them into the application. I wouldn’t hesitate to recommend him to anyone looking for a talented, committed developer.”',
       },
       {
+        id: 'cinekomuna',
+        focus: ['cloud'],
         title: 'Cinekomuna - Improve Performance',
         area: 'Media / Streaming',
         kind: 'Performance / FinOps / Security',
@@ -424,6 +482,8 @@ export const TIMELINE_DATA: {
         highlight: true,
       },
       {
+        id: 'john-daza',
+        focus: ['product'],
         title: 'John Daza - WebApp',
         area: 'Business Services',
         kind: 'Mini Web App',
@@ -446,6 +506,8 @@ export const TIMELINE_DATA: {
 
     '2023': [
       {
+        id: 'gsoft',
+        focus: ['product'],
         title: 'GSOFT - End-to-End SaaS',
         area: 'SaaS / QA',
         kind: 'E2E Testing Platform',
@@ -474,6 +536,8 @@ export const TIMELINE_DATA: {
         tags: ['E2E', 'Testing', 'Automation'],
       },
       {
+        id: 'javier-garaeta',
+        focus: ['cloud'],
         title: 'Javier Garaeta - AWS Optimization',
         area: 'Cloud / Consulting',
         kind: 'Cost Optimization / Performance',
@@ -499,6 +563,8 @@ export const TIMELINE_DATA: {
         tags: ['AWS', 'FinOps'],
       },
       {
+        id: 'angela-rivero',
+        focus: ['automation'],
         title: 'Ángela Rivero - Google Sheets + Slack Script',
         area: 'Automation',
         kind: 'ChatOps / Scripting',
@@ -509,6 +575,8 @@ export const TIMELINE_DATA: {
           'Modified a Google Sheets script to send Slack notifications.',
       },
       {
+        id: 'pevgrow',
+        focus: ['product'],
         title: 'Pevgrow - QA Consulting',
         summary:
           "Mentoring for Pevgrow's team on testing tools and practices for web development.",
@@ -519,6 +587,8 @@ export const TIMELINE_DATA: {
         flag: '🇪🇸',
       },
       {
+        id: 'proaxdata',
+        focus: ['gis'],
         title: 'Proaxdata - GIS',
         summary:
           'As lead GIS architect for Proax Data, I built a geospatial platform for real estate, mining, housing and land development: configurable maps, 3D models, 360° views and rich popups, managed from Google Sheets.',
@@ -533,6 +603,8 @@ export const TIMELINE_DATA: {
         caseStudyId: 'proaxdata',
       },
       {
+        id: 'adlyceum',
+        focus: ['cloud'],
         title: 'Adlyceum - Node.js & React Performance',
         area: 'Technology',
         kind: 'Performance Tuning',
@@ -545,6 +617,8 @@ export const TIMELINE_DATA: {
           'Evaluation and optimization of a Node.js + React + Dato CMS project, including a training plan for the client team.',
       },
       {
+        id: 'javeriana',
+        focus: ['mobile'],
         title: 'Javeriana - Mobile App',
         area: 'Education',
         kind: 'Mobile App',
@@ -586,6 +660,8 @@ export const TIMELINE_DATA: {
         tags: ['Mobile', 'React Native'],
       },
       {
+        id: 'atentamente',
+        focus: ['cloud'],
         title: 'Atentamente - Data Platform on AWS',
         area: 'Nonprofit / Wellbeing',
         kind: 'Data Platform',
@@ -604,6 +680,8 @@ export const TIMELINE_DATA: {
         ],
       },
       {
+        id: 'kuno',
+        focus: ['automation'],
         title: 'Kuno Digital - Make & CRM Integrations',
         area: 'Marketing',
         kind: 'CRM / Automation',
@@ -620,6 +698,8 @@ export const TIMELINE_DATA: {
         period: '2023 – 2024',
       },
       {
+        id: 'freelaw',
+        focus: ['cloud', 'automation'],
         title: 'Freelaw - Docker Implementation',
         area: 'Legal',
         kind: 'DevOps / Containerization',
@@ -654,6 +734,8 @@ export const TIMELINE_DATA: {
 
     '2024': [
       {
+        id: 'joseph-cook',
+        focus: ['cloud', 'mobile'],
         title: 'Joseph Cook - AWS Implementation',
         summary:
           'Secure sign-in for a React Native app with Amazon Cognito custom challenges: the user receives an SMS code and enters it in the app. Safer, and simpler for the people using it.',
@@ -667,6 +749,8 @@ export const TIMELINE_DATA: {
           '“We hired Andres as an AWS Cognito and Lambda expert for our React Native project, and we couldn’t be more satisfied. He tackled complex challenges with ease and delivered high-quality work within the timeline.”',
       },
       {
+        id: 'torc-interview',
+        focus: ['milestone'],
         title: 'Torc - Codealike Interview',
         area: 'Recognition',
         kind: 'Interview',
@@ -675,6 +759,8 @@ export const TIMELINE_DATA: {
         flag: '🇺🇸',
       },
       {
+        id: 'pizza-americana',
+        focus: ['automation'],
         title: 'Pizza Americana - SALESmanago Lead Tracking',
         area: 'Restaurants',
         kind: 'Marketing Automation',
@@ -697,6 +783,8 @@ export const TIMELINE_DATA: {
         ],
       },
       {
+        id: 'el-hornero',
+        focus: ['automation'],
         title: 'El Hornero - SALESmanago Funnel Automation',
         area: 'Restaurants',
         kind: 'Marketing Automation / Consultancy',
@@ -718,14 +806,8 @@ export const TIMELINE_DATA: {
         ],
       },
       {
-        title: 'Caribescorts - Web App',
-        area: 'Personal Services',
-        kind: 'CMS/Website',
-        stack: ['Next.js', 'Node.js'],
-        country: 'Dominican Republic',
-        flag: '🇩🇴',
-      },
-      {
+        id: 'bachillerato-en-casa',
+        focus: ['product'],
         title: 'Bachillerato en Casa - EdTech',
         area: 'Education',
         kind: 'Learning Platform',
@@ -734,6 +816,8 @@ export const TIMELINE_DATA: {
         flag: '🇨🇴',
       },
       {
+        id: 'evermuse',
+        focus: ['automation', 'product'],
         title: 'Evermuse - AI Requirement Engine',
         area: 'SaaS / AI',
         kind: 'AI Engineering',
@@ -763,6 +847,8 @@ export const TIMELINE_DATA: {
 
     '2025': [
       {
+        id: 'benekiva',
+        focus: ['product'],
         title: 'Benekiva - Insurance Platform Engineering',
         area: 'Insurtech',
         kind: 'SaaS / Engineering',
@@ -789,6 +875,8 @@ export const TIMELINE_DATA: {
         ],
       },
       {
+        id: 'oss-audiobaked',
+        focus: ['product'],
         title: 'Open Source: Audiobaked Platform',
         area: 'Media',
         kind: 'Audio Processing / CMS',
@@ -797,6 +885,8 @@ export const TIMELINE_DATA: {
         flag: '🇨🇴',
       },
       {
+        id: 'turnstile',
+        focus: ['product'],
         title: 'Turnstile - Product Engineer',
         area: 'SaaS / Fintech',
         kind: 'Billing Platform',
@@ -834,17 +924,8 @@ export const TIMELINE_DATA: {
     ],
     '2026': [
       {
-        title: 'ITAPP - Security Advisory & Hardening',
-        area: 'SaaS',
-        kind: 'Security / Consulting',
-        stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Docker', 'Cloudflare'],
-        country: 'Panama',
-        flag: '🇵🇦',
-        client: 'ITAPP',
-        summary:
-          'Security advisory for a digital business-card SaaS: an audit, a clean move to new infrastructure with hardened servers and rotated secrets, and the technical answers for a due-diligence review.',
-      },
-      {
+        id: 'oss-portfolio',
+        focus: ['product'],
         title: 'Open Source: Personal Portfolio',
         area: 'Portfolio',
         kind: 'Website',
@@ -853,6 +934,8 @@ export const TIMELINE_DATA: {
         flag: '🇨🇴',
       },
       {
+        id: 'next-one',
+        focus: ['milestone'],
         title: 'Next one…',
         area: 'Career',
         kind: 'Milestone',

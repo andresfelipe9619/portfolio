@@ -6,7 +6,7 @@
   "viewAllProjects": "Alle Projekte anzeigen",
   "timelineCountries": "12 Länder (Tendenz steigend)",
   "projectsTitle": "Projekte",
-  "projectsSubtitle": "Hier sind einige der Projekte, an denen ich gearbeitet habe.",
+  "projectsSubtitle": "Jedes Projekt seit 2015, mit Stack und Land. Öffne eins für die Geschichte dahinter.",
   "contact": {
     "title0": "Sag",
     "title1": "Hallo",
@@ -78,7 +78,10 @@
     "hackPathTitle": "🚨 Backdoor-Versuch erkannt. Netter Versuch, Agent 00-Nicht-Heute.",
     "hackShortcutTitle": "🕵️ DevTools? Mutiger Move. Willkommen in der nerdigsten Fallenkarte.",
     "hackDesc": "Hier gibt es kein geheimes Admin-Panel – nur sauberen Code, Kaffeeflecken und emotionale Deploy-Schäden aus der Produktion.",
-    "watcherDesc": "Lassen Sie sich Zeit. Alles hier ist handgebaut, getestet und nur ein kleines bisschen over-engineered. 👋"
+    "watcherDesc": "Lassen Sie sich Zeit. Alles hier ist handgebaut, getestet und nur ein kleines bisschen over-engineered. 👋",
+    "allLanguagesTitle": "Du hast wirklich jede Flagge angeklickt, um die Memes zu hören, oder? Respekt. 🎧",
+    "projectsTimeTitle": "Du starrst schon eine Weile auf diese Projekte. Keine Sorge, die laufen nicht weg. (Außer vielleicht in Produktion) 🚀",
+    "ossTimeTitle": "Tiefer Tauchgang ins Open Source, was? Pass auf, sonst mergst du da unten aus Versehen einen PR. 🤿"
   },
   "errorBoundary": {
     "title": "Systemanomalie",
@@ -110,7 +113,7 @@
   "seo": {
     "home": {
       "title": "Softwareentwickler: SaaS-, Cloud- und KI-Projekte",
-      "description": "Portfolio von Andrés Suárez, Senior-Softwareentwickler in Cali, Kolumbien: über 9 Jahre und 30 Projekte in SaaS, Cloud und KI, vor allem mit TypeScript, Node.js und AWS."
+      "description": "Portfolio von Andrés Suárez, Senior-Softwareentwickler in Cali, Kolumbien: 9+ Jahre und 30+ Projekte in SaaS, Cloud und KI, vor allem TypeScript, Node.js, AWS."
     },
     "projects": {
       "title": "SaaS-, Cloud- & KI-Projekte in 12 Ländern",
@@ -126,11 +129,15 @@
     },
     "caseStudy": {
       "fallbackTitle": "Fallstudie Nicht Gefunden",
-      "title": "{{service}} für {{client}}: Fallstudie"
+      "title": "{{service}} für {{client}}: Fallstudie",
+      "descriptions": {
+        "proaxdata": "Eine Geodatenplattform für Immobilien, Bergbau und Grundstücksentwicklung: konfigurierbare Karten, 3D-Modelle und 360°-Ansichten, gepflegt über Google Sheets.",
+        "sentir-creativo": "Eine Plattform, auf der Künstler ihre Arbeit zeigen und verkaufen: Portfolios, Onlineshop und Workshops, gebaut mit Strapi und Next.js."
+      }
     },
     "privacy": {
       "title": "Datenschutz: was diese Website erfasst und warum",
-      "description": "Was andressuarez.dev erfasst, warum und wie du ablehnst: Besuchszählung ohne Cookies, Google Analytics und Clarity nur mit deiner Zustimmung, anonyme Fehlerberichte und ein Formular, das direkt in meinem Postfach landet."
+      "description": "Was andressuarez.dev erfasst und wie du ablehnst: Besuche ohne Cookies gezählt, Analyse nur mit deiner Zustimmung, anonyme Fehlerberichte."
     },
     "blog": {
       "title": "Blog: Notizen zu Code und AWS-Kosten",
@@ -267,14 +274,21 @@
     "secondary": "Schreib mir"
   },
   "nav": {
-    "work": "Meine Arbeit"
+    "work": "Meine Arbeit",
+    "toggleLanguage": "Sprache wechseln",
+    "toggleExplorer": "Datei-Explorer öffnen"
   },
   "projectDialog": {
     "stack": "Tech-Stack",
     "objectives": "Was es leisten musste",
     "links": "Links",
     "deepDive": "Die ganze Fallstudie lesen",
-    "via": "über {{name}}"
+    "via": "über {{name}}",
+    "linkLabels": {
+      "Website": "Website",
+      "Android": "Android",
+      "iOS": "iOS"
+    }
   },
   "privacy": {
     "kicker": "/datenschutz",
@@ -407,5 +421,462 @@
       "value": "SOC 2",
       "label": "regulierte Umgebungen"
     }
-  ]
+  ],
+  "projectsPage": {
+    "filterLabel": "Projekte nach Art der Arbeit filtern",
+    "count_one": "{{count}} Projekt",
+    "count_other": "{{count}} Projekte",
+    "filters": {
+      "all": "Alle",
+      "product": "SaaS und Web-Apps",
+      "cloud": "Cloud und AWS",
+      "automation": "KI und Automatisierung",
+      "gis": "Karten und GIS",
+      "mobile": "Mobile",
+      "milestone": "Meilensteine"
+    }
+  },
+  "timelineItems": {
+    "career-start": {
+      "title": "Studienbeginn Informationssystemtechnik",
+      "area": "Werdegang",
+      "kind": "Meilenstein"
+    },
+    "semillero-univalle": {
+      "title": "Semillero Univalle - Web-App",
+      "area": "Bildung",
+      "kind": "CMS / Website"
+    },
+    "univalle-alumni-dinner": {
+      "title": "Absolventendinner Univalle - Web-App",
+      "area": "Bildung / Events",
+      "kind": "Anmelde- und Zugangssystem",
+      "summary": "Web-System für Anmeldung und Zugangskontrolle beim Absolventendinner der Univalle, mit QR-Codes und Automatisierung.",
+      "description": "Online-Anmeldung und Zugangskontrolle per QR-Code für das Absolventendinner.",
+      "role": "Entwickler für Webanwendungen",
+      "objectives": [
+        "Eine sichere und einfache Anmeldung bieten.",
+        "Zugangskontrolle und Anwesenheit automatisieren.",
+        "Die Bindung zur Absolventen-Community stärken."
+      ],
+      "achievements": [
+        "85 % mehr Anmeldungen.",
+        "250 % weniger Bearbeitungszeit.",
+        "Mehr Sicherheit und Zuverlässigkeit beim Einlass."
+      ],
+      "challenges": [
+        "Datensicherheit und Identitätsprüfung sicherstellen.",
+        "Anmeldung und Zugangskontrolle reibungslos verbinden."
+      ],
+      "solutions": [
+        "Verschlüsselung, Identitätsprüfung und Zugriffskontrolle auf Funktionsebene.",
+        "Eine eigene API zwischen beiden Systemen."
+      ]
+    },
+    "fonvalle": {
+      "title": "Fonvalle - Web-App",
+      "area": "Bildung / Events",
+      "kind": "Anmelde- und Zugangssystem",
+      "summary": "Zwei verbundene Systeme: Online-Anmeldung mit QR-Codes und Zugangskontrolle für das Absolvententreffen der Univalle.",
+      "description": "Anmelde- und Zugangssystem für das Absolventendinner der Univalle.",
+      "role": "Entwickler für Webanwendungen",
+      "objectives": [
+        "Absolventen eine reibungslose und sichere Anmeldung bieten.",
+        "Organisation und Anwesenheitsverwaltung erleichtern."
+      ],
+      "achievements": [
+        "85 % mehr Anmeldungen als mit dem manuellen Verfahren.",
+        "250 % Zeitersparnis bei der Bearbeitung.",
+        "Mehr Sicherheit und Zuverlässigkeit bei der Zugangskontrolle."
+      ],
+      "challenges": [
+        "Sichere Anmeldung und Zugangskontrolle gewährleisten.",
+        "Beide Systeme effizient verbinden."
+      ],
+      "solutions": [
+        "Verschlüsselung, Identitätsprüfung und abgesicherte Funktionen.",
+        "Eine eigene API zwischen Anmeldung und Zugangskontrolle."
+      ]
+    },
+    "topography-degree": {
+      "title": "Abschlussarbeit in Topografie - GIS",
+      "area": "Bildung",
+      "kind": "GIS / Räumliche Analyse"
+    },
+    "hr-drywall": {
+      "title": "H&R Drywall - Web-App",
+      "area": "Bauwesen",
+      "kind": "CRM / Auftragsverfolgung",
+      "summary": "Webanwendung für Kundenverwaltung und Auftragsverfolgung eines Bauunternehmens in den USA.",
+      "description": "Maßgeschneidertes CRM für H&R Drywall mit Projekt- und Kundenverwaltung.",
+      "role": "Full-Stack-Entwickler"
+    },
+    "oss-ride-app": {
+      "title": "Open Source: Fahrdienst-App nach Uber-Vorbild",
+      "area": "Mobilität",
+      "kind": "Mobile / Marktplatz"
+    },
+    "todosurf": {
+      "title": "Todosurf - GIS",
+      "area": "Sport / Surfen",
+      "kind": "GIS / Spot-Karte",
+      "summary": "Eine Weltkarte mit Live-Surfbedingungen für TODOSURF: Wellen, Wasser- und Lufttemperatur, Windvorhersage und Webcams, für jeden Spot.",
+      "achievements": [
+        "Eine Live-Karte, mit der die Community ihre Sessions plant"
+      ]
+    },
+    "brooklyn": {
+      "title": "BROOKLYN - CRM und Finanzen",
+      "area": "Finanzen",
+      "kind": "CRM / Abrechnung"
+    },
+    "cogestec": {
+      "title": "COGESTEC - Kolumbien - Web-App",
+      "area": "Unternehmensdienste",
+      "kind": "Admin-Portal / Website"
+    },
+    "david-alonso": {
+      "title": "David Alonso - Service-Integration",
+      "area": "E-Commerce",
+      "kind": "Integration / Logistik",
+      "summary": "Ein Onlineshop, angebunden an ein System für Lieferungen nach Hause, um die Logistik zu optimieren und jede Bestellung in Echtzeit zu verfolgen.",
+      "description": "Vollständige Anbindung des Onlineshops an Lieferung und Echtzeit-Tracking.",
+      "role": "Integrationsingenieur",
+      "achievements": [
+        "Ein besseres Einkaufserlebnis online.",
+        "Effizientere Logistik.",
+        "Zufriedenere Kunden."
+      ]
+    },
+    "sentir-creativo": {
+      "title": "Sentir Creativo - Web-App und CMS",
+      "area": "Kreativwirtschaft",
+      "kind": "CMS / Website",
+      "summary": "Plattform zum Verwalten und Verkaufen künstlerischer Leistungen: Portfolios, E-Commerce und Workshops, auf Basis von Strapi CMS.",
+      "description": "Komplette Plattform für Portfolios, Leistungen, Verkauf und Kundenkommunikation.",
+      "role": "Leitender Webentwickler",
+      "objectives": [
+        "Künstlern ein modernes Werkzeug für ihren Online-Auftritt und ihre Leistungen geben.",
+        "Direktverkauf mit sicheren Zahlungen und Lieferungen ermöglichen.",
+        "Austausch und Wachstum der Community fördern."
+      ],
+      "achievements": [
+        "Start mit intuitiver Oberfläche und ansprechendem Design.",
+        "Strapi CMS für Profile, Galerien und Leistungen.",
+        "Eine erste aktive Community aus Künstlern und Käufern."
+      ],
+      "challenges": [
+        "Ästhetik und Funktion ausbalancieren.",
+        "Organisches Wachstum der Community fördern."
+      ],
+      "solutions": [
+        "Minimalistisches, responsives Design, mit Nutzern getestet.",
+        "SEO, Social-Media-Kampagnen, Newsletter und Online-Events."
+      ]
+    },
+    "falconeye": {
+      "title": "Falconeye - GIS",
+      "area": "Geodaten",
+      "kind": "GIS-Dashboard",
+      "summary": "Geoinformationssystem mit Dashboard, um interne Prozesse in Echtzeit zu steuern und darzustellen.",
+      "description": "GIS-Dashboard für interne Prozesse, mit Werkzeugen für räumliche Analyse.",
+      "role": "GIS-Entwickler",
+      "objectives": [
+        "Räumliche Daten in Echtzeit überwachen und analysieren.",
+        "Entscheidungen mit Dashboards und Berichten erleichtern."
+      ],
+      "achievements": [
+        "Eine GIS-Plattform mit intuitiven Visualisierungen und Analysen.",
+        "Bessere Koordination und Planung der Einsätze."
+      ]
+    },
+    "covid-growth": {
+      "title": "COVID-19 - Persönliches und berufliches Wachstum",
+      "area": "Werdegang",
+      "kind": "Meilenstein"
+    },
+    "university-exit": {
+      "title": "Studium aus persönlichen Gründen beendet",
+      "area": "Werdegang",
+      "kind": "Meilenstein"
+    },
+    "ronald-domingues": {
+      "title": "Ronald Domingues - AWS-Einrichtung",
+      "area": "Cloud / Beratung",
+      "kind": "Cloud-Migration / Infrastructure as Code",
+      "summary": "AWS und Simple Email Service so eingerichtet, dass fehlgeschlagene E-Mails jeden Monat in DynamoDB landen und Zustellprobleme analysiert und behoben werden können."
+    },
+    "manuel-mendoza": {
+      "title": "Manuel Mendoza - AWS-Integration",
+      "area": "Cloud / Beratung",
+      "kind": "Cloud-Integration",
+      "summary": "Entworfen, wie eine mobile App mit AWS spricht und dabei mit einer bestehenden Plattform kompatibel bleibt: effizienter Datenaustausch und Verarbeitung in der Cloud, mit Sicherheit und Skalierung von Anfang an."
+    },
+    "klazia": {
+      "title": "Klazia - Strapi-Migration und FinOps auf AWS",
+      "area": "Content-Plattformen",
+      "kind": "CMS-Migration / FinOps"
+    },
+    "factoring-abogados": {
+      "title": "SaaS für Anwälte",
+      "area": "Recht",
+      "kind": "SaaS"
+    },
+    "cinekomuna": {
+      "title": "Cinekomuna - Performance verbessern",
+      "area": "Medien / Streaming",
+      "kind": "Performance / FinOps / Sicherheit",
+      "summary": "Umfassende MeteorJS-Optimierung auf AWS: Refactoring, MongoDB-Tuning und bewährte Praktiken für Performance, Skalierbarkeit, Sicherheit und Kostensenkung (FinOps).",
+      "description": "Architektur-Review, Datenbankoptimierung und AWS-Praktiken für nachhaltiges Wachstum.",
+      "role": "Leitender Backend-Entwickler / DevOps-Engineer",
+      "achievements": [
+        "Deutlich bessere Antwortzeiten.",
+        "Niedrigere Infrastrukturkosten.",
+        "Mehr Sicherheit und Skalierbarkeit."
+      ],
+      "challenges": [
+        "Komplexe Meteor-Subscriptions und MongoDB-Aggregationen.",
+        "Komponenten mussten in Richtung Serverless entkoppelt werden.",
+        "Zu wenig Observability."
+      ],
+      "solutions": [
+        "Refactoring der Pubs/Subs; zusammengesetzte Indizes und Aggregations-Hints.",
+        "Gezielte Migration zu Lambda; Caching/CDN, wo sinnvoll.",
+        "CloudWatch + New Relic; Alerts und Dashboards."
+      ]
+    },
+    "john-daza": {
+      "title": "John Daza - Web-App",
+      "area": "Unternehmensdienste",
+      "kind": "Mini-Web-App",
+      "summary": "Kleine Anwendung für Telemonitoring und die Verwaltung elektronischer Patientenakten (ePA).",
+      "description": "Schlanke Web-App mit Funktionen einer elektronischen Patientenakte für das Telemonitoring.",
+      "role": "Full-Stack-Entwickler"
+    },
+    "gsoft": {
+      "title": "GSOFT - SaaS von A bis Z",
+      "area": "SaaS / QA",
+      "kind": "E2E-Tests",
+      "summary": "Automatisierte End-to-End-Tests mit Cypress, um Softwarequalität und Nutzererlebnis einer SaaS-Plattform zu sichern.",
+      "description": "Automatisierte E2E-Tests für die SaaS-Plattform von GSOFT.",
+      "role": "Spezialist für Softwaretests",
+      "objectives": [
+        "Vor dem Start eine vollständige E2E-Suite aufbauen.",
+        "Fehler früh im Lebenszyklus finden und beheben."
+      ],
+      "achievements": [
+        "Deutlich bessere Softwarequalität.",
+        "Weniger Fehler in Produktion.",
+        "Ein besseres Erlebnis für die Endnutzer."
+      ]
+    },
+    "javier-garaeta": {
+      "title": "Javier Garaeta - AWS-Optimierung",
+      "area": "Cloud / Beratung",
+      "kind": "Kostenoptimierung / Performance",
+      "summary": "Optimierung einer AWS-Infrastruktur mit Fokus auf niedrigere Kosten und bessere Performance.",
+      "description": "AWS-Beratung zu FinOps und zum Verhältnis von Kosten und Leistung.",
+      "role": "Cloud-Berater",
+      "achievements": [
+        "Deutliche monatliche Einsparungen.",
+        "Reibungslose Kommunikation, ausgerichtet an den Zielen."
+      ]
+    },
+    "angela-rivero": {
+      "title": "Ángela Rivero - Google-Sheets- und Slack-Skript",
+      "area": "Automatisierung",
+      "kind": "ChatOps / Skripting",
+      "description": "Ein Google-Sheets-Skript angepasst, damit es Benachrichtigungen an Slack schickt."
+    },
+    "pevgrow": {
+      "title": "Pevgrow - QA-Beratung",
+      "area": "E-Commerce",
+      "kind": "QA / Beratung",
+      "summary": "Mentoring für das Team von Pevgrow zu Testwerkzeugen und -praktiken in der Webentwicklung."
+    },
+    "proaxdata": {
+      "title": "Proaxdata - GIS",
+      "area": "Daten / Analyse",
+      "kind": "GIS / Kartografie",
+      "summary": "Als leitender GIS-Architekt für Proax Data habe ich eine Geodatenplattform für Immobilien, Bergbau, Wohnungsbau und Grundstücksentwicklung gebaut: konfigurierbare Karten, 3D-Modelle, 360°-Ansichten und reichhaltige Popups, gepflegt über Google Sheets."
+    },
+    "adlyceum": {
+      "title": "Adlyceum - Performance mit Node.js und React",
+      "area": "Technologie",
+      "kind": "Performance-Optimierung",
+      "description": "Bewertung und Optimierung eines Projekts mit Node.js, React und Dato CMS, samt Schulungsplan für das Team des Kunden."
+    },
+    "javeriana": {
+      "title": "Javeriana - Mobile App",
+      "area": "Bildung",
+      "kind": "Mobile App",
+      "summary": "Verbesserungen an einer React-Native-App: biometrische Anmeldung, für Tablets optimierte Oberfläche und Behebung größerer Fehler für mehr Stabilität.",
+      "description": "Durchgängige Verbesserungen an der mobilen App der Javeriana Cali.",
+      "role": "Entwickler für mobile Apps",
+      "achievements": [
+        "Biometrie auf iOS und Android integriert.",
+        "Oberfläche für Tablets optimiert.",
+        "Deutlich weniger Abstürze und Fehler."
+      ],
+      "challenges": [
+        "Plattformübergreifende biometrische Integration.",
+        "Responsives Design für Tablets.",
+        "Fehlersuche in gewachsenem Code."
+      ]
+    },
+    "atentamente": {
+      "title": "Atentamente - Datenplattform auf AWS",
+      "area": "Gemeinnützig / Wohlbefinden",
+      "kind": "Datenplattform",
+      "summary": "Eine gemeinnützige Organisation aus Mexiko-Stadt mit kostenlosen Programmen für sozial-emotionales Wohlbefinden für Lehrkräfte, Gesundheitspersonal und Pflegende.",
+      "challenges": [
+        "Ihre Daten lagen in verstreuten Quellen, ohne einen gemeinsamen Ort, um sie zu verwalten"
+      ],
+      "solutions": [
+        "Die Quellen in einer AWS-Plattform auf PostgreSQL (RDS) zusammengeführt",
+        "Ein internes Dashboard zur Datenverwaltung auf Strapi gebaut"
+      ]
+    },
+    "kuno": {
+      "title": "Kuno Digital - Make- und CRM-Integrationen",
+      "area": "Marketing",
+      "kind": "CRM / Automatisierung"
+    },
+    "freelaw": {
+      "title": "Freelaw - Docker-Einführung",
+      "area": "Recht",
+      "kind": "DevOps / Containerisierung",
+      "summary": "Containerisierung eines Python-+-Selenium-Scrapers mit Docker und einem eigenen Image auf Basis von selenium/standalone-firefox.",
+      "description": "Python-+-Selenium-Scraper in Docker, mit optimiertem Image.",
+      "role": "DevOps- / Container-Engineer",
+      "achievements": [
+        "Reproduzierbare Ausführung in jeder Umgebung.",
+        "Kommunikationsprobleme zwischen Selenium und Firefox in Docker gelöst.",
+        "Schnellerer und effizienterer Scraper.",
+        "Einfacheres Deployment und einfachere Verwaltung."
+      ],
+      "challenges": [
+        "Kommunikation zwischen Komponenten in Docker.",
+        "Größe und Performance des Images optimieren."
+      ]
+    },
+    "joseph-cook": {
+      "title": "Joseph Cook - AWS-Einrichtung",
+      "area": "Cloud / Beratung",
+      "kind": "Cloud-Einrichtung",
+      "summary": "Sichere Anmeldung für eine React-Native-App mit eigenen Challenges in Amazon Cognito: Nutzer bekommen einen Code per SMS und geben ihn in der App ein. Sicherer, und einfacher für die Menschen, die sie nutzen."
+    },
+    "torc-interview": {
+      "title": "Torc - Codealike-Interview",
+      "area": "Anerkennung",
+      "kind": "Interview"
+    },
+    "pizza-americana": {
+      "title": "Pizza Americana - Lead-Tracking in SALESmanago",
+      "area": "Gastronomie",
+      "kind": "Marketing-Automatisierung",
+      "summary": "Eine Pizzakette aus Medellín mit Filialen im ganzen Großraum und Bestellungen per Web, WhatsApp und Telefon.",
+      "achievements": [
+        "Jeder Lead ist vom ersten Klick bis ins CRM nachvollziehbar, mit weniger Handarbeit und weniger Fehlern"
+      ],
+      "challenges": [
+        "Ein Lead lief über zwei Websites mit verschiedenen Domains und ging dazwischen verloren"
+      ],
+      "solutions": [
+        "Eine window.postMessage-Brücke, die den Lead hinüberträgt",
+        "Deduplizierung und Bereinigung, bevor ein Lead in SALESmanago ankommt"
+      ]
+    },
+    "el-hornero": {
+      "title": "El Hornero - Funnel-Automatisierung in SALESmanago",
+      "area": "Gastronomie",
+      "kind": "Marketing-Automatisierung / Beratung",
+      "summary": "Eine Marke für Pizzerien und italienische Restaurants in Ecuador.",
+      "achievements": [
+        "Leads durchgängig nachvollziehbar, schneller beantwortet, mit weniger Handarbeit und weniger Fehlern"
+      ],
+      "challenges": [
+        "Leads kamen über WhatsApp, und jemand musste sie von Hand sortieren und durch den Funnel bewegen"
+      ],
+      "solutions": [
+        "Jeder Lead wird anhand seiner WhatsApp-Antworten automatisch getaggt",
+        "Bots bewegen getaggte Leads durch den Funnel, Webhooks in Make und Dapta übertragen die Daten nach SALESmanago"
+      ]
+    },
+    "bachillerato-en-casa": {
+      "title": "Bachillerato en Casa - EdTech",
+      "area": "Bildung",
+      "kind": "Lernplattform"
+    },
+    "evermuse": {
+      "title": "Evermuse - KI-Engine für Anforderungen",
+      "area": "SaaS / KI",
+      "kind": "KI-Engineering",
+      "period": "Okt. 2024 – Jan. 2025",
+      "summary": "Evermuse (Usermuse, Inc.) macht aus Kundengesprächen Produktkontext, den Teams und KI-Agenten abfragen können.",
+      "challenges": [
+        "Rohe Kundengespräche mussten zu Roadmap-Signalen werden, mit denen ein Produktteam arbeiten kann"
+      ],
+      "solutions": [
+        "Die Engine zur Anforderungserhebung auf LangChain gebaut: Multi-Modell-Workflows, Prompt-Deduplizierung und automatisches Nachfragen",
+        "Full-Stack-Funktionen in React und Firebase, mit OpenAI, Anthropic und Gemini dahinter"
+      ]
+    },
+    "benekiva": {
+      "title": "Benekiva - Engineering einer Versicherungsplattform",
+      "area": "Insurtech",
+      "kind": "SaaS / Engineering",
+      "period": "Apr. – Sept. 2025",
+      "role": "Senior Full-Stack-Engineer (Vertrag)",
+      "summary": "Benekiva steuert den Lebenszyklus von Versicherungen für große Versicherer: Benachrichtigungen, Dokumente, E-Signaturen und Schadensfälle, jeder Kunde nach eigenen Regeln und Formeln konfiguriert.",
+      "achievements": [
+        "Viele Fehler behoben, eine weit bessere Dokumentation und eine schnellere, stabilere Plattform"
+      ],
+      "challenges": [
+        "Die ursprünglichen Entwickler waren weg, der Code kaum dokumentiert, und jede Antwort hieß, fünf Leute zu fragen",
+        "Race Conditions, Dokumente, die nie erzeugt wurden, und MongoDB-Beziehungen, die aus der Form gerieten"
+      ],
+      "solutions": [
+        "Die Plattform per Reverse Engineering erschlossen und dokumentiert, damit KI-Werkzeuge und jede neue Person Kontext hatten",
+        "Race Conditions, Dokument- und Vertragserzeugung sowie die Fehler der Adressintegration behoben",
+        "Funktionen für Großkunden in einer regulierten SOC-2-Umgebung ausgeliefert"
+      ]
+    },
+    "oss-audiobaked": {
+      "title": "Open Source: Audiobaked-Plattform",
+      "area": "Medien",
+      "kind": "Audioverarbeitung / CMS"
+    },
+    "turnstile": {
+      "title": "Turnstile - Product Engineer",
+      "area": "SaaS / Fintech",
+      "kind": "Abrechnungsplattform",
+      "period": "Sept. 2025 – Feb. 2026",
+      "role": "Product Engineer (Vertrag)",
+      "summary": "Turnstile ist eine Quote-to-Cash-Plattform für B2B-Unternehmen: Angebote, Rechnungen, Abos und Zahlungen in einem Ablauf. Ich kam als Full-Stack-Product-Engineer dazu, als das Produkt erwachsen wurde.",
+      "achievements": [
+        "Kunden registrieren sich selbst, statt auf das Team zu warten, und heikle Funktionen lassen sich abschalten, ohne Nutzer zu treffen"
+      ],
+      "challenges": [
+        "Jeder neue Kunde wurde von Hand eingerichtet: Das Team legte die Organisation an und konfigurierte sie",
+        "Neue Funktionen berührten die Abrechnung, ein fehlerhaftes Release konnte also die Rechnungen eines Kunden erreichen"
+      ],
+      "solutions": [
+        "Self-Service-Registrierung gebaut: Ein neuer Kunde legt seine Organisation an und ist danach mit Stripe und HubSpot verbunden, die Anmeldung speist die Marketing-Kennzahlen",
+        "Riskante Funktionen hinter Kill Switches und Feature Flags gelegt und ungenutzten Code entfernt",
+        "Die Webhooks von Stripe, Twilio und HubSpot mit Wiederholungen und exponentiellem Backoff gehärtet",
+        "Rufbereitschaft mit Alerts in Slack und Incident.io übernommen und die Post-Mortems geschrieben"
+      ]
+    },
+    "oss-portfolio": {
+      "title": "Open Source: Persönliches Portfolio",
+      "area": "Portfolio",
+      "kind": "Website"
+    },
+    "next-one": {
+      "title": "Das nächste…",
+      "area": "Werdegang",
+      "kind": "Meilenstein"
+    }
+  }
 }

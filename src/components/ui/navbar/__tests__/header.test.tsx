@@ -31,7 +31,7 @@ describe('Header', () => {
     render(<Header onClick={vi.fn()} />);
 
     expect(
-      screen.getByRole('button', { name: 'Toggle Explorer' }),
+      screen.getByRole('button', { name: 'nav.toggleExplorer' }),
     ).toBeInTheDocument();
   });
 
@@ -39,7 +39,7 @@ describe('Header', () => {
     const onClick = vi.fn();
     render(<Header onClick={onClick} />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Toggle Explorer' }));
+    fireEvent.click(screen.getByRole('button', { name: 'nav.toggleExplorer' }));
 
     expect(onClick).toHaveBeenCalledTimes(1);
   });

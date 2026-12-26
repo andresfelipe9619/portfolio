@@ -1,14 +1,9 @@
 // src/sections/experience-roulette.tsx
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { TIMELINE_DATA } from '@/data/timeline';
-import {
-  COUNTRY_COORDS,
-  flattenTimeline,
-  focusGlobe,
-  type FlattenedItem,
-} from '@/lib/timeline';
+import { useEffect, useRef, useState } from 'react';
+import { COUNTRY_COORDS, focusGlobe, type LocalizedItem } from '@/lib/timeline';
+import { useTimelineItems } from '@/hooks/use-timeline-items';
 import TimelineGlobe from '@/components/timeline-globe';
 import { cn } from '@/lib/utils';
 import ProjectDialog from '@/components/project-dialog';
@@ -25,14 +20,11 @@ export default function ExperienceRoulette({
   const { t } = useTranslation();
   // Same rule as the hero's globe: after load, and only where a GPU draws it.
   const decor = useDecorativeEffects();
-  const items = useMemo<FlattenedItem[]>(
-    () => flattenTimeline(TIMELINE_DATA.timeline),
-    [],
-  );
+  const items = useTimelineItems();
   const listRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [showProjectDialog, setShowProjectDialog] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<FlattenedItem | null>(
+  const [selectedProject, setSelectedProject] = useState<LocalizedItem | null>(
     null,
   );
 
@@ -91,7 +83,7 @@ export default function ExperienceRoulette({
     };
   }, [items, active]);
 
-  const handleProjectClick = (project: FlattenedItem) => {
+  const handleProjectClick = (project: LocalizedItem) => {
     setSelectedProject(project);
     setShowProjectDialog(true);
   };
@@ -211,7 +203,7 @@ export default function ExperienceRoulette({
                       </div>
                     </div>
                     <div className="col-start-2 text-left text-sm text-white/70 font-medium md:col-start-auto md:text-right">
-                      {it.flag ?? ''} {it.location || it.country || ''}
+                      {it.flag ?? ''} {it.countryLabel ?? ''}
                     </div>
                   </button>
                 </div>

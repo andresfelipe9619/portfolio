@@ -41,7 +41,7 @@ export function Header(props: { onClick: () => void }) {
           <Dock>
             <DockIcon>
               <button
-                aria-label="Toggle Explorer"
+                aria-label={t('nav.toggleExplorer')}
                 onClick={() => {
                   import('@/lib/ga').then(({ logEvent }) => {
                     logEvent('Navigation', 'Toggle File Explorer');

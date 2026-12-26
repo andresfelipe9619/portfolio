@@ -144,7 +144,7 @@ test.describe('internationalization', () => {
     await page.goto('/contact');
     await expect(page.locator('h1')).toContainText('Say hi');
 
-    await page.getByRole('button', { name: /toggle language/i }).click();
+    await page.getByRole('button', { name: /change language/i }).click();
     await page.getByRole('menuitem', { name: /Español/i }).click();
 
     await expect(page.locator('h1')).toContainText('Saluda');
@@ -330,7 +330,7 @@ test.describe('accessibility basics', () => {
 
   test('the explorer toggle is reachable and labelled', async ({ page }) => {
     await page.goto('/');
-    const toggle = page.getByRole('button', { name: 'Toggle Explorer' });
+    const toggle = page.getByRole('button', { name: 'Open the file explorer' });
     await expect(toggle).toBeVisible();
   });
 
