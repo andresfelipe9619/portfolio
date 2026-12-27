@@ -88,7 +88,28 @@ const LIST_FIELDS = [
 export type LocalizedItem = FlattenedItem & {
   /** The country as the reader says it. `country` stays English for the globe. */
   countryLabel?: string;
+  /** True when `testimonial` is a translation, so the page can say so. */
+  testimonialTranslated?: boolean;
 };
+
+/**
+ * A client's quote in the reader's language. Quotes are kept as the client
+ * wrote them in English; another language shows its translation only when one
+ * exists, and flags it, so a reader never takes it for the client's own words.
+ */
+export function localizedTestimonial(
+  item: { id: string; testimonial?: string },
+  t: TFunction,
+  language: string,
+): { text?: string; translated: boolean } {
+  if (!item.testimonial || language === 'en')
+    return { text: item.testimonial, translated: false };
+  const key = `timelineItems.${item.id}.testimonial`;
+  const value: unknown = t(key);
+  return typeof value === 'string' && value && value !== key
+    ? { text: value, translated: true }
+    : { text: item.testimonial, translated: false };
+}
 
 /**
  * One item in the reader's language. English is the text in the data file;
@@ -107,6 +128,9 @@ export function localizeItem(
       : undefined,
   };
   if (language === 'en') return out;
+  const quote = localizedTestimonial(item, t, language);
+  out.testimonial = quote.text;
+  out.testimonialTranslated = quote.translated;
   const translated: unknown = t(`timelineItems.${item.id}`, {
     returnObjects: true,
   });

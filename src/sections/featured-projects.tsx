@@ -1,9 +1,7 @@
-import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Quote } from 'lucide-react';
 import { FEATURED } from '@/data/featured';
-import { TIMELINE_DATA } from '@/data/timeline';
-import { flattenTimeline } from '@/lib/timeline';
+import { useTimelineItems } from '@/hooks/use-timeline-items';
 import { SectionHeading } from '@/components/section-heading';
 import { Badge } from '@/components/ui/badge';
 
@@ -11,7 +9,8 @@ import { Badge } from '@/components/ui/badge';
  * A few projects told in full: the problem, what I did, what I chose not to
  * do, and what changed. Period, role and stack come from the timeline entry,
  * so they can't drift from it, and a client's own published words sit next
- * to the project when they exist; nothing here is paraphrased into a quote.
+ * to the project when they exist; nothing here is paraphrased into a quote,
+ * and a translated quote says that it is one.
  */
 export function FeaturedProjects() {
   const { t, i18n } = useTranslation();
@@ -19,7 +18,7 @@ export function FeaturedProjects() {
   const regionName = new Intl.DisplayNames([i18n.language || 'en'], {
     type: 'region',
   });
-  const entries = useMemo(() => flattenTimeline(TIMELINE_DATA.timeline), []);
+  const entries = useTimelineItems();
 
   return (
     <section
@@ -105,6 +104,9 @@ export function FeaturedProjects() {
                   {quote}
                   <footer className="mt-2 not-italic text-xs text-white/50">
                     — {client}
+                    {entry?.testimonialTranslated && (
+                      <> · {t('projectDialog.translatedQuote')}</>
+                    )}
                   </footer>
                 </blockquote>
               )}

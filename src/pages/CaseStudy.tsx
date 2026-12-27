@@ -9,6 +9,7 @@ import { Seo } from '@/components/seo';
 import { usePageLanguage } from '@/hooks/use-page-language';
 import { caseStudyJsonLd } from '@/lib/structured-data';
 import { TIMELINE_DATA } from '@/data/timeline';
+import { localizedTestimonial } from '@/lib/timeline';
 
 /** The parts of a case study that read differently in each language. */
 type CaseStudyCopy = {
@@ -49,7 +50,12 @@ export default function CaseStudy() {
     translated && typeof translated === 'object' && !Array.isArray(translated)
       ? (translated as CaseStudyCopy)
       : {};
-  const project = original ? { ...original, ...copy } : undefined;
+  const quote = original
+    ? localizedTestimonial(original, t, language)
+    : { translated: false };
+  const project = original
+    ? { ...original, ...copy, testimonial: quote.text }
+    : undefined;
   const backLabel = t('caseStudyPage.back');
   const challengeLabel = t('caseStudyPage.challenge');
   const solutionLabel = t('caseStudyPage.solution');
@@ -280,6 +286,11 @@ export default function CaseStudy() {
                         .replace(/["“”]$/, '')}
                       ”
                     </blockquote>
+                    {quote.translated && (
+                      <p className="mt-4 text-sm text-white/50">
+                        {t('projectDialog.translatedQuote')}
+                      </p>
+                    )}
                   </div>
                 </BlurFade>
               )}

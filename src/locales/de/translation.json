@@ -288,7 +288,8 @@
       "Website": "Website",
       "Android": "Android",
       "iOS": "iOS"
-    }
+    },
+    "translatedQuote": "Übersetzung"
   },
   "privacy": {
     "kicker": "/datenschutz",
@@ -461,7 +462,7 @@
       ],
       "achievements": [
         "85 % mehr Anmeldungen.",
-        "250 % weniger Bearbeitungszeit.",
+        "Deutlich schnellere Bearbeitung als von Hand.",
         "Mehr Sicherheit und Zuverlässigkeit beim Einlass."
       ],
       "challenges": [
@@ -486,7 +487,7 @@
       ],
       "achievements": [
         "85 % mehr Anmeldungen als mit dem manuellen Verfahren.",
-        "250 % Zeitersparnis bei der Bearbeitung.",
+        "Deutlich schnellere Bearbeitung als von Hand.",
         "Mehr Sicherheit und Zuverlässigkeit bei der Zugangskontrolle."
       ],
       "challenges": [
@@ -523,7 +524,8 @@
       "summary": "Eine Weltkarte mit Live-Surfbedingungen für TODOSURF: Wellen, Wasser- und Lufttemperatur, Windvorhersage und Webcams, für jeden Spot.",
       "achievements": [
         "Eine Live-Karte, mit der die Community ihre Sessions plant"
-      ]
+      ],
+      "testimonial": "“Die Zusammenarbeit mit Andrés war für unser Projekt entscheidend. Sein Können in GIS und React brachte eine fortgeschrittene technische Sicht ein, die für die erfolgreiche Umsetzung unserer Lösungen wesentlich war.”"
     },
     "brooklyn": {
       "title": "BROOKLYN - CRM und Finanzen",
@@ -536,7 +538,7 @@
       "kind": "Admin-Portal / Website"
     },
     "david-alonso": {
-      "title": "David Alonso - Service-Integration",
+      "title": "David A. - Service-Integration",
       "area": "E-Commerce",
       "kind": "Integration / Logistik",
       "summary": "Ein Onlineshop, angebunden an ein System für Lieferungen nach Hause, um die Logistik zu optimieren und jede Bestellung in Echtzeit zu verfolgen.",
@@ -546,7 +548,8 @@
         "Ein besseres Einkaufserlebnis online.",
         "Effizientere Logistik.",
         "Zufriedenere Kunden."
-      ]
+      ],
+      "testimonial": "“Andrés ist ein sehr empfehlenswerter Profi. Er hat mir geholfen, mein Projekt pünktlich abzuschließen, mit zusätzlichen Details zur Anpassung.”"
     },
     "sentir-creativo": {
       "title": "Sentir Creativo - Web-App und CMS",
@@ -572,7 +575,8 @@
       "solutions": [
         "Minimalistisches, responsives Design, mit Nutzern getestet.",
         "SEO, Social-Media-Kampagnen, Newsletter und Online-Events."
-      ]
+      ],
+      "testimonial": "“Eine ausgezeichnete Erfahrung: Verantwortungsbewusstsein, Empathie und Kreativität. Er schlug UX- und Skalierungslösungen vor, die die Umsetzungszeit verkürzt haben.”"
     },
     "falconeye": {
       "title": "Falconeye - GIS",
@@ -595,19 +599,14 @@
       "area": "Werdegang",
       "kind": "Meilenstein"
     },
-    "university-exit": {
-      "title": "Studium aus persönlichen Gründen beendet",
-      "area": "Werdegang",
-      "kind": "Meilenstein"
-    },
     "ronald-domingues": {
-      "title": "Ronald Domingues - AWS-Einrichtung",
+      "title": "Ronald D. - AWS-Einrichtung",
       "area": "Cloud / Beratung",
       "kind": "Cloud-Migration / Infrastructure as Code",
       "summary": "AWS und Simple Email Service so eingerichtet, dass fehlgeschlagene E-Mails jeden Monat in DynamoDB landen und Zustellprobleme analysiert und behoben werden können."
     },
     "manuel-mendoza": {
-      "title": "Manuel Mendoza - AWS-Integration",
+      "title": "Manuel M. - AWS-Integration",
       "area": "Cloud / Beratung",
       "kind": "Cloud-Integration",
       "summary": "Entworfen, wie eine mobile App mit AWS spricht und dabei mit einer bestehenden Plattform kompatibel bleibt: effizienter Datenaustausch und Verarbeitung in der Cloud, mit Sicherheit und Skalierung von Anfang an."
@@ -615,12 +614,14 @@
     "klazia": {
       "title": "Klazia - Strapi-Migration und FinOps auf AWS",
       "area": "Content-Plattformen",
-      "kind": "CMS-Migration / FinOps"
+      "kind": "CMS-Migration / FinOps",
+      "testimonial": "“Andrés kam und hat uns gerettet. Eine Migration, die alles andere als einfach war, und er wusste genau, wie man sie umsetzt. Ein großartiger Profi: ehrlich und mit dem Wissen, jedes Problem zu lösen.”"
     },
     "factoring-abogados": {
       "title": "SaaS für Anwälte",
       "area": "Recht",
-      "kind": "SaaS"
+      "kind": "SaaS",
+      "testimonial": "“Das Ergebnis hat meine Erwartungen voll erfüllt. Andrés hat pünktlich geliefert, genau auf meine Anforderungen gehört und sie in die Anwendung umgesetzt. Ich würde ihn jedem empfehlen, der einen talentierten, engagierten Entwickler sucht.”"
     },
     "cinekomuna": {
       "title": "Cinekomuna - Performance verbessern",
@@ -646,7 +647,7 @@
       ]
     },
     "john-daza": {
-      "title": "John Daza - Web-App",
+      "title": "John D. - Web-App",
       "area": "Unternehmensdienste",
       "kind": "Mini-Web-App",
       "summary": "Kleine Anwendung für Telemonitoring und die Verwaltung elektronischer Patientenakten (ePA).",
@@ -671,7 +672,7 @@
       ]
     },
     "javier-garaeta": {
-      "title": "Javier Garaeta - AWS-Optimierung",
+      "title": "Javier G. - AWS-Optimierung",
       "area": "Cloud / Beratung",
       "kind": "Kostenoptimierung / Performance",
       "summary": "Optimierung einer AWS-Infrastruktur mit Fokus auf niedrigere Kosten und bessere Performance.",
@@ -680,10 +681,11 @@
       "achievements": [
         "Deutliche monatliche Einsparungen.",
         "Reibungslose Kommunikation, ausgerichtet an den Zielen."
-      ]
+      ],
+      "testimonial": "“Andrés hat mir geholfen, AWS zu optimieren, und wir haben deutlich gespart. Er hat das Ziel verstanden und pünktlich geliefert, mit klarer Kommunikation. Sehr empfehlenswert.”"
     },
     "angela-rivero": {
-      "title": "Ángela Rivero - Google-Sheets- und Slack-Skript",
+      "title": "Ángela R. - Google-Sheets- und Slack-Skript",
       "area": "Automatisierung",
       "kind": "ChatOps / Skripting",
       "description": "Ein Google-Sheets-Skript angepasst, damit es Benachrichtigungen an Slack schickt."
@@ -698,13 +700,15 @@
       "title": "Proaxdata - GIS",
       "area": "Daten / Analyse",
       "kind": "GIS / Kartografie",
-      "summary": "Als leitender GIS-Architekt für Proax Data habe ich eine Geodatenplattform für Immobilien, Bergbau, Wohnungsbau und Grundstücksentwicklung gebaut: konfigurierbare Karten, 3D-Modelle, 360°-Ansichten und reichhaltige Popups, gepflegt über Google Sheets."
+      "summary": "Als leitender GIS-Architekt für Proax Data habe ich eine Geodatenplattform für Immobilien, Bergbau, Wohnungsbau und Grundstücksentwicklung gebaut: konfigurierbare Karten, 3D-Modelle, 360°-Ansichten und reichhaltige Popups, gepflegt über Google Sheets.",
+      "testimonial": "“Dank seines Einsatzes haben wir die ideale Lösung für unsere SaaS-Anwendung gefunden, ein Projekt, das wir seit über einem Jahr geplant hatten. Andrés hat nicht nur technisches Können gezeigt, sondern auch die Nutzererfahrung deutlich verbessert.”"
     },
     "adlyceum": {
       "title": "Adlyceum - Performance mit Node.js und React",
       "area": "Technologie",
       "kind": "Performance-Optimierung",
-      "description": "Bewertung und Optimierung eines Projekts mit Node.js, React und Dato CMS, samt Schulungsplan für das Team des Kunden."
+      "description": "Bewertung und Optimierung eines Projekts mit Node.js, React und Dato CMS, samt Schulungsplan für das Team des Kunden.",
+      "testimonial": "“Wir sind Andrés für seinen wertvollen Beitrag sehr dankbar. Dank seiner Arbeit haben wir unsere Plattform verbessert und unser Angebot erweitert. Sehr empfehlenswert.”"
     },
     "javeriana": {
       "title": "Javeriana - Mobile App",
@@ -722,7 +726,8 @@
         "Plattformübergreifende biometrische Integration.",
         "Responsives Design für Tablets.",
         "Fehlersuche in gewachsenem Code."
-      ]
+      ],
+      "testimonial": "“Andrés, danke für deine Unterstützung bei der Entwicklung der mobilen App, für dein Engagement, deine Pünktlichkeit, Organisation und Qualität.”"
     },
     "atentamente": {
       "title": "Atentamente - Datenplattform auf AWS",
@@ -758,13 +763,15 @@
       "challenges": [
         "Kommunikation zwischen Komponenten in Docker.",
         "Größe und Performance des Images optimieren."
-      ]
+      ],
+      "testimonial": "“Andrés zu beauftragen war eine große Hilfe: professionell und versiert. Dank ihm hat mein Projekt ein professionelleres Niveau erreicht. Sehr empfehlenswert.”"
     },
     "joseph-cook": {
-      "title": "Joseph Cook - AWS-Einrichtung",
+      "title": "Joseph C. - AWS-Einrichtung",
       "area": "Cloud / Beratung",
       "kind": "Cloud-Einrichtung",
-      "summary": "Sichere Anmeldung für eine React-Native-App mit eigenen Challenges in Amazon Cognito: Nutzer bekommen einen Code per SMS und geben ihn in der App ein. Sicherer, und einfacher für die Menschen, die sie nutzen."
+      "summary": "Sichere Anmeldung für eine React-Native-App mit eigenen Challenges in Amazon Cognito: Nutzer bekommen einen Code per SMS und geben ihn in der App ein. Sicherer, und einfacher für die Menschen, die sie nutzen.",
+      "testimonial": "“Wir haben Andrés als Experten für AWS Cognito und Lambda für unser React-Native-Projekt beauftragt und könnten nicht zufriedener sein. Er hat komplexe Aufgaben mühelos gelöst und hochwertige Arbeit im Zeitplan geliefert.”"
     },
     "torc-interview": {
       "title": "Torc - Codealike-Interview",

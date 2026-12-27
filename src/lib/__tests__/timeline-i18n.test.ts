@@ -3,7 +3,12 @@ import { TIMELINE_DATA } from '@/data/timeline';
 import es from '@/locales/es/translation.json';
 import fr from '@/locales/fr/translation.json';
 import de from '@/locales/de/translation.json';
-import { countryName, flattenTimeline, localizeItem } from '../timeline';
+import {
+  countryName,
+  flattenTimeline,
+  localizeItem,
+  localizedTestimonial,
+} from '../timeline';
 
 const items = flattenTimeline(TIMELINE_DATA.timeline);
 const LISTS = [
@@ -81,6 +86,30 @@ describe.each([
           );
     }
   });
+
+  it('translate every client quote, and none that does not exist', () => {
+    for (const item of items)
+      expect(typeof translations[item.id].testimonial, item.id).toBe(
+        item.testimonial ? 'string' : 'undefined',
+      );
+  });
+});
+
+describe('what the portfolio shows about people', () => {
+  it('names a person client by first name and initial only', () => {
+    const people = items.filter((item) =>
+      /^[^\s-]+ [A-Z]\. - /.test(item.title),
+    );
+    expect(people.length).toBeGreaterThan(0);
+    for (const item of people)
+      if (item.client) expect(item.client, item.id).toMatch(/ [A-Z]\.$/);
+  });
+
+  it('gives no percentage it cannot back up', () => {
+    for (const item of items)
+      for (const line of item.achievements ?? [])
+        expect(line, item.id).not.toMatch(/250\s?%/);
+  });
 });
 
 describe('localizeItem', () => {
@@ -107,6 +136,28 @@ describe('localizeItem', () => {
     expect(localizeItem(benekiva, broken, 'es').challenges).toEqual(
       benekiva.challenges,
     );
+  });
+
+  it('shows a translated quote and says it is one', () => {
+    const klazia = items.find((item) => item.id === 'klazia')!;
+    const quote = localizedTestimonial(klazia, tFor(es), 'es');
+    expect(quote.translated).toBe(true);
+    expect(quote.text).toMatch(/nos salvó el día/);
+    expect(localizeItem(klazia, tFor(es), 'es').testimonialTranslated).toBe(
+      true,
+    );
+  });
+
+  it('keeps the client’s own words in English and when no translation exists', () => {
+    const klazia = items.find((item) => item.id === 'klazia')!;
+    expect(localizedTestimonial(klazia, tFor(es), 'en')).toEqual({
+      text: klazia.testimonial,
+      translated: false,
+    });
+    expect(localizedTestimonial(klazia, tFor({}), 'de')).toEqual({
+      text: klazia.testimonial,
+      translated: false,
+    });
   });
 
   it('falls back to English when there is no translation at all', () => {

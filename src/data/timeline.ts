@@ -110,7 +110,7 @@ export const TIMELINE_DATA: {
         ],
         achievements: [
           '85% increase in registrations.',
-          '250% reduction in processing time.',
+          'Much faster processing than by hand.',
           'Higher security and reliability in access.',
         ],
         challenges: [
@@ -151,7 +151,7 @@ export const TIMELINE_DATA: {
         ],
         achievements: [
           '85% increase in registrations vs. manual methods.',
-          '250% savings in processing time.',
+          'Much faster processing than by hand.',
           'Increased security and reliability for access control.',
         ],
         challenges: [
@@ -265,14 +265,14 @@ export const TIMELINE_DATA: {
       {
         id: 'david-alonso',
         focus: ['automation'],
-        title: 'David Alonso - Service Integration',
+        title: 'David A. - Service Integration',
         area: 'E-commerce',
         kind: 'Integration / Logistics',
         stack: ['Node.js', 'REST APIs', 'Webhook Workers'],
         country: 'Mexico',
         flag: '🇲🇽',
 
-        client: 'David Alonso',
+        client: 'David A.',
         location: 'Mexico',
         date: '2020',
         role: 'Integration Engineer',
@@ -374,23 +374,13 @@ export const TIMELINE_DATA: {
         country: 'Colombia',
         flag: '🇨🇴',
       },
-      {
-        id: 'university-exit',
-        focus: ['milestone'],
-        title: 'Exited University due to personal difficulties',
-        area: 'Career',
-        kind: 'Milestone',
-        stack: [],
-        country: 'Colombia',
-        flag: '🇨🇴',
-      },
     ],
 
     '2022': [
       {
         id: 'ronald-domingues',
         focus: ['cloud'],
-        title: 'Ronald Domingues - AWS Implementation',
+        title: 'Ronald D. - AWS Implementation',
         summary:
           'Set up AWS and Simple Email Service so failed emails are collected into DynamoDB every month, turning delivery problems into something that can be analysed and fixed.',
         area: 'Cloud / Consulting',
@@ -402,7 +392,7 @@ export const TIMELINE_DATA: {
       {
         id: 'manuel-mendoza',
         focus: ['cloud', 'mobile'],
-        title: 'Manuel Mendoza - AWS Integration',
+        title: 'Manuel M. - AWS Integration',
         summary:
           'Designed how a mobile app talks to AWS while staying compatible with an existing platform: efficient data exchange and cloud processing, with security and scale built in.',
         area: 'Cloud / Consulting',
@@ -484,14 +474,14 @@ export const TIMELINE_DATA: {
       {
         id: 'john-daza',
         focus: ['product'],
-        title: 'John Daza - WebApp',
+        title: 'John D. - WebApp',
         area: 'Business Services',
         kind: 'Mini Web App',
         stack: ['Node.js', 'React', 'PostgreSQL'],
         country: 'Colombia',
         flag: '🇨🇴',
 
-        client: 'John Daza',
+        client: 'John D.',
         location: 'Colombia',
         date: '2022',
         role: 'Full-Stack Developer',
@@ -538,14 +528,14 @@ export const TIMELINE_DATA: {
       {
         id: 'javier-garaeta',
         focus: ['cloud'],
-        title: 'Javier Garaeta - AWS Optimization',
+        title: 'Javier G. - AWS Optimization',
         area: 'Cloud / Consulting',
         kind: 'Cost Optimization / Performance',
         stack: ['AWS (Cost Explorer, Lambda, EC2)', 'Observability'],
         country: 'Spain',
         flag: '🇪🇸',
 
-        client: 'Javier Garaeta',
+        client: 'Javier G.',
         location: 'Spain',
         date: '2023',
         role: 'Cloud Consultant',
@@ -565,7 +555,7 @@ export const TIMELINE_DATA: {
       {
         id: 'angela-rivero',
         focus: ['automation'],
-        title: 'Ángela Rivero - Google Sheets + Slack Script',
+        title: 'Ángela R. - Google Sheets + Slack Script',
         area: 'Automation',
         kind: 'ChatOps / Scripting',
         stack: ['Google Apps Script', 'Slack API'],
@@ -707,7 +697,7 @@ export const TIMELINE_DATA: {
         country: 'Chile',
         flag: '🇨🇱',
 
-        client: 'Guillermo Piedrabuena',
+        client: 'Guillermo P.',
         location: 'Chile',
         date: '2023',
         role: 'DevOps Engineer / Containerization Engineer',
@@ -736,7 +726,7 @@ export const TIMELINE_DATA: {
       {
         id: 'joseph-cook',
         focus: ['cloud', 'mobile'],
-        title: 'Joseph Cook - AWS Implementation',
+        title: 'Joseph C. - AWS Implementation',
         summary:
           'Secure sign-in for a React Native app with Amazon Cognito custom challenges: the user receives an SMS code and enters it in the app. Safer, and simpler for the people using it.',
         area: 'Cloud / Consulting',
@@ -744,7 +734,7 @@ export const TIMELINE_DATA: {
         stack: ['AWS (API Gateway, Lambda, S3, RDS)', 'Node.js'],
         country: 'United States',
         flag: '🇺🇸',
-        client: 'Joseph Cook',
+        client: 'Joseph C.',
         testimonial:
           '“We hired Andres as an AWS Cognito and Lambda expert for our React Native project, and we couldn’t be more satisfied. He tackled complex challenges with ease and delivered high-quality work within the timeline.”',
       },
