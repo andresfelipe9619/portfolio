@@ -8,6 +8,7 @@ import {
   flattenTimeline,
   localizeItem,
   localizedTestimonial,
+  quoteLanguage,
 } from '../timeline';
 
 const items = flattenTimeline(TIMELINE_DATA.timeline);
@@ -138,26 +139,35 @@ describe('localizeItem', () => {
     );
   });
 
-  it('shows a translated quote and says it is one', () => {
+  it('shows a Spanish-speaking client in Spanish as their own words', () => {
     const klazia = items.find((item) => item.id === 'klazia')!;
+    expect(quoteLanguage(klazia)).toBe('es');
     const quote = localizedTestimonial(klazia, tFor(es), 'es');
-    expect(quote.translated).toBe(true);
     expect(quote.text).toMatch(/nos salvó el día/);
-    expect(localizeItem(klazia, tFor(es), 'es').testimonialTranslated).toBe(
-      true,
-    );
-  });
-
-  it('keeps the client’s own words in English and when no translation exists', () => {
-    const klazia = items.find((item) => item.id === 'klazia')!;
+    expect(quote.translated).toBe(false);
     expect(localizedTestimonial(klazia, tFor(es), 'en')).toEqual({
       text: klazia.testimonial,
-      translated: false,
+      translated: true,
     });
+    expect(localizedTestimonial(klazia, tFor(fr), 'fr').translated).toBe(true);
+  });
+
+  it('keeps an English-speaking client in English as their own words', () => {
+    const cook = items.find((item) => item.id === 'joseph-cook')!;
+    expect(quoteLanguage(cook)).toBe('en');
+    expect(localizedTestimonial(cook, tFor(es), 'en').translated).toBe(false);
+    expect(localizedTestimonial(cook, tFor(es), 'es').translated).toBe(true);
+  });
+
+  it('flags English shown for want of a translation', () => {
+    const klazia = items.find((item) => item.id === 'klazia')!;
     expect(localizedTestimonial(klazia, tFor({}), 'de')).toEqual({
       text: klazia.testimonial,
-      translated: false,
+      translated: true,
     });
+    expect(localizeItem(klazia, tFor(es), 'es').testimonialTranslated).toBe(
+      false,
+    );
   });
 
   it('falls back to English when there is no translation at all', () => {

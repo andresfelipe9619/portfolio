@@ -88,27 +88,52 @@ const LIST_FIELDS = [
 export type LocalizedItem = FlattenedItem & {
   /** The country as the reader says it. `country` stays English for the globe. */
   countryLabel?: string;
-  /** True when `testimonial` is a translation, so the page can say so. */
+  /** True when `testimonial` isn't in the client's own language. */
   testimonialTranslated?: boolean;
 };
 
+/** Countries where clients write in Spanish. */
+const SPANISH_SPEAKING = new Set([
+  'ES',
+  'MX',
+  'CL',
+  'CO',
+  'CR',
+  'PA',
+  'EC',
+  'DO',
+]);
+
+/** The language a client wrote their quote in, taken from their country. */
+export function quoteLanguage(item: { country?: string }): 'es' | 'en' {
+  const code = item.country ? COUNTRY_CODES[item.country] : undefined;
+  return code && SPANISH_SPEAKING.has(code) ? 'es' : 'en';
+}
+
 /**
- * A client's quote in the reader's language. Quotes are kept as the client
- * wrote them in English; another language shows its translation only when one
- * exists, and flags it, so a reader never takes it for the client's own words.
+ * A client's quote in the reader's language, flagged when it isn't the
+ * language the client wrote in, so a reader never takes a translation for
+ * the client's own words. English lives in the data file, every other
+ * language under `timelineItems.<id>.testimonial`.
  */
 export function localizedTestimonial(
-  item: { id: string; testimonial?: string },
+  item: { id: string; country?: string; testimonial?: string },
   t: TFunction,
   language: string,
 ): { text?: string; translated: boolean } {
-  if (!item.testimonial || language === 'en')
-    return { text: item.testimonial, translated: false };
-  const key = `timelineItems.${item.id}.testimonial`;
-  const value: unknown = t(key);
-  return typeof value === 'string' && value && value !== key
-    ? { text: value, translated: true }
-    : { text: item.testimonial, translated: false };
+  if (!item.testimonial) return { text: undefined, translated: false };
+  const original = quoteLanguage(item);
+  let text: string | undefined = item.testimonial;
+  let shown = 'en';
+  if (language !== 'en') {
+    const key = `timelineItems.${item.id}.testimonial`;
+    const value: unknown = t(key);
+    if (typeof value === 'string' && value && value !== key) {
+      text = value;
+      shown = language;
+    }
+  }
+  return { text, translated: shown !== original };
 }
 
 /**
@@ -127,10 +152,10 @@ export function localizeItem(
       ? countryName(item.country, language)
       : undefined,
   };
-  if (language === 'en') return out;
   const quote = localizedTestimonial(item, t, language);
   out.testimonial = quote.text;
   out.testimonialTranslated = quote.translated;
+  if (language === 'en') return out;
   const translated: unknown = t(`timelineItems.${item.id}`, {
     returnObjects: true,
   });
