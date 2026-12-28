@@ -92,22 +92,14 @@ export type LocalizedItem = FlattenedItem & {
   testimonialTranslated?: boolean;
 };
 
-/** Countries where clients write in Spanish. */
-const SPANISH_SPEAKING = new Set([
-  'ES',
-  'MX',
-  'CL',
-  'CO',
-  'CR',
-  'PA',
-  'EC',
-  'DO',
-]);
-
-/** The language a client wrote their quote in, taken from their country. */
-export function quoteLanguage(item: { country?: string }): 'es' | 'en' {
-  const code = item.country ? COUNTRY_CODES[item.country] : undefined;
-  return code && SPANISH_SPEAKING.has(code) ? 'es' : 'en';
+/**
+ * The language a client wrote their quote in. Only quotes whose original
+ * Spanish wording is on file say so; the rest were received in English.
+ */
+export function quoteLanguage(item: {
+  testimonialLanguage?: 'es';
+}): 'es' | 'en' {
+  return item.testimonialLanguage ?? 'en';
 }
 
 /**
@@ -117,7 +109,7 @@ export function quoteLanguage(item: { country?: string }): 'es' | 'en' {
  * language under `timelineItems.<id>.testimonial`.
  */
 export function localizedTestimonial(
-  item: { id: string; country?: string; testimonial?: string },
+  item: { id: string; testimonial?: string; testimonialLanguage?: 'es' },
   t: TFunction,
   language: string,
 ): { text?: string; translated: boolean } {

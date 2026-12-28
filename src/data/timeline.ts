@@ -47,6 +47,8 @@ export type TimelineItem = {
   challenges?: string[];
   solutions?: string[];
   testimonial?: string;
+  /** The language the client wrote the quote in, when it isn't English. */
+  testimonialLanguage?: 'es';
 
   highlight?: boolean;
   tags?: string[];
@@ -264,6 +266,7 @@ export const TIMELINE_DATA: {
     '2020': [
       {
         id: 'david-alonso',
+        testimonialLanguage: 'es',
         focus: ['automation'],
         title: 'David A. - Service Integration',
         area: 'E-commerce',
@@ -403,6 +406,7 @@ export const TIMELINE_DATA: {
       },
       {
         id: 'klazia',
+        testimonialLanguage: 'es',
         focus: ['cloud'],
         title: 'Klazia - Strapi Migration & FinOps on AWS',
         area: 'Content Platforms',
@@ -416,6 +420,7 @@ export const TIMELINE_DATA: {
       },
       {
         id: 'factoring-abogados',
+        testimonialLanguage: 'es',
         focus: ['product', 'cloud'],
         title: 'Lawyers SaaS',
         area: 'Legal',
@@ -527,6 +532,7 @@ export const TIMELINE_DATA: {
       },
       {
         id: 'javier-garaeta',
+        testimonialLanguage: 'es',
         focus: ['cloud'],
         title: 'Javier G. - AWS Optimization',
         area: 'Cloud / Consulting',
@@ -594,6 +600,7 @@ export const TIMELINE_DATA: {
       },
       {
         id: 'adlyceum',
+        testimonialLanguage: 'es',
         focus: ['cloud'],
         title: 'Adlyceum - Node.js & React Performance',
         area: 'Technology',
@@ -608,6 +615,7 @@ export const TIMELINE_DATA: {
       },
       {
         id: 'javeriana',
+        testimonialLanguage: 'es',
         focus: ['mobile'],
         title: 'Javeriana - Mobile App',
         area: 'Education',
@@ -689,6 +697,7 @@ export const TIMELINE_DATA: {
       },
       {
         id: 'freelaw',
+        testimonialLanguage: 'es',
         focus: ['cloud', 'automation'],
         title: 'Freelaw - Docker Implementation',
         area: 'Legal',
