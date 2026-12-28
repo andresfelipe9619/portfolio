@@ -3,7 +3,13 @@ import { TIMELINE_DATA } from '@/data/timeline';
 import es from '@/locales/es/translation.json';
 import fr from '@/locales/fr/translation.json';
 import de from '@/locales/de/translation.json';
-import { countryName, flattenTimeline, localizeItem } from '../timeline';
+import {
+  countryName,
+  flattenTimeline,
+  localizeItem,
+  localizedTestimonial,
+  quoteLanguage,
+} from '../timeline';
 
 const items = flattenTimeline(TIMELINE_DATA.timeline);
 const LISTS = [
@@ -81,6 +87,30 @@ describe.each([
           );
     }
   });
+
+  it('translate every client quote, and none that does not exist', () => {
+    for (const item of items)
+      expect(typeof translations[item.id].testimonial, item.id).toBe(
+        item.testimonial ? 'string' : 'undefined',
+      );
+  });
+});
+
+describe('what the portfolio shows about people', () => {
+  it('names a person client by first name and initial only', () => {
+    const people = items.filter((item) =>
+      /^[^\s-]+ [A-Z]\. - /.test(item.title),
+    );
+    expect(people.length).toBeGreaterThan(0);
+    for (const item of people)
+      if (item.client) expect(item.client, item.id).toMatch(/ [A-Z]\.$/);
+  });
+
+  it('gives no percentage it cannot back up', () => {
+    for (const item of items)
+      for (const line of item.achievements ?? [])
+        expect(line, item.id).not.toMatch(/250\s?%/);
+  });
 });
 
 describe('localizeItem', () => {
@@ -106,6 +136,41 @@ describe('localizeItem', () => {
     });
     expect(localizeItem(benekiva, broken, 'es').challenges).toEqual(
       benekiva.challenges,
+    );
+  });
+
+  it('shows a quote written in Spanish in Spanish, as the client wrote it', () => {
+    const klazia = items.find((item) => item.id === 'klazia')!;
+    expect(quoteLanguage(klazia)).toBe('es');
+    const quote = localizedTestimonial(klazia, tFor(es), 'es');
+    expect(quote.text).toMatch(/solucionarnos la vida/);
+    expect(quote.translated).toBe(false);
+    expect(localizedTestimonial(klazia, tFor(es), 'en')).toEqual({
+      text: klazia.testimonial,
+      translated: true,
+    });
+    expect(localizedTestimonial(klazia, tFor(fr), 'fr').translated).toBe(true);
+  });
+
+  it('keeps a quote received in English as the original', () => {
+    const todosurf = items.find((item) => item.id === 'todosurf')!;
+    expect(quoteLanguage(todosurf)).toBe('en');
+    expect(localizedTestimonial(todosurf, tFor(es), 'en').translated).toBe(
+      false,
+    );
+    expect(localizedTestimonial(todosurf, tFor(es), 'es').translated).toBe(
+      true,
+    );
+  });
+
+  it('flags English shown for want of a translation', () => {
+    const klazia = items.find((item) => item.id === 'klazia')!;
+    expect(localizedTestimonial(klazia, tFor({}), 'de')).toEqual({
+      text: klazia.testimonial,
+      translated: true,
+    });
+    expect(localizeItem(klazia, tFor(es), 'es').testimonialTranslated).toBe(
+      false,
     );
   });
 

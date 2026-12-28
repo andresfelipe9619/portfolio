@@ -182,6 +182,11 @@ const ProjectDialog = ({ open, onOpenChange, project }: ProjectDialogProps) => {
             <div className="border-l-2 border-white/20 pl-4 italic">
               <QuoteIcon className="mb-1 h-4 w-4 text-blue-300" />
               {project.testimonial}
+              {project.testimonialTranslated && (
+                <p className="mt-1 text-xs not-italic text-white/50">
+                  {t('projectDialog.translatedQuote')}
+                </p>
+              )}
             </div>
           )}
 

@@ -88,7 +88,45 @@ const LIST_FIELDS = [
 export type LocalizedItem = FlattenedItem & {
   /** The country as the reader says it. `country` stays English for the globe. */
   countryLabel?: string;
+  /** True when `testimonial` isn't in the client's own language. */
+  testimonialTranslated?: boolean;
 };
+
+/**
+ * The language a client wrote their quote in. Only quotes whose original
+ * Spanish wording is on file say so; the rest were received in English.
+ */
+export function quoteLanguage(item: {
+  testimonialLanguage?: 'es';
+}): 'es' | 'en' {
+  return item.testimonialLanguage ?? 'en';
+}
+
+/**
+ * A client's quote in the reader's language, flagged when it isn't the
+ * language the client wrote in, so a reader never takes a translation for
+ * the client's own words. English lives in the data file, every other
+ * language under `timelineItems.<id>.testimonial`.
+ */
+export function localizedTestimonial(
+  item: { id: string; testimonial?: string; testimonialLanguage?: 'es' },
+  t: TFunction,
+  language: string,
+): { text?: string; translated: boolean } {
+  if (!item.testimonial) return { text: undefined, translated: false };
+  const original = quoteLanguage(item);
+  let text: string | undefined = item.testimonial;
+  let shown = 'en';
+  if (language !== 'en') {
+    const key = `timelineItems.${item.id}.testimonial`;
+    const value: unknown = t(key);
+    if (typeof value === 'string' && value && value !== key) {
+      text = value;
+      shown = language;
+    }
+  }
+  return { text, translated: shown !== original };
+}
 
 /**
  * One item in the reader's language. English is the text in the data file;
@@ -106,6 +144,9 @@ export function localizeItem(
       ? countryName(item.country, language)
       : undefined,
   };
+  const quote = localizedTestimonial(item, t, language);
+  out.testimonial = quote.text;
+  out.testimonialTranslated = quote.translated;
   if (language === 'en') return out;
   const translated: unknown = t(`timelineItems.${item.id}`, {
     returnObjects: true,
